@@ -228,7 +228,7 @@ export function InstallPage() {
           <li>
             <span>02</span>
             <div>
-              <h3>Define the Service</h3>
+              <h3>Define the Services</h3>
               <p>
                 Define two Services, <code>svc:vonk-forge</code> and{" "}
                 <code>svc:vonk-forge-litellm</code>, each on <code>tcp:443</code>.
@@ -329,6 +329,8 @@ export function InstallPage() {
               <h3>Start the Compose project</h3>
               <p>
                 Run these commands on that host. Named volumes retain PostgreSQL and service state.
+                On Linux, prefix <code>sudo</code> when your user is not in the <code>docker</code>{" "}
+                group or the project is root-owned.
               </p>
             </div>
           </li>
