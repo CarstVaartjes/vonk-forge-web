@@ -342,14 +342,12 @@ test("offers lab and secure remote install modes with current enrollment command
   ).toBeTruthy();
   const secureSection = document.getElementById("controller")!;
   for (const section of [document.getElementById("lab")!, secureSection]) {
-    expect(
-      within(section).getByText(/sudo docker compose up -d --wait --remove-orphans/),
-    ).toBeVisible();
+    expect(within(section).getByText(/docker compose up -d --wait --remove-orphans/)).toBeVisible();
   }
   expect(
     screen.getAllByText(/vonk-forge\/secrets\/admin-password/, { selector: "code" }).length,
   ).toBeGreaterThan(0);
-  expect(screen.getByText("https://vonk-forge.local:8443", { selector: "code" })).toBeVisible();
+  expect(screen.getByText("https://vonk-forge.internal:8443", { selector: "code" })).toBeVisible();
   expect(screen.queryByText(/Fleet page/)).not.toBeInTheDocument();
   expect(screen.getByText(/Lab mode skips this section/)).toBeVisible();
   expect(screen.getByRole("link", { name: /Lab quickstart/ })).toHaveAttribute(
