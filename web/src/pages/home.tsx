@@ -68,7 +68,7 @@ function ProductShot({
           <i />
           <i />
           <i />
-          <span>https://vonk-forge.local/overview</span>
+          <span>https://vonk-forge.internal:8443/overview</span>
         </div>
         {(["dark", "light"] as const).map((theme) => (
           <picture key={theme} className={`shot-${theme}`}>

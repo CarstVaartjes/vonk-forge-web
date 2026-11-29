@@ -11,8 +11,8 @@ const uninstallRunbook = `${repository}/docs/operations/uninstall.md`;
 // commands from the vonk-forge README ("Start it on your chosen Docker Compose host"); those
 // runbooks are the one source.
 const composeStartCommand = `cd vonk-forge
-sudo docker compose pull
-sudo docker compose up -d --wait --remove-orphans`;
+docker compose pull
+docker compose up -d --wait --remove-orphans`;
 
 export function InstallPage() {
   usePageMeta(PAGE_META["/install"]);
@@ -56,8 +56,9 @@ export function InstallPage() {
             <span>02</span>
             <h3>Controller host</h3>
             <p>
-              Any local computer with Docker Compose and durable storage: this laptop for a lab, or
-              a NAS or server for an always-on controller.
+              Linux with Docker Engine and Compose v2 (a NAS Docker app counts) and durable storage:
+              this laptop for a lab, or a NAS or server for an always-on controller. A macOS
+              Controller is untested.
             </p>
           </article>
           <article>
@@ -129,12 +130,14 @@ export function InstallPage() {
             <div>
               <h3>Add LAN DNS records</h3>
               <p>
-                Add LAN DNS records for <code>vonk-forge.local</code>,{" "}
-                <code>enroll.vonk-forge.local</code> and <code>agents.vonk-forge.local</code>, all
-                pointing to the controller host&apos;s address. On a small lab network, equivalent
-                host-file entries can be used. The Spark management network defaults to the
-                controller host&apos;s own /24; to narrow it, edit{" "}
-                <code>VONK_MANAGEMENT_CIDRS</code> in <code>.env</code>.
+                Add LAN DNS records for <code>vonk-forge.internal</code>,{" "}
+                <code>enroll.vonk-forge.internal</code>, <code>agents.vonk-forge.internal</code> and{" "}
+                <code>vonk-forge-litellm.internal</code>, all pointing to the controller host&apos;s
+                address. On a small lab network, equivalent host-file entries can be used. Earlier
+                installs keep their <code>vonk-forge.local</code> names;{" "}
+                <code>VONK_CONTROL_HOSTNAME</code> in <code>.env</code> holds the name your install
+                uses. The Spark management network defaults to the controller host&apos;s own /24;
+                to narrow it, edit <code>VONK_MANAGEMENT_CIDRS</code> in <code>.env</code>.
               </p>
             </div>
           </li>
@@ -144,7 +147,8 @@ export function InstallPage() {
               <h3>Start the Compose project</h3>
               <p>
                 Run these commands on the controller host, in the directory that contains{" "}
-                <code>vonk-forge/</code>.
+                <code>vonk-forge/</code>. On Linux, prefix <code>sudo</code> when your user is not
+                in the <code>docker</code> group or the project is root-owned.
               </p>
             </div>
           </li>
@@ -157,9 +161,9 @@ export function InstallPage() {
               <h3>Trust HTTPS and sign in</h3>
               <p>
                 Import <code>secrets/step-ca/root-certificate</code> into the trust store used by
-                your browser and Spark clients. Then open <code>https://vonk-forge.local:8443</code>{" "}
-                and sign in as <code>admin</code> with the password in{" "}
-                <code>secrets/admin-password</code>.
+                your browser and Spark clients. Then open{" "}
+                <code>https://vonk-forge.internal:8443</code> and sign in as <code>admin</code> with
+                the password in <code>secrets/admin-password</code>.
               </p>
             </div>
           </li>
@@ -226,7 +230,8 @@ export function InstallPage() {
             <div>
               <h3>Define the Service</h3>
               <p>
-                Define one Service, <code>svc:vonk-forge</code>, on <code>tcp:443</code>.
+                Define two Services, <code>svc:vonk-forge</code> and{" "}
+                <code>svc:vonk-forge-litellm</code>, each on <code>tcp:443</code>.
               </p>
             </div>
           </li>
@@ -236,8 +241,8 @@ export function InstallPage() {
               <h3>Install the reviewed policy</h3>
               <p>
                 Merge the repository grant example with your exact <code>USERNAME@github</code>{" "}
-                identity. Give <code>tag:vonk-gateway</code> only the named Service auto-approvals
-                and TCP 443 self-access it needs.
+                identity. Give <code>tag:vonk-gateway</code> only the two named Service
+                auto-approvals and TCP 443 self-access it needs.
               </p>
             </div>
           </li>
@@ -351,6 +356,12 @@ export function InstallPage() {
             <ul className="serve-map" aria-label="Exact Tailscale Serve map">
               <li>
                 <code>svc:vonk-forge</code>
+                <span>
+                  HTTPS 443 → <code>http://caddy:8080</code>
+                </span>
+              </li>
+              <li>
+                <code>svc:vonk-forge-litellm</code>
                 <span>
                   HTTPS 443 → <code>http://caddy:8080</code>
                 </span>
