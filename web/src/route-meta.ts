@@ -41,7 +41,7 @@ export const PAGE_META: Record<FixedRoute, PageMeta> = {
   ),
   "/models": named(
     "Models",
-    "Browse models with their exact versions, variants and the recipes that run them on DGX Spark.",
+    "Browse models with their variants and the recipes that run them on DGX Spark.",
   ),
   "/privacy": named("Privacy", "What the Vonk Forge site measures and what it never collects."),
   "/publish": named(
@@ -73,7 +73,7 @@ export function modelMeta(title?: string): PageMeta {
   return title
     ? named(
         `${title} · Models`,
-        `${title}: published versions, variants and the recipes that run it on NVIDIA DGX Spark.`,
+        `${title}: published variants and the recipes that run it on NVIDIA DGX Spark.`,
       )
     : named("Model", "A model in the Vonk Forge catalog.");
 }

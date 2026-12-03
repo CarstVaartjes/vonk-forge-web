@@ -53,7 +53,7 @@ test("recipes, a recipe and back: one document, one index request, no loading te
 
   await page.getByRole("link", { name: "Models", exact: true }).first().click();
   await expect(
-    page.getByRole("heading", { level: 1, name: /Models, with their exact versions/ }),
+    page.getByRole("heading", { level: 1, name: /Models, with their variants/ }),
   ).toBeVisible();
   await page.goBack();
   await page.goForward();

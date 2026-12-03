@@ -1,8 +1,8 @@
+import { ReleaseChannels } from "../release-channels";
+import { repository } from "../repository";
 import { CommandBlock } from "../command-block";
 import { usePageMeta } from "../page-meta";
 import { PAGE_META } from "../route-meta";
-
-const repository = "https://github.com/CarstVaartjes/vonk-forge";
 
 // Every command on this page is a command of the vonk-forge vonkctl runbook
 // (docs/runbooks/vonkctl.md); `--json` is the runbook's global flag. Keep them in step with it.
@@ -156,11 +156,13 @@ vonkctl --version`}</CommandBlock>
           <p>
             The signed installer verifies the release signature and the exact wheel digest before
             handing it to <code>uv tool install</code>. Use{" "}
-            <code>https://install.vonkforge.ai/dev/vonkctl</code> for the accepted development
-            channel. If <code>vonkctl</code> is not on <code>PATH</code>, run{" "}
-            <code>uv tool update-shell</code>, then open a new terminal.
+            <code>https://install.vonkforge.ai/dev/vonkctl</code> for the development channel. If{" "}
+            <code>vonkctl</code> is not on <code>PATH</code>, run <code>uv tool update-shell</code>,
+            then open a new terminal.
           </p>
         </section>
+
+        <ReleaseChannels />
 
         <section className="cli-section" aria-labelledby="cli-connect-title">
           <h3 id="cli-connect-title">
@@ -190,10 +192,10 @@ vonkctl auth status`}</CommandBlock>
           <CommandBlock label="Fleet">{`vonkctl fleet
 vonkctl fleet detail Atlas --json
 vonkctl fleet activity --state needs-operator --json`}</CommandBlock>
-          <CommandBlock label="Library">{`vonkctl model library --family Qwen --json
+          <CommandBlock label="Library">{`vonkctl model library --family FAMILY --json
 vonkctl recipe library --fits-fleet --limit 5
 vonkctl recipe library --ready --engine vllm --sparks 2
-vonkctl recipe detail qwen-code --json
+vonkctl recipe detail RECIPE --json
 vonkctl recipe sync-status`}</CommandBlock>
           <p>
             <code>--fits-fleet</code> keeps only recipes with a complete placement that fits the
@@ -202,15 +204,23 @@ vonkctl recipe sync-status`}</CommandBlock>
             explains the verdict and lists the other recipes for the same model. Run{" "}
             <code>vonkctl GROUP --help</code> at any level; help works offline.
           </p>
+          <div className="run-note illustrative-note">
+            <p>
+              <strong>Illustrative preview.</strong> <code>RECIPE</code>, <code>OTHER_RECIPE</code>,{" "}
+              <code>MODEL</code> and <code>FAMILY</code> are placeholders; take real titles or slugs
+              from <code>recipe library</code> and <code>model library</code>, and replace the Spark
+              names with yours.
+            </p>
+          </div>
         </section>
 
         <section className="cli-section" aria-labelledby="cli-change-title">
           <h3 id="cli-change-title">
             <span>04</span> Run the mix you need
           </h3>
-          <CommandBlock label="One recipe, now">{`vonkctl --profile 2 run "Qwen Code" --spark Atlas --spark Boreal --yes --json`}</CommandBlock>
-          <CommandBlock label="A saved profile">{`vonkctl --profile 2 profile add "Qwen Code" --spark Atlas --spark Boreal
-vonkctl --profile 2 profile add "GLM" --spark Cirrus --as vision
+          <CommandBlock label="One recipe, now">{`vonkctl --profile 2 run RECIPE --spark Atlas --spark Boreal --yes --json`}</CommandBlock>
+          <CommandBlock label="A saved profile">{`vonkctl --profile 2 profile add RECIPE --spark Atlas --spark Boreal
+vonkctl --profile 2 profile add OTHER_RECIPE --spark Cirrus --as vision
 vonkctl --profile 2 profile load --review --json
 vonkctl --profile 2 profile load --yes --json
 vonkctl --profile 2 profile progress --follow
@@ -230,7 +240,7 @@ vonkctl --profile 2 profile endpoint`}</CommandBlock>
             <span>05</span> Stay current
           </h3>
           <CommandBlock label="Recipes and models">{`vonkctl recipe update --all
-vonkctl model download qwen-3.8-nvfp4`}</CommandBlock>
+vonkctl model download MODEL`}</CommandBlock>
           <CommandBlock label="The CLI itself">{`vonkctl update --apply
 # Remove the CLI and its isolated environment:
 uv tool uninstall vonk-cluster-profiles`}</CommandBlock>

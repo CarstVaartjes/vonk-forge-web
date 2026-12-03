@@ -71,7 +71,7 @@ function versionLabel(value: string): string {
 // TokenRig" under SkinTokens) reads as what it adds, and one that adds
 // nothing reads as the count.
 function versionsLabel(model: ModelSummary): string {
-  if (model.versions.length !== 1) return `${model.versions.length} versions`;
+  if (model.versions.length !== 1) return `${model.versions.length} variants`;
   const version = model.versions[0]!.version;
   const own = version.toLowerCase().startsWith(model.title.toLowerCase())
     ? version
@@ -79,7 +79,7 @@ function versionsLabel(model: ModelSummary): string {
         .replace(/^[\s/|·:,-]+/u, "")
         .trim()
     : version;
-  return own ? versionLabel(own) : "1 version";
+  return own ? versionLabel(own) : "1 variant";
 }
 
 // One aligned fact cell; long values keep one line and show in full on hover.
@@ -142,7 +142,7 @@ function PublicCatalogExplainer() {
           <article className="explainer-entity explainer-model">
             <h3>Model</h3>
             <p className="explainer-label">Global catalog · one exact release</p>
-            <p>The files to download, the capabilities it has, and its exact versions.</p>
+            <p>The files to download, the capabilities it has, and its variants.</p>
             <ul className="explainer-fields" aria-label="Model details">
               <li>
                 <strong>Family</strong>
@@ -210,7 +210,7 @@ function PublicCatalogExplainer() {
                 <li>
                   <strong>Available models</strong>
                   <span>Global catalog</span>
-                  <p>Capabilities, versions, and download files.</p>
+                  <p>Capabilities, variants, and download files.</p>
                 </li>
                 <li>
                   <strong>Available recipes</strong>
@@ -284,7 +284,7 @@ function VersionRow({
       <div className="model-version-heading">
         <div>
           <h3 id={`version-${version.publisher}-${version.slug}`}>{version.title}</h3>
-          <span className="model-meta">Model version</span>
+          <span className="model-meta">Model variant</span>
           <code>
             {version.publisher}/{version.slug}
           </code>
@@ -595,12 +595,11 @@ export function ModelsPage() {
       <CatalogTabs current="models" />
       <header className="page-intro models-intro">
         <div>
-          <h1>Models, with their exact versions.</h1>
+          <h1>Models, with their variants.</h1>
         </div>
         <p>
-          Start with a model, then inspect its exact versions and variants and the recipes that bind
-          them. Details come from the published catalog; local cache and running state stay in your
-          Controller.
+          Start with a model, then inspect its variants and the recipes that bind them. Details come
+          from the published catalog; local cache and running state stay in your Controller.
         </p>
       </header>
       {models ? (
@@ -746,7 +745,7 @@ export function ModelsPage() {
                   onChange={(event) => updateFilters({ sort: event.target.value })}
                 >
                   <option value="name">Name</option>
-                  <option value="versions">Most versions</option>
+                  <option value="versions">Most variants</option>
                   <option value="recipes">Most recipes</option>
                 </select>
               </div>
@@ -859,7 +858,7 @@ export function ModelsPage() {
                       value={runs.engines.length ? runs.engines.map(engineLabel).join(" · ") : "—"}
                     />
                     <RowFact
-                      label={model.versions.length === 1 ? "Version" : "Versions"}
+                      label={model.versions.length === 1 ? "Version" : "Variants"}
                       value={versionsLabel(model)}
                     />
                   </span>
@@ -879,7 +878,7 @@ export function ModelsPage() {
                       {recipeCount(model, filters)} {filters.verified ? "verified " : ""}
                       {recipeCount(model, filters) === 1 ? "recipe" : "recipes"}
                     </span>
-                    <span className="button quiet">View versions</span>
+                    <span className="button quiet">View variants</span>
                   </span>
                 </a>
               </li>
@@ -1058,11 +1057,11 @@ export function ModelDetailPage({ publisher, slug }: { publisher: string; slug: 
       </div>
       <section className="model-detail-boundary">
         <div>
-          <h2>Versions and weight variants</h2>
+          <h2>Variants</h2>
           <p>
-            Each row is a published version and variant, with its own identity and description.
-            Download size, source revision, format, license, access, and capabilities appear when
-            the catalog declares them.
+            Each row is a published variant, with its own identity and description. Download size,
+            source revision, format, license, access, and capabilities appear when the catalog
+            declares them.
           </p>
         </div>
         <div className="model-version-list">

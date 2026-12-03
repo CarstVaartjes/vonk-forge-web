@@ -87,7 +87,7 @@ not a unique flat regular file, verifies `SHA256SUMS`
 against its Sigstore attestation from the library's `publish.yml` on `main`,
 checks every bundle file and the index against `SHA256SUMS`, and writes
 `web/public/catalog/` (`catalog-index.json`, `release.json`, `catalog-index-v2.schema.json`, `SHA256SUMS` and its
-bundle), plus `catalog-summary.json` (about 3 KB): the home page numbers (verified
+bundle), plus `catalog-summary.json`: the home page numbers (verified
 recipes and the model families among them, verified recipes per model type, every creator
 and the top creators by their recipe count whatever its status, and every recipe's row for
 the picker and the wall). The build derives it from
