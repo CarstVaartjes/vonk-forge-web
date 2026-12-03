@@ -163,8 +163,7 @@ export function ArchitecturePage() {
             <p>
               Add signed agents independently. The scheduler chooses only compatible, present nodes
               for each recipe&apos;s declared profile. Recipes for more than two Sparks are listed
-              with their hardware status; the multi-Spark fabric for them is still being completed
-              and they are not yet verified on hardware.
+              with their hardware status; the multi-Spark fabric for them is still being completed.
             </p>
           </article>
         </div>
@@ -214,9 +213,8 @@ export function ArchitecturePage() {
             <span>04 · adapts</span>
             <h3>Runtime adapter</h3>
             <p>
-              SGLang, vLLM, llama.cpp, TensorFold, TensorRT-LLM, PyTorch pipelines, ComfyUI, gr8,
-              diffusers, ds4, or a creator's reviewed wrapper translates standard inputs into its
-              own launch details.
+              vLLM, SGLang, TensorFold, llama.cpp, or any other reviewed runtime or creator&apos;s
+              wrapper translates standard inputs into its own launch details.
             </p>
             <code>working endpoint</code>
           </li>

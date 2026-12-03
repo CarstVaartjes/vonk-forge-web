@@ -93,7 +93,7 @@ describe("public model browse", () => {
       expect(Array.from(row.querySelectorAll("small"), (cell) => cell.textContent)).toEqual([
         "Runs on",
         "Engines",
-        "Variant",
+        "Version",
       ]);
     }
     expect(screen.queryByText("Public access")).not.toBeInTheDocument();
@@ -103,7 +103,7 @@ describe("public model browse", () => {
 
     expect(screen.queryByText("Published model")).not.toBeInTheDocument();
     expect(screen.queryByText(/000000000000/)).not.toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /View versions/ })[0]).toHaveAttribute(
+    expect(screen.getAllByRole("link", { name: /View variants/ })[0]).toHaveAttribute(
       "href",
       "/models/publisher/model-1",
     );
@@ -180,7 +180,7 @@ describe("public model browse", () => {
     render(<ModelsPage />);
     await waitFor(() => expect(screen.getByText("3 of 3 models")).toBeVisible());
     expect(screen.getByText("TokenRig")).toBeVisible();
-    expect(screen.getByText("1 version")).toBeVisible();
+    expect(screen.getByText("1 variant")).toBeVisible();
     expect(screen.getByText("2 variants")).toBeVisible();
   });
 

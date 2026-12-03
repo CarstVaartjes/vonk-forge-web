@@ -1,10 +1,10 @@
 import { ReleaseChannels } from "../release-channels";
+import { repository } from "../repository";
 import { CommandBlock } from "../command-block";
 import { controllerInstallCommand } from "../install-command";
 import { usePageMeta } from "../page-meta";
 import { PAGE_META } from "../route-meta";
 
-const repository = "https://github.com/CarstVaartjes/vonk-forge/blob/main";
 const tailscaleRunbook = `${repository}/docs/runbooks/tailscale.md`;
 const uninstallRunbook = `${repository}/docs/operations/uninstall.md`;
 

@@ -79,7 +79,7 @@ function versionsLabel(model: ModelSummary): string {
         .replace(/^[\s/|·:,-]+/u, "")
         .trim()
     : version;
-  return own ? versionLabel(own) : "1 version";
+  return own ? versionLabel(own) : "1 variant";
 }
 
 // One aligned fact cell; long values keep one line and show in full on hover.
@@ -858,7 +858,7 @@ export function ModelsPage() {
                       value={runs.engines.length ? runs.engines.map(engineLabel).join(" · ") : "—"}
                     />
                     <RowFact
-                      label={model.versions.length === 1 ? "Variant" : "Variants"}
+                      label={model.versions.length === 1 ? "Version" : "Variants"}
                       value={versionsLabel(model)}
                     />
                   </span>
@@ -878,7 +878,7 @@ export function ModelsPage() {
                       {recipeCount(model, filters)} {filters.verified ? "verified " : ""}
                       {recipeCount(model, filters) === 1 ? "recipe" : "recipes"}
                     </span>
-                    <span className="button quiet">View versions</span>
+                    <span className="button quiet">View variants</span>
                   </span>
                 </a>
               </li>
