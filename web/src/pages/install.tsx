@@ -563,9 +563,10 @@ vonkctl fleet enrollment status GRANT_UUID`}</CommandBlock>
         <p className="fleet-note">
           To upgrade the agents, use <strong>Upgrade agents</strong> on the Controller Overview or{" "}
           <code>vonkctl fleet upgrade --all --yes</code> (no sudo on the Spark); each Spark upgrades
-          independently. A release that changes the agent protocol needs the <code>/spark</code>{" "}
-          installer run again on each Spark, which performs an in-place agent upgrade. A certificate
-          replacement uses re-enrollment in the Web Controller or{" "}
+          independently. After a release that changes the agent protocol, the Controller cannot
+          upgrade the previous agents through the relay; the release notes say so, and each Spark
+          then needs the <code>/spark</code> installer run again, an in-place agent upgrade. A
+          certificate replacement uses re-enrollment in the Web Controller or{" "}
           <code>vonkctl fleet re-enroll Atlas --output atlas-replacement.json --yes</code>.
         </p>
       </section>

@@ -142,7 +142,7 @@ function PublicCatalogExplainer() {
           <article className="explainer-entity explainer-model">
             <h3>Model</h3>
             <p className="explainer-label">Global catalog · one exact release</p>
-            <p>The files to download, the capabilities it has, and its exact versions.</p>
+            <p>The files to download, the capabilities it has, and its variants.</p>
             <ul className="explainer-fields" aria-label="Model details">
               <li>
                 <strong>Family</strong>
@@ -210,7 +210,7 @@ function PublicCatalogExplainer() {
                 <li>
                   <strong>Available models</strong>
                   <span>Global catalog</span>
-                  <p>Capabilities, versions, and download files.</p>
+                  <p>Capabilities, variants, and download files.</p>
                 </li>
                 <li>
                   <strong>Available recipes</strong>
@@ -595,12 +595,11 @@ export function ModelsPage() {
       <CatalogTabs current="models" />
       <header className="page-intro models-intro">
         <div>
-          <h1>Models, with their exact versions.</h1>
+          <h1>Models, with their variants.</h1>
         </div>
         <p>
-          Start with a model, then inspect its exact versions and variants and the recipes that bind
-          them. Details come from the published catalog; local cache and running state stay in your
-          Controller.
+          Start with a model, then inspect its variants and the recipes that bind them. Details come
+          from the published catalog; local cache and running state stay in your Controller.
         </p>
       </header>
       {models ? (
@@ -746,7 +745,7 @@ export function ModelsPage() {
                   onChange={(event) => updateFilters({ sort: event.target.value })}
                 >
                   <option value="name">Name</option>
-                  <option value="versions">Most versions</option>
+                  <option value="versions">Most variants</option>
                   <option value="recipes">Most recipes</option>
                 </select>
               </div>
@@ -859,7 +858,7 @@ export function ModelsPage() {
                       value={runs.engines.length ? runs.engines.map(engineLabel).join(" · ") : "—"}
                     />
                     <RowFact
-                      label={model.versions.length === 1 ? "Version" : "Versions"}
+                      label={model.versions.length === 1 ? "Variant" : "Variants"}
                       value={versionsLabel(model)}
                     />
                   </span>
