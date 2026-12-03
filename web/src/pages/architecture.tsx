@@ -2,7 +2,7 @@ import { usePageMeta } from "../page-meta";
 import { PAGE_META } from "../route-meta";
 
 const connections = [
-  { className: "tailnet", label: "Tailscale HTTPS", detail: "Human browser access" },
+  { className: "tailnet", label: "Tailscale or lab LAN HTTPS", detail: "Human browser access" },
   {
     className: "management",
     label: "Management-LAN TLS / mTLS",
@@ -66,7 +66,7 @@ export function ArchitecturePage() {
               Runs the installer and opens the private Controller, wherever you choose to host it.
             </p>
             <ul>
-              <li>Browser + Tailscale</li>
+              <li>Browser + Tailscale or Lab mode</li>
               <li>Local project files</li>
             </ul>
           </article>
@@ -153,8 +153,8 @@ export function ArchitecturePage() {
             <span className="scale-count">2</span>
             <h3>Two Sparks</h3>
             <p>
-              A recipe can select two ranks and the declared NVIDIA fabric. This is the current
-              reference acceptance shape—not a platform limit.
+              A recipe can select two ranks and the declared NVIDIA fabric. Two Sparks is the shape
+              verified on hardware.
             </p>
           </article>
           <article>
@@ -162,7 +162,9 @@ export function ArchitecturePage() {
             <h3>Fleet</h3>
             <p>
               Add signed agents independently. The scheduler chooses only compatible, present nodes
-              for each recipe&apos;s declared profile.
+              for each recipe&apos;s declared profile. Recipes for more than two Sparks are listed
+              with their hardware status; the multi-Spark fabric for them is still being completed
+              and they are not yet verified on hardware.
             </p>
           </article>
         </div>
@@ -212,8 +214,9 @@ export function ArchitecturePage() {
             <span>04 · adapts</span>
             <h3>Runtime adapter</h3>
             <p>
-              SGLang, vLLM, llama.cpp, or a creator's reviewed wrapper translates standard inputs
-              into its own launch details.
+              SGLang, vLLM, llama.cpp, TensorFold, TensorRT-LLM, PyTorch pipelines, ComfyUI, gr8,
+              diffusers, ds4, or a creator's reviewed wrapper translates standard inputs into its
+              own launch details.
             </p>
             <code>working endpoint</code>
           </li>

@@ -181,7 +181,7 @@ describe("public model browse", () => {
     await waitFor(() => expect(screen.getByText("3 of 3 models")).toBeVisible());
     expect(screen.getByText("TokenRig")).toBeVisible();
     expect(screen.getByText("1 version")).toBeVisible();
-    expect(screen.getByText("2 versions")).toBeVisible();
+    expect(screen.getByText("2 variants")).toBeVisible();
   });
 
   test("starts from the visitor's setup: Spark count, family and engine narrow the list", async () => {

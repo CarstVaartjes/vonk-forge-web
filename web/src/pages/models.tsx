@@ -71,7 +71,7 @@ function versionLabel(value: string): string {
 // TokenRig" under SkinTokens) reads as what it adds, and one that adds
 // nothing reads as the count.
 function versionsLabel(model: ModelSummary): string {
-  if (model.versions.length !== 1) return `${model.versions.length} versions`;
+  if (model.versions.length !== 1) return `${model.versions.length} variants`;
   const version = model.versions[0]!.version;
   const own = version.toLowerCase().startsWith(model.title.toLowerCase())
     ? version
@@ -1058,7 +1058,7 @@ export function ModelDetailPage({ publisher, slug }: { publisher: string; slug: 
       </div>
       <section className="model-detail-boundary">
         <div>
-          <h2>Versions and weight variants</h2>
+          <h2>Variants</h2>
           <p>
             Each row is a published version and variant, with its own identity and description.
             Download size, source revision, format, license, access, and capabilities appear when

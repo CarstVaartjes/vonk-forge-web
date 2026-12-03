@@ -1,3 +1,4 @@
+import { ReleaseChannels } from "../release-channels";
 import { CommandBlock } from "../command-block";
 import { controllerInstallCommand } from "../install-command";
 import { usePageMeta } from "../page-meta";
@@ -66,7 +67,9 @@ export function InstallPage() {
             <h3>DGX Sparks</h3>
             <p>
               Ubuntu 24.04 aarch64 nodes with NVIDIA&apos;s native driver, Docker, and fabric stack
-              intact, plus management-network reachability to the controller host.
+              intact, plus management-network reachability to the controller host. A headless Spark
+              needs SoC firmware 0x02009e0f or newer and UEFI Display Reserved Memory set to 0.5 GB;
+              see the <a href={`${repository}/README.md`}>README</a> for the steps.
             </p>
           </article>
         </div>
@@ -177,6 +180,7 @@ export function InstallPage() {
             URL retains <code>/nas</code>, but the generated Compose project is not NAS-specific.
           </p>
         </div>
+        <ReleaseChannels />
         <a className="text-link" href={`${repository}/docs/QUICKSTART.md`}>
           Lab quickstart on GitHub
         </a>
@@ -557,8 +561,11 @@ vonkctl fleet enrollment status GRANT_UUID`}</CommandBlock>
           </article>
         </div>
         <p className="fleet-note">
-          Running the Spark installer again on an installed node performs an in-place agent upgrade.
-          A certificate replacement uses re-enrollment in the Web Controller or{" "}
+          To upgrade the agents, use <strong>Upgrade agents</strong> on the Controller Overview or{" "}
+          <code>vonkctl fleet upgrade --all --yes</code> (no sudo on the Spark); each Spark upgrades
+          independently. A release that changes the agent protocol needs the <code>/spark</code>{" "}
+          installer run again on each Spark, which performs an in-place agent upgrade. A certificate
+          replacement uses re-enrollment in the Web Controller or{" "}
           <code>vonkctl fleet re-enroll Atlas --output atlas-replacement.json --yes</code>.
         </p>
       </section>

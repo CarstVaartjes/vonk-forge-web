@@ -98,7 +98,8 @@ export function PublishingGuidePage() {
           <h2 id="publishing-boundary-title">Keep authoring in the repository.</h2>
           <p>
             The public site is for browsing the catalog. Recipe files, build inputs, review, and
-            publication stay in the recipe repository.
+            publication stay in the recipe repository. The recipe library is MIT licensed; adapters
+            keep their upstream licences.
           </p>
         </div>
         <a className="text-link" href={`${recipeLibrary}/pulls`}>

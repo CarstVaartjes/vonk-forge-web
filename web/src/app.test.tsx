@@ -109,7 +109,7 @@ test("tells one story: what it does, with the vonkctl session behind it", () => 
   const session = document.querySelector(".agent-session code")!;
   expect(session.textContent).toContain("vonkctl fleet\n");
   expect(session.textContent).toContain("vonkctl recipe library --fits-fleet --limit 5\n");
-  expect(session.textContent).toContain('vonkctl --profile 2 run "Qwen Code"\n');
+  expect(session.textContent).toContain("vonkctl --profile 2 run RECIPE\n");
   expect(session.textContent).toContain("vonkctl profile endpoint\n");
   expect(session.textContent).not.toContain("profile load");
   expect(screen.queryByText("Newest verified recipes")).not.toBeInTheDocument();
@@ -201,7 +201,7 @@ test("explains the operator-owned architecture for one to many Sparks", async ()
   ]) {
     expect(screen.getByRole("heading", { name })).toBeVisible();
   }
-  expect(screen.getByText(/tailscale https/i)).toBeVisible();
+  expect(screen.getByText(/tailscale or lab lan https/i)).toBeVisible();
   expect(screen.getByText(/management-lan tls \/ mtls/i)).toBeVisible();
   expect(screen.getByText("NVIDIA fabric", { selector: "strong" })).toBeVisible();
   expect(screen.getByText("Local project files")).toBeVisible();

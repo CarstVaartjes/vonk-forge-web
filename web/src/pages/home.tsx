@@ -41,7 +41,7 @@ const agentSession = [
   },
   {
     comment: "Put one in profile 2, review the plan, start it.",
-    command: 'vonkctl --profile 2 run "Qwen Code"',
+    command: "vonkctl --profile 2 run RECIPE",
   },
   { comment: "API base and model name for your clients.", command: "vonkctl profile endpoint" },
 ];
