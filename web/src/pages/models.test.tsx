@@ -93,7 +93,7 @@ describe("public model browse", () => {
       expect(Array.from(row.querySelectorAll("small"), (cell) => cell.textContent)).toEqual([
         "Runs on",
         "Engines",
-        "Version",
+        "Variant",
       ]);
     }
     expect(screen.queryByText("Public access")).not.toBeInTheDocument();
