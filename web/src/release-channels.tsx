@@ -1,7 +1,7 @@
 import { repository } from "./repository";
 
-const stableRelease = `${repository}/docs/runbooks/stable-release.md`;
-const release100 = "https://github.com/CarstVaartjes/vonk-forge/releases/tag/v1.0.0";
+const stableRelease = `${repository}/blob/main/docs/runbooks/stable-release.md`;
+const release100 = `${repository}/releases/tag/v1.0.0`;
 
 export function ReleaseChannels() {
   return (

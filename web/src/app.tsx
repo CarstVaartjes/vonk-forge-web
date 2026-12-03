@@ -1,3 +1,4 @@
+import { repository } from "./repository";
 import {
   Component,
   Suspense,
@@ -280,7 +281,7 @@ export function App() {
             <a href="/example-setup">Example setup</a>
             <a href="/publish">Publish</a>
             <a href="/privacy">Privacy</a>
-            <a href="https://github.com/CarstVaartjes/vonk-forge">GitHub</a>
+            <a href={repository}>GitHub</a>
           </nav>
         </footer>
       </div>

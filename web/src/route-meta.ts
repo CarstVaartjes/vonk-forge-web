@@ -73,7 +73,7 @@ export function modelMeta(title?: string): PageMeta {
   return title
     ? named(
         `${title} · Models`,
-        `${title}: published versions, variants and the recipes that run it on NVIDIA DGX Spark.`,
+        `${title}: published variants and the recipes that run it on NVIDIA DGX Spark.`,
       )
     : named("Model", "A model in the Vonk Forge catalog.");
 }

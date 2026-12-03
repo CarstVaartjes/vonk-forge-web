@@ -1,9 +1,8 @@
 import { ReleaseChannels } from "../release-channels";
+import { repository } from "../repository";
 import { CommandBlock } from "../command-block";
 import { usePageMeta } from "../page-meta";
 import { PAGE_META } from "../route-meta";
-
-const repository = "https://github.com/CarstVaartjes/vonk-forge";
 
 // Every command on this page is a command of the vonk-forge vonkctl runbook
 // (docs/runbooks/vonkctl.md); `--json` is the runbook's global flag. Keep them in step with it.

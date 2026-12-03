@@ -5,8 +5,8 @@ import { controllerInstallCommand } from "../install-command";
 import { usePageMeta } from "../page-meta";
 import { PAGE_META } from "../route-meta";
 
-const tailscaleRunbook = `${repository}/docs/runbooks/tailscale.md`;
-const uninstallRunbook = `${repository}/docs/operations/uninstall.md`;
+const tailscaleRunbook = `${repository}/blob/main/docs/runbooks/tailscale.md`;
+const uninstallRunbook = `${repository}/blob/main/docs/operations/uninstall.md`;
 
 // The Lab commands are carried verbatim from vonk-forge docs/QUICKSTART.md, and the start
 // commands from the vonk-forge README ("Start it on your chosen Docker Compose host"); those
@@ -69,7 +69,8 @@ export function InstallPage() {
               Ubuntu 24.04 aarch64 nodes with NVIDIA&apos;s native driver, Docker, and fabric stack
               intact, plus management-network reachability to the controller host. A headless Spark
               needs SoC firmware 0x02009e0f or newer and UEFI Display Reserved Memory set to 0.5 GB;
-              see the <a href={`${repository}/README.md`}>README</a> for the steps.
+              see the <a href={`${repository}/blob/main/README.md#3-add-a-spark`}>README</a> for the
+              steps.
             </p>
           </article>
         </div>
@@ -181,7 +182,7 @@ export function InstallPage() {
           </p>
         </div>
         <ReleaseChannels />
-        <a className="text-link" href={`${repository}/docs/QUICKSTART.md`}>
+        <a className="text-link" href={`${repository}/blob/main/docs/QUICKSTART.md`}>
           Lab quickstart on GitHub
         </a>
       </section>
@@ -622,9 +623,11 @@ vonkctl fleet enrollment status GRANT_UUID`}</CommandBlock>
       </section>
 
       <div className="runbook-links install-runbooks">
-        <a href={`${repository}/README.md`}>Canonical installation README on GitHub</a>
+        <a href={`${repository}/blob/main/README.md`}>Canonical installation README on GitHub</a>
         <a href={tailscaleRunbook}>Canonical Tailscale runbook on GitHub</a>
-        <a href={`${repository}/docs/runbooks/vonkctl.md`}>Complete CLI reference on GitHub</a>
+        <a href={`${repository}/blob/main/docs/runbooks/vonkctl.md`}>
+          Complete CLI reference on GitHub
+        </a>
         <a href={uninstallRunbook}>Removal runbook on GitHub</a>
       </div>
     </main>

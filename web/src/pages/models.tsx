@@ -284,7 +284,7 @@ function VersionRow({
       <div className="model-version-heading">
         <div>
           <h3 id={`version-${version.publisher}-${version.slug}`}>{version.title}</h3>
-          <span className="model-meta">Model version</span>
+          <span className="model-meta">Model variant</span>
           <code>
             {version.publisher}/{version.slug}
           </code>
@@ -1059,9 +1059,9 @@ export function ModelDetailPage({ publisher, slug }: { publisher: string; slug: 
         <div>
           <h2>Variants</h2>
           <p>
-            Each row is a published version and variant, with its own identity and description.
-            Download size, source revision, format, license, access, and capabilities appear when
-            the catalog declares them.
+            Each row is a published variant, with its own identity and description. Download size,
+            source revision, format, license, access, and capabilities appear when the catalog
+            declares them.
           </p>
         </div>
         <div className="model-version-list">
