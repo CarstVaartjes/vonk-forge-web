@@ -3,7 +3,7 @@
 // and reads it. Loaded under Node by the release build, so runtime imports use .ts.
 import type { RecipeDetail, RecipeSummary } from "./api/client";
 import { foldCreators, modelFamilyTitle } from "./catalog-filters.ts";
-import { isVerified } from "./qualification-status.ts";
+import { isVerified, provenAsPublished } from "./qualification-status.ts";
 import type { Vocabulary } from "./vocabulary.ts";
 
 export interface CreatorCount {
@@ -84,7 +84,7 @@ export interface CatalogStats {
   // The receipt shown on the home page: the newest verified recipe on more than one Spark that has a
   // measured peak (chosen by that rule, not by name); null when no recipe qualifies.
   receipt: ReceiptFacts | null;
-  // Verified recipes (published as Working), and the model families among them.
+  // Verified recipes (statuses the vocabulary counts as verified), and the model families among them.
   verified: number;
   families: number;
   // Creators over every recipe, and the ten with the most recipes.
@@ -131,6 +131,7 @@ function newestReceipt(
     .filter(
       (recipe) =>
         recipe.catalog.node_count > 1 &&
+        provenAsPublished(recipe) &&
         recipe.capacity?.measured_memory_bytes_per_node !== undefined &&
         recipe.evidence,
     )

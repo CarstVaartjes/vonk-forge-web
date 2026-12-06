@@ -16,6 +16,7 @@ function recipe(
     nodes?: number;
     tested?: string;
     measured?: number;
+    changed?: string[];
   } = {},
 ): StatsRecipe {
   return {
@@ -58,6 +59,7 @@ function recipe(
       quantizations: [],
       node_count: options.nodes ?? 1,
       expected_download_bytes: 0,
+      updated_since_test: options.changed ?? [],
     }),
   };
 }
@@ -256,6 +258,7 @@ describe("the home receipt", () => {
         recipe("newer-unverified", {
           ...measured,
           status: "Re-check: worked before",
+          changed: ["image"],
           tested: "2026-11-12T10:00:00Z",
         }),
       ]),
@@ -271,6 +274,17 @@ describe("the home receipt", () => {
       imageDigest: `sha256:${"f".repeat(64)}`,
       evidenceRef: "e".repeat(64),
     });
+  });
+
+  test("skips a verified recipe updated since its pass: that pass is not of the published content", () => {
+    const updated = recipe("updated", {
+      ...measured,
+      tested: "2026-11-12T10:00:00Z",
+      changed: ["image"],
+    });
+    updated.catalog = { ...updated.catalog, verified: true };
+    expect(receiptOf([recipe("current", measured), updated])?.title).toBe("current");
+    expect(receiptOf([updated])).toBeNull();
   });
 
   test("is null when no recipe qualifies, and the summary still parses", () => {
