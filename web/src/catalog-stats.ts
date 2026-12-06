@@ -84,7 +84,7 @@ export interface CatalogStats {
   // The receipt shown on the home page: the newest verified recipe on more than one Spark that has a
   // measured peak (chosen by that rule, not by name); null when no recipe qualifies.
   receipt: ReceiptFacts | null;
-  // Verified recipes (published as Working), and the model families among them.
+  // Verified recipes (statuses the vocabulary counts as verified), and the model families among them.
   verified: number;
   families: number;
   // Creators over every recipe, and the ten with the most recipes.
