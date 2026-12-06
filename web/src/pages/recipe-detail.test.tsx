@@ -93,6 +93,25 @@ test("the evidence line names the Spark count only when the library recorded one
   expect(await screen.findByText("Passed hardware checks")).toBeVisible();
 });
 
+test("a verified recipe updated since its pass stays green and shows what changed, not the old pass's receipt", async () => {
+  const updated = {
+    ...recipe("vonk-forge", "https://github.com/acme/qwen-fast", "acme"),
+    evidence: { tested_at: "2026-11-04T08:00:00Z", image_digest: `sha256:${"f".repeat(64)}` },
+  };
+  updated.catalog = {
+    ...updated.catalog,
+    qualification: "Re-check: worked before",
+    verified: true,
+    updated_since_test: ["image"],
+  };
+  getRecipe.mockResolvedValue(updated);
+  render(<RecipeDetailPage publisher="vonk-forge" slug="qwen-fast" />);
+  const status = within(await screen.findByLabelText("Hardware status"));
+  expect(status.getByText("Re-check: worked before")).toHaveClass("status", "ok");
+  expect(status.getByText(/\(image\)/)).toBeVisible();
+  expect(screen.queryByLabelText("Hardware evidence")).toBeNull();
+});
+
 test("an official recipe carries the official tag", async () => {
   getRecipe.mockResolvedValue(recipe("vonk-forge", "https://github.com/acme/qwen-fast", "acme"));
   render(<RecipeDetailPage publisher="vonk-forge" slug="qwen-fast" />);

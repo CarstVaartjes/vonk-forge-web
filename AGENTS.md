@@ -54,7 +54,10 @@ Keep repository, CI, deployment, and physical Spark evidence separate.
   types (the capability categories), and what a qualification status means and
   whether it counts as verified come from the release's `CatalogIndex.vocabulary`
   (`web/src/vocabulary.ts` reads it; the home summary carries the type labels the
-  build derived from it). Never type a contract capability name or status string in
+  build derived from it). A status is green (`status ok`) exactly when the vocabulary counts it as
+  verified; what changed since the last hardware test comes from the recipe's own
+  `qualification.changed` (`updatedSinceTest` in `web/src/qualification-status.ts`), never from a
+  status word. Never type a contract capability name or status string in
   `web/src` outside tests and fixtures: `check-single-sources` rejects an added
   literal (`web/src/vocabulary.single-source.json`).
 - The site's Spark-count filter means "needs that many Sparks or fewer" (4+ matches every

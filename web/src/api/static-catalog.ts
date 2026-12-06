@@ -450,6 +450,7 @@ function publicMetadata(
     qualification: item.qualification.status,
     verified: isVerifiedStatus(index.vocabulary, item.qualification.status),
     qualification_reason: item.qualification.reason ?? null,
+    updated_since_test: [...(item.qualification.changed ?? [])],
     execution_readiness: executionReadiness(recipeTags),
     runtime_distribution: document.runtime.engine || "unknown",
     precision: modelEntity?.document.format.precision || null,

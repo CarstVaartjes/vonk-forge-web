@@ -3,7 +3,7 @@
 // and reads it. Loaded under Node by the release build, so runtime imports use .ts.
 import type { RecipeDetail, RecipeSummary } from "./api/client";
 import { foldCreators, modelFamilyTitle } from "./catalog-filters.ts";
-import { isVerified } from "./qualification-status.ts";
+import { isVerified, provenAsPublished } from "./qualification-status.ts";
 import type { Vocabulary } from "./vocabulary.ts";
 
 export interface CreatorCount {
@@ -131,6 +131,7 @@ function newestReceipt(
     .filter(
       (recipe) =>
         recipe.catalog.node_count > 1 &&
+        provenAsPublished(recipe) &&
         recipe.capacity?.measured_memory_bytes_per_node !== undefined &&
         recipe.evidence,
     )

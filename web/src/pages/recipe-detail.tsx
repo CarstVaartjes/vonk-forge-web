@@ -16,6 +16,7 @@ import { jobRunCommand, optionRange, optionType, slotCount } from "../job-recipe
 import { WaysMatrix } from "../ways-matrix";
 import { receiptFacts } from "../catalog-stats";
 import { EvidenceReceipt } from "../evidence-receipt";
+import { provenAsPublished, updatedSinceTest } from "../qualification-status";
 import { SparkUnit } from "../spark-unit";
 import { useNoindex, usePageMeta } from "../page-meta";
 import { recipeMeta } from "../route-meta";
@@ -88,6 +89,7 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
   const receipt = receiptFacts(recipe, catalog.source_owner);
   const sparksLabel = sparks === 1 ? "single Spark" : `${sparks} Sparks`;
   const meaning = vocabulary ? statusMeaning(vocabulary, catalog.qualification) : undefined;
+  const updated = updatedSinceTest(catalog.updated_since_test);
   const capabilities = catalog.capabilities.map((name) =>
     vocabulary ? capabilityLabel(vocabulary, name) : name,
   );
@@ -166,14 +168,17 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
             </div>
           </section>
         </div>
-        {receipt && catalog.verified ? (
+        {receipt && provenAsPublished(recipe) ? (
           <EvidenceReceipt facts={receipt} verified showTitle={false} meaning={meaning} />
         ) : (
           <section className="card receipt" aria-label="Hardware status">
             <div className="receipt-top">
               <span className="receipt-label">Hardware status</span>
-              <span className="status off">{catalog.qualification}</span>
+              <span className={`status ${catalog.verified ? "ok" : "off"}`}>
+                {catalog.qualification}
+              </span>
             </div>
+            {updated ? <p className="receipt-lead">{updated}</p> : null}
             <p className="receipt-meaning">{meaning ?? catalog.qualification_reason ?? ""}</p>
           </section>
         )}

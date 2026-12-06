@@ -13,6 +13,7 @@ import { capabilityLabel, statusMeaning, typeLabel, type Vocabulary } from "../v
 import { CatalogTabs } from "../catalog-tabs";
 import { readMySparks, saveMySparks } from "../my-sparks";
 import { STATUS_LEGEND_ID, StatusLegend } from "../status-legend";
+import { updatedSinceTest } from "../qualification-status";
 import {
   FacetStrip,
   MoreFiltersSummary,
@@ -801,6 +802,7 @@ export function RecipesPage() {
               <tbody>
                 {pageItems.map((recipe) => {
                   const facts = recipe.catalog;
+                  const updated = updatedSinceTest(facts.updated_since_test);
                   const counts = recipe.capacity?.profile_node_counts ?? [];
                   const meta = [
                     facts.source_owner,
@@ -854,6 +856,9 @@ export function RecipesPage() {
                             : "Source pending"}
                           {facts.qualification_reason ? ` · ${facts.qualification_reason}` : ""}
                         </span>
+                        {updated ? (
+                          <span className="catalog-table-substatus">{updated}</span>
+                        ) : null}
                       </td>
                     </tr>
                   );

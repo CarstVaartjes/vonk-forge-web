@@ -104,6 +104,9 @@ export interface RecipeSummary {
     // The release vocabulary says this status counts as verified on a Spark.
     verified: boolean;
     qualification_reason: string | null;
+    // What changed since the last hardware test (recipe, image, source, model); empty when the
+    // status speaks about exactly this content.
+    updated_since_test: string[];
     execution_readiness: "executable" | "integration-required" | "not-executable" | "not-declared";
     runtime_distribution: string;
     precision: string | null;
