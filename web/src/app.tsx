@@ -80,7 +80,7 @@ const PAGE_LOADERS: Record<Route, () => Promise<{ default: ComponentType<PagePro
   "/install": () => import("./pages/install").then((m) => ({ default: m.InstallPage })),
   "/models": () => import("./pages/models").then((m) => ({ default: m.ModelsPage })),
   "/models/:publisher/:slug": () =>
-    import("./pages/models").then((m) => ({ default: m.ModelDetailPage })),
+    import("./pages/model-detail").then((m) => ({ default: m.ModelDetailPage })),
   "/privacy": () => import("./pages/privacy").then((m) => ({ default: m.PrivacyPage })),
   "/publish": () =>
     import("./pages/publishing-guide").then((m) => ({ default: m.PublishingGuidePage })),

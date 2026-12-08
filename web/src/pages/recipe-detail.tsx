@@ -1,5 +1,5 @@
 import { formatDate } from "../dates";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import {
   getRecipe,
@@ -8,10 +8,11 @@ import {
   peekRecipe,
   peekRecipeCatalog,
   peekVocabulary,
-  type RecipeDetail,
 } from "../api/client";
 import { CommandBlock } from "../command-block";
-import { engineLabel, gibLabel, modelFamilyTitle, sourceLabel } from "../catalog-filters";
+import { engineLabel, modelFamilyTitle, sourceLabel } from "../catalog-filters";
+import { useCatalogQuery } from "../hooks/use-catalog-query";
+import { gibLabel } from "../lib/format";
 import { jobRunCommand, optionRange, optionType, slotCount } from "../job-recipe";
 import { WaysMatrix } from "../ways-matrix";
 import { receiptFacts } from "../catalog-stats";
@@ -20,46 +21,26 @@ import { provenAsPublished, updatedSinceTest } from "../qualification-status";
 import { SparkUnit } from "../spark-unit";
 import { useNoindex, usePageMeta } from "../page-meta";
 import { recipeMeta } from "../route-meta";
-import { capabilityLabel, statusMeaning, type Vocabulary } from "../vocabulary";
+import { capabilityLabel, statusMeaning } from "../vocabulary";
 
 const recipeAuthoringGuide =
   "https://github.com/CarstVaartjes/vonk-forge-recipes/blob/main/docs/recipe-authoring.md";
 
 export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug: string }) {
-  const [recipe, setRecipe] = useState<RecipeDetail | null>(() => peekRecipe(publisher, slug));
-  const [error, setError] = useState(false);
-  const [attempt, setAttempt] = useState(0);
+  const query = useCatalogQuery(
+    (signal) => getRecipe(publisher, slug, signal),
+    () => peekRecipe(publisher, slug),
+    `${publisher}/${slug}`,
+  );
+  const recipe = query.data;
+  const error = query.failure !== null;
   const [aboutOpen, setAboutOpen] = useState(false);
   // Every recipe, for the matrix of other ways to run this family. If it cannot be read the matrix is not shown.
-  const [allRecipes, setAllRecipes] = useState<RecipeDetail[]>(() => peekRecipeCatalog() ?? []);
-  useEffect(() => {
-    const controller = new AbortController();
-    loadRecipeCatalog(controller.signal)
-      .then(setAllRecipes)
-      .catch(() => undefined);
-    return () => controller.abort();
-  }, []);
+  const allRecipes = useCatalogQuery(loadRecipeCatalog, peekRecipeCatalog).data ?? [];
   // "Read all" is offered only when the clamp actually hides text.
   const [aboutCut, setAboutCut] = useState(false);
   // The release words for capabilities and statuses. Without them the page still shows the raw names.
-  const [vocabulary, setVocabulary] = useState<Vocabulary | null>(peekVocabulary);
-  useEffect(() => {
-    const controller = new AbortController();
-    getVocabulary(controller.signal)
-      .then(setVocabulary)
-      .catch(() => undefined);
-    return () => controller.abort();
-  }, []);
-  useEffect(() => {
-    const controller = new AbortController();
-    setError(false);
-    getRecipe(publisher, slug, controller.signal)
-      .then(setRecipe)
-      .catch(() => {
-        if (!controller.signal.aborted) setError(true);
-      });
-    return () => controller.abort();
-  }, [publisher, slug, attempt]);
+  const vocabulary = useCatalogQuery(getVocabulary, peekVocabulary).data;
   usePageMeta(recipeMeta(recipe?.title));
   useNoindex(error);
   if (error)
@@ -68,7 +49,7 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
         <h1>Recipe unavailable</h1>
         <p>It may be hidden, removed from listings, or the catalog may be offline.</p>
         <p className="status-actions">
-          <button type="button" className="text-link" onClick={() => setAttempt(attempt + 1)}>
+          <button type="button" className="text-link" onClick={() => query.retry()}>
             Retry
           </button>{" "}
           ·{" "}

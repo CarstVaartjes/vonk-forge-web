@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import type { RecipeSummary } from "../api/client";
 import { readMySparks, saveMySparks } from "../my-sparks";
 import { RecipesPage } from "./recipes";
-import { catalogFacts, vocabularyFixture } from "../vocabulary.fixture";
+import { catalogFacts, vocabularyFixture } from "../api/catalog-factory.fixture";
 
 const { loadRecipeCatalog, getVocabulary } = vi.hoisted(() => ({
   loadRecipeCatalog: vi.fn(),

@@ -9,7 +9,7 @@ import {
 } from "react";
 
 import { newestFirst, type CatalogSummary, type RecipeRow } from "./catalog-stats";
-import { gibLabel } from "./catalog-filters";
+import { gibLabel } from "./lib/format";
 
 // One recipe is one lit, outlined or hollow mark; the state comes from two catalog facts only
 // (the vocabulary's verified flag and whether a hardware pass is on record), never from a status word.

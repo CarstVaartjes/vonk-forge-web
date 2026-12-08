@@ -8,7 +8,7 @@ import {
   makeRecipe,
   notYetVerified,
 } from "./api/catalog-factory.fixture";
-import { parseLibraryIndex, recipesFromIndex } from "./api/static-catalog";
+import { parseLibraryIndex, recipesFromIndex } from "./api/fetch-index";
 import { type CatalogSummary, deriveCatalogStats } from "./catalog-stats";
 
 const multimodal = [

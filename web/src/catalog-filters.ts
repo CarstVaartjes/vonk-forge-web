@@ -78,7 +78,7 @@ export type FilterFacet =
   | "disk"
   | "memory";
 
-interface CatalogFilters {
+export interface CatalogFilters {
   query: string;
   // A model type (capability category) id from the release vocabulary; "" is every type.
   type: string;
@@ -401,15 +401,6 @@ export function sortRecipes(
     const result = comparison || tieBreak;
     return direction === "desc" ? -result : result;
   });
-}
-
-// Memory and disk sizes in GiB, as the catalog tables and the showcase show them.
-// `decimals` fixes the digits after the point (the recipe page shows one); without it a size of
-// 10 GiB or more is a whole number.
-export function gibLabel(value: number | undefined, decimals?: number): string {
-  if (value === undefined) return "Not declared";
-  const gib = value / 1024 ** 3;
-  return `${gib.toFixed(decimals ?? (gib >= 10 ? 0 : 1))} GiB`;
 }
 
 export function humanize(value: string): string {

@@ -1,4 +1,4 @@
-import { gibLabel } from "./catalog-filters";
+import { gibLabel } from "./lib/format";
 
 // What the recipe needs from each Spark, drawn as one model across its Sparks: the model name over a
 // bracket that joins one slab per Spark, each with the peak a hardware run measured (only when the

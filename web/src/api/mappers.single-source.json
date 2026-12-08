@@ -2,7 +2,7 @@
   {
     "id": "catalog.runtime-memory",
     "kind": "memory-projection",
-    "owner": { "file": "web/src/api/static-catalog.ts", "selector": "nodeResources" },
+    "owner": { "file": "web/src/api/mappers.ts", "selector": "nodeResources" },
     "derive": "project peak_bytes only; reserve_bytes is informational in the Controller contract",
     "source": {
       "repository": "CarstVaartjes/vonk-forge",

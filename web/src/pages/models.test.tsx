@@ -3,8 +3,9 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import type { ModelPage, ModelSummary } from "../api/client";
 import { typesOf } from "../vocabulary";
-import { catalogFacts, vocabularyFixture } from "../vocabulary.fixture";
-import { ModelDetailPage, ModelsPage } from "./models";
+import { catalogFacts, vocabularyFixture } from "../api/catalog-factory.fixture";
+import { ModelDetailPage } from "./model-detail";
+import { ModelsPage } from "./models";
 
 const { getModel, getVocabulary, listModels, loadRecipeCatalog } = vi.hoisted(() => ({
   getModel: vi.fn(),

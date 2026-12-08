@@ -1,7 +1,7 @@
 // Builds catalog-summary.json from the verified index. recipe-release.mjs runs
 // this under Node right after it verifies the release, using the same adapter,
 // type mapping and derivation the pages use: there is no second hand-written count.
-import { parseLibraryIndex, recipesFromIndex } from "./api/static-catalog.ts";
+import { parseLibraryIndex, recipesFromIndex } from "./api/fetch-index.ts";
 import { deriveCatalogStats, parseCatalogSummary, type CatalogSummary } from "./catalog-stats.ts";
 
 export function buildCatalogSummary(

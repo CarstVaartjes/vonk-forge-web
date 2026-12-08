@@ -13,7 +13,7 @@ import {
   sortRecipes,
   sparksFewerLabel,
 } from "./catalog-filters";
-import { catalogFacts } from "./vocabulary.fixture";
+import { catalogFacts } from "./api/catalog-factory.fixture";
 
 function recipe(
   slug: string,

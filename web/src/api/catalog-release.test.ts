@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import type { CatalogIndex } from "./catalog-types";
 import { typesOf } from "../vocabulary";
-import { parseLibraryIndex, recipesFromIndex } from "./static-catalog";
+import { parseLibraryIndex, recipesFromIndex } from "./fetch-index";
 
 // The release the CI step fetched and verified (web/public/catalog), read through the
 // adapter exactly as the Pages build does. Locally the file exists after `npm run catalog`;

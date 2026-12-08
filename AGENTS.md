@@ -45,7 +45,7 @@ Keep repository, CI, deployment, and physical Spark evidence separate.
   fields only through those types: no `record()`/`text()` defaults on them, and
   build every fixture entry against them with the factory in
   `web/src/api/catalog-factory.fixture.ts` (`makeModel`, `makeRecipe`, `makeCatalog`: a valid default
-  per kind, deep overrides; a test builds only the entries it asserts on, never a snapshot of a
+  per kind, deep overrides; `catalogFacts` for a hand-built recipe summary; a test builds only the entries it asserts on, never a snapshot of a
   release), so a field the contract lacks fails `tsc`.
   Reject an index the adapter does not understand instead of rendering an empty
   or defaulted catalog.
@@ -83,7 +83,7 @@ Keep repository, CI, deployment, and physical Spark evidence separate.
   and lists hierarchy Models only, with their variants inside. The variants of one `lineage` (family, line, model)
   are one Model; that triple is unique (the slug pattern allows `--`, but no published slug contains it), and the
   page address and the catalog `model` parameter are built from it (`modelGroups` in
-  `web/src/api/static-catalog.ts`). A variant without lineage (a drafter, encoder) has no place in the hierarchy:
+  `web/src/api/model-groups.ts`). A variant without lineage (a drafter, encoder) has no place in the hierarchy:
   no row, no address. An address that is not a Model shows the not-found panel.
   A Model page leads with the recipes that run exactly that Model (`recipeMatches` with the `model` filter), narrowed by
   the visitor's remembered Spark pick; "Compare recipes" links `/recipes?model=<publisher>/<slug>` plus that pick. The Model
@@ -101,9 +101,10 @@ Keep repository, CI, deployment, and physical Spark evidence separate.
 - Navigation has one owner, `web/src/router.ts` (history.pushState/popstate over the one route list in `web/src/routes.ts`;
   no router dependency). Every non-home page is a `React.lazy` chunk loaded by `preparePage` in `web/src/app.tsx` before it
   is shown; the entry chunk keeps home (under the 200 kB gzipped budget). The loaded catalog index is cached in
-  `web/src/api/static-catalog.ts` together with everything derived from it (recipes, Models, model documents by
+  `web/src/api/fetch-index.ts` together with everything derived from it (recipes, Models, model documents by
   reference, all built once per index with `Map` joins, never a `.find` per row); a page starts from the `peek*` accessors
-  in `api/client.ts`, so moving between pages makes no request and draws no loading panel. A page reads its URL at mount
+  in `api/client.ts` through `useCatalogQuery` (`web/src/hooks/use-catalog-query.ts`: start from the peek, load, abort on
+  leave, Retry), so moving between pages makes no request and draws no loading panel. A page reads its URL at mount
   (the router remounts it on every navigation that changes the path or the query, even back to the same list address), writes its own filters with `history.replaceState` only, and an in-app link is a
   plain `<a href>`: do not add click handlers that navigate. `e2e/client-routing.spec.ts` covers one index request,
   no loading text, focus on the heading, scroll on Back, and modified clicks.
@@ -189,5 +190,7 @@ and an update to `/privacy`. So does a new
   production deployment.
 - [Release verifier](web/scripts/recipe-release.mjs): how the Pages build
   fetches and verifies the signed recipe-library release.
-- [Catalog adapter](web/src/api/static-catalog.ts): how the verified index
-  becomes model and recipe pages.
+- Catalog adapter, in three layers: [fetch-index](web/src/api/fetch-index.ts) reads, accepts and
+  caches the verified index and serves the pages' views of it; [mappers](web/src/api/mappers.ts)
+  turns a recipe entry into what the pages show; [model-groups](web/src/api/model-groups.ts) builds
+  the hierarchy Models. Each imports only the layer below it.

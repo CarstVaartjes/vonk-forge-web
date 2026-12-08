@@ -13,7 +13,7 @@ import {
   getStaticVocabulary,
   listStaticModels,
   listStaticRecipeCatalog,
-} from "./static-catalog";
+} from "./fetch-index";
 
 // A model's license as the catalog published it: shown for information, never a gate.
 export interface License {

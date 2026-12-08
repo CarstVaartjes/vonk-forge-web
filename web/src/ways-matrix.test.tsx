@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 
-import { catalogFacts } from "./vocabulary.fixture";
+import { catalogFacts } from "./api/catalog-factory.fixture";
 import type { StatsRecipe } from "./catalog-stats";
 import { WaysMatrix } from "./ways-matrix";
 
