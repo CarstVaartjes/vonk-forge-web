@@ -437,3 +437,12 @@ test("explains each status shown with the release's meaning, links every badge t
     expect(link).toHaveAttribute("href", "#how-recipes-are-verified");
   }
 });
+
+test("a failed load says why and Try again loads the list", async () => {
+  loadRecipeCatalog.mockRejectedValueOnce(new Error("Recipe library returned 503"));
+  render(<RecipesPage />);
+  expect(await screen.findByRole("alert")).toHaveTextContent("Recipe library returned 503");
+  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+  expect(await screen.findByRole("link", { name: "Qwen Fast" })).toBeVisible();
+  expect(screen.queryByRole("alert")).toBeNull();
+});
