@@ -104,7 +104,9 @@ Keep repository, CI, deployment, and physical Spark evidence separate.
   `web/src/api/fetch-index.ts` together with everything derived from it (recipes, Models, model documents by
   reference, all built once per index with `Map` joins, never a `.find` per row); a page starts from the `peek*` accessors
   in `api/client.ts` through `useCatalogQuery` (`web/src/hooks/use-catalog-query.ts`: start from the peek, load, abort on
-  leave, Retry), so moving between pages makes no request and draws no loading panel. A page reads its URL at mount
+  leave, Retry), so moving between pages makes no request and draws no loading panel. Both catalog lists page with
+  `web/src/components/catalog-pagination.tsx`; sizes in GiB come from `gibLabel` in `web/src/lib/format.ts`, and a helper
+  with one importer stays private in the file that uses it. A page reads its URL at mount
   (the router remounts it on every navigation that changes the path or the query, even back to the same list address), writes its own filters with `history.replaceState` only, and an in-app link is a
   plain `<a href>`: do not add click handlers that navigate. `e2e/client-routing.spec.ts` covers one index request,
   no loading text, focus on the heading, scroll on Back, and modified clicks.
@@ -193,4 +195,4 @@ and an update to `/privacy`. So does a new
 - Catalog adapter, in three layers: [fetch-index](web/src/api/fetch-index.ts) reads, accepts and
   caches the verified index and serves the pages' views of it; [mappers](web/src/api/mappers.ts)
   turns a recipe entry into what the pages show; [model-groups](web/src/api/model-groups.ts) builds
-  the hierarchy Models. Each imports only the layer below it.
+  the hierarchy Models. Each imports only layers below it (fetch-index imports both).

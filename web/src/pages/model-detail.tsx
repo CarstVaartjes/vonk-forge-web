@@ -20,11 +20,29 @@ import {
   sortRecipes,
 } from "../catalog-filters";
 import { useCatalogQuery } from "../hooks/use-catalog-query";
-import { compactRevision, formatBytes, versionLabel } from "../lib/format";
-import { modelCapabilities } from "../model-filters";
+import { modelCapabilities, versionLabel } from "../model-filters";
 import { readMySparks } from "../my-sparks";
 import { capabilityLabel, type Vocabulary } from "../vocabulary";
 import { WaysMatrix } from "../ways-matrix";
+
+// A size in the largest binary unit that keeps it at 1 or more (a model variant's download and
+// installed weights).
+function formatBytes(value?: number | null): string {
+  if (!value) return "Not declared";
+  const units = ["B", "KiB", "MiB", "GiB", "TiB"];
+  let amount = value;
+  let unit = 0;
+  while (amount >= 1024 && unit < units.length - 1) {
+    amount /= 1024;
+    unit += 1;
+  }
+  return `${amount >= 10 || unit === 0 ? Math.round(amount) : amount.toFixed(1)} ${units[unit]}`;
+}
+
+// A content digest or source revision reads as its first eight characters.
+function compactRevision(value: string): string {
+  return /^[0-9a-f]{40,64}$/i.test(value) ? `${value.slice(0, 8)}…` : value;
+}
 
 // `requires_token` is retired in the recipe library: newer catalogs leave it
 // out, so access is shown only when a catalog still declares it.

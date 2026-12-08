@@ -1,5 +1,6 @@
 import { CommandBlock } from "../../command-block";
-import { composeStartCommand, controllerInstallCommand } from "../../install-command";
+import { controllerInstallCommand } from "../../install-command";
+import { composeStartCommand } from "./lab-mode";
 import { repository } from "../../repository";
 
 export const tailscaleRunbook = `${repository}/blob/main/docs/runbooks/tailscale.md`;

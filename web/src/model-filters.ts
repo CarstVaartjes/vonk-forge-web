@@ -2,7 +2,14 @@ import type { ModelSummary } from "./api/client";
 import { nodeCountMatches, type SparkFilter } from "./catalog-filters";
 import { readMySparks } from "./my-sparks";
 
-// The Models page's filters: what it reads from the URL and how a Model matches them.
+// The Models page's filters (what it reads from the URL and how a Model matches them), and the
+// version label its rows and the Model page share.
+
+// A version the library names (1.0, 2512) stays; a bare commit hash reads as
+// its first eight characters, like the identity codes beside it.
+export function versionLabel(value: string): string {
+  return /^[0-9a-f]{32,64}$/i.test(value) ? `${value.slice(0, 8)}…` : value;
+}
 
 export function modelCapabilities(model: ModelSummary): string[] {
   return Array.from(new Set(model.versions.flatMap((version) => version.capabilities)));

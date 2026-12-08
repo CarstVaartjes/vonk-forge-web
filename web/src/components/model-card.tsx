@@ -1,7 +1,6 @@
 import type { ModelSummary } from "../api/client";
 import { engineLabel } from "../catalog-filters";
-import { versionLabel } from "../lib/format";
-import { modelCapabilities, recipeCount, runsOf } from "../model-filters";
+import { modelCapabilities, recipeCount, runsOf, versionLabel } from "../model-filters";
 import { capabilityLabel, type Vocabulary } from "../vocabulary";
 
 // One version reads as itself; several read as a count, and the detail page
