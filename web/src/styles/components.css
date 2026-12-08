@@ -198,13 +198,7 @@
   grid-row: 3;
   line-height: 1.55;
 }
-.compact-paths > article > ul {
-  grid-column: 2 / -1;
-  margin: 1rem 0 0;
-  padding: 1rem 0 0;
-}
-.compact-paths > article > .button,
-.compact-paths > article > .text-link {
+.compact-paths > article > .button {
   grid-column: 3;
   grid-row: 1 / span 3;
   align-self: center;
@@ -264,4 +258,250 @@
 .site-footer nav {
   flex-wrap: wrap;
   gap: 1.25rem;
+}
+/* The one command block: recess background, gold prompt, green command, Copy with a 3:1 border. */
+.command-block {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctl);
+  background: var(--recess);
+}
+
+.command-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0.4rem 0.35rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.command-block-head > span:first-child {
+  display: block;
+  min-width: 0;
+  color: var(--muted);
+  font: 700 var(--t-label) / 1.4 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.command-copy {
+  flex: none;
+  min-height: 1.9rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--line-control);
+  border-radius: var(--r-ctl);
+  color: var(--ink);
+  background: transparent;
+  font: 700 var(--t-label) var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--fast) var(--ease);
+}
+
+.command-copy:hover {
+  background: var(--raised);
+}
+
+.command-block pre {
+  max-width: 100%;
+  margin: 0;
+  padding: 0.9rem;
+  padding-inline-end: 1.5rem;
+  overflow-x: auto;
+  /* A long command scrolls, never wraps. The edge shade shows more is there and goes away at the end. */
+  background:
+    linear-gradient(to right, var(--recess), var(--recess)) left center / 1.5rem 100% no-repeat
+    local,
+    linear-gradient(to left, var(--recess), var(--recess)) right center / 1.5rem 100% no-repeat
+    local,
+    linear-gradient(to right, var(--line-strong), transparent) left center / 0.9rem 100% no-repeat
+    scroll,
+    linear-gradient(to left, var(--line-strong), transparent) right center / 0.9rem 100% no-repeat
+    scroll;
+  color: var(--green-text);
+  font: 500 var(--t-small) / 1.6 var(--mono);
+  white-space: pre;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.command-block code {
+  font: inherit;
+}
+
+/* The prompt is drawn, not text: it is never selected or copied. */
+.command-block code.prompted::before {
+  color: var(--gold);
+  content: "$ ";
+  user-select: none;
+}
+
+@media (pointer: coarse), (max-width: 720px) {
+  .command-copy {
+    min-height: 2.75rem;
+  }
+}
+.compact-paths > article {
+  min-height: 22rem;
+}
+.compact-paths .button {
+  margin-top: auto;
+}
+/* A shape plus a word, never a filled pill and never colour alone:
+   circle with a ring = ok, diamond = warning, square = failure, hollow circle = not verified or unknown. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.status::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.status.ok {
+  color: var(--ok);
+}
+.status.ok::before {
+  box-shadow: 0 0 0 3px rgb(163 217 58 / 16%);
+}
+.status.warn {
+  color: var(--warn);
+}
+.status.warn::before {
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.status.off {
+  color: var(--muted);
+}
+.status.off::before {
+  border: 1.5px solid currentColor;
+  background: transparent;
+}
+
+/* A small outlined label (official or community recipe, token required). */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.6rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctl);
+  color: var(--muted);
+  font: 600 var(--t-label) var(--mono);
+}
+
+.tag.official {
+  border-color: var(--gold-dim);
+  color: var(--gold-soft);
+}
+.warning {
+  padding: 0.8rem;
+  border-left: 1px solid var(--bad);
+  color: var(--ink);
+  background: var(--bad-wash);
+}
+
+.status-panel {
+  margin: 4rem auto;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--panel);
+}
+
+.status-panel.error {
+  border-color: rgb(255 122 107 / 45%);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 1040px) {
+  .section-heading {
+    grid-template-columns: 1fr;
+  }
+  .section-heading > p:last-child {
+    max-width: 38rem;
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .hero-actions .button {
+    width: 100%;
+  }
+  .control-path-grid {
+    grid-template-columns: 1fr;
+  }
+  .control-path-grid > article {
+    min-height: 21rem;
+  }
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .site-footer nav {
+    width: 100%;
+    gap: 0.75rem 1.25rem;
+  }
+  .compact-paths > article {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+    min-height: 0;
+  }
+  .compact-paths > article > .path-number {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+  }
+  .compact-paths > article > .guide-meta,
+  .compact-paths > article > h3,
+  .compact-paths > article > p,
+  .compact-paths > article > .button {
+    grid-column: 2;
+  }
+  .compact-paths > article > h3 {
+    grid-row: 1;
+  }
+  .compact-paths > article > .guide-meta {
+    grid-row: 2;
+  }
+  .compact-paths > article > p {
+    grid-row: 3;
+  }
+  .compact-paths > article > .button {
+    grid-row: 4;
+    justify-self: start;
+  }
 }

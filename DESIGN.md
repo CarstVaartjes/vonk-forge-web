@@ -212,22 +212,17 @@ The stylesheet uses these sizes and only these (`--t-display`, `--t-h2`, `--t-h3
 
 ## Where styles live
 
-The stylesheet is `web/src/styles/`: `index.css` is the one entry (imported by `main.tsx`) and lists every module with `@import`, in the order that is the cascade. The modules were cut from the old single file in source order and no rule was moved, so a component's rules can continue in a later module. Reordering the list, or moving a rule across modules, changes which rule wins.
+The stylesheet is `web/src/styles/`: `index.css` is the one entry (imported by `main.tsx`) and imports seven modules in cascade order: tokens, base, layout, components, guides, catalog, home. The shared modules come first and the page modules after them. Each module holds its own narrow-width and motion `@media` rules, next to the rules they override. A rule goes in the module of the page that renders it, after the rules it overrides there. When rules have equal specificity, the later one wins.
 
 - `tokens.css`: both themes' tokens as `light-dark()` pairs under `color-scheme: dark` (dark is the default; `[data-theme=light]` sets `color-scheme: light`, plus the shadow and glow shapes that are not colours); `styles.test.ts` reads this module for the contrast checks.
-- `base.css`: reset, typography, plain links, focus ring, skip link, textarea.
-- `layout.css`: site shell, header, brand, navigation, release pill, theme switch and menu button, narrow-width header.
-- `components.css`: buttons, section headings, control-path and compact-path grids, catalog tabs, site footer.
-- `guides.css`: architecture, trust boundary, contract pipeline and the other guide sections.
-- `control.css`: control guide, guide jump, credential warning.
-- `install-command.css`: the command block, privacy content, verification, preflight checks, install lanes, runbook links, then the start of the catalog page rules (`.catalog-page`, `.detail-page`, page intro, filters).
-- `catalog.css`: catalog browser, toolbar, results table, readiness. `models.css`: Models index and Model page, the public-contract explainer.
-- `status-and-publishing.css`: hash, status, tag, warning, status panel, visually hidden, publishing path and boundary.
-- `responsive.css`: the site-wide narrow-width rules for the guides, catalog and publishing pages, and their reduced-motion rule.
-- `home.css`: home story, product shot, tour, security map, private ledger, closing; `agent-session.css`: agent session, agent contract, secure remote intro; `setup.css`: Spark setup tiles and facets, rolling hero numbers; `home-hero.css`: type tabs, example-setup showcase, status legend, hero; `home-wall.css`: product screenshot frame, card, picker and answer, catalog wall; `home-evidence.css`: evidence pairs, meanings, receipt, creators.
-- `recipe-detail.css`: recipe detail header, facts, provenance; `recipe-family.css`: run command, Spark unit rows, ways matrix; `motion-and-picks.css`: motion under `prefers-reduced-motion: no-preference`, then the recipe catalog's first screen and the Spark pick answer.
+- `base.css`: reset, typography, plain links, focus ring, skip link, textarea, and the site-wide reduced-motion rule.
+- `layout.css`: site shell, header, brand, navigation, release pill, theme switch and menu button, and the narrow-width shell and header.
+- `components.css`: the pieces every page shares: buttons, section headings, control-path and compact-path grids, catalog tabs, site footer, command block, status, tag, warning, status panel, visually hidden.
+- `guides.css`: the guide pages: architecture, trust boundary, contract pipeline, control guide and CLI contract, guide jump, install lanes, preflight and verification, privacy, publishing path and boundary, and the example-setup showcase.
+- `catalog.css`: the Recipes and Models pages, a recipe page and a Model page: page intro, toolbar, results table, readiness, Models index and Model page, public-contract explainer, Spark setup tiles and type tabs, status legend, recipe detail, run command, Spark unit rows, ways matrix.
+- `home.css`: home hero, rolling numbers, product shot and tour, agent session, security map, private ledger, card, picker and answer, catalog wall, evidence pairs, meanings, receipt, creators, and the home motion under `prefers-reduced-motion: no-preference`.
 
-Known spreads, because the source order was kept: `.compact-paths` (components, responsive), `.home-facts` (home, setup, responsive), `.detail-*` (install-command, models, recipe-detail, recipe-family), `.site-footer` (layout navigation, components), `.catalog-*` (install-command, catalog, setup, home-hero, motion-and-picks), `.answer*` (home-wall, motion-and-picks), and strays inside `home-hero.css` (showcase and status-legend rules among the hero rules). Search all modules for a selector before editing it.
+A recipe page reuses home pieces (`.card`, `.receipt`, `.meter`, `.wall-key`). Its rules sit in `catalog.css`, which loads before `home.css`, so they restyle those pieces with a selector more specific than any home rule that sets the same property (`.way .wall-key`).
 
 ## Layout
 

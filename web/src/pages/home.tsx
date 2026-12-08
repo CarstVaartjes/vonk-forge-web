@@ -46,8 +46,8 @@ const agentSession = [
   { comment: "API base and model name for your clients.", command: "vonkctl profile endpoint" },
 ];
 
-function StateDot({ tone = "ready" }: { tone?: "ready" | "source" }) {
-  return <span className={`state-dot ${tone}`} aria-hidden="true" />;
+function StateDot() {
+  return <span className="state-dot" aria-hidden="true" />;
 }
 
 function ProductShot({
