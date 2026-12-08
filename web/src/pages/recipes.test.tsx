@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import type { RecipeSummary } from "../api/client";
 import { readMySparks, saveMySparks } from "../my-sparks";
 import { RecipesPage } from "./recipes";
-import { catalogFacts, vocabularyFixture } from "../vocabulary.fixture";
+import { catalogFacts, vocabularyFixture } from "../api/catalog-factory.fixture";
 
 const { loadRecipeCatalog, getVocabulary } = vi.hoisted(() => ({
   loadRecipeCatalog: vi.fn(),
@@ -436,4 +436,13 @@ test("explains each status shown with the release's meaning, links every badge t
   for (const link of [known, unknown]) {
     expect(link).toHaveAttribute("href", "#how-recipes-are-verified");
   }
+});
+
+test("a failed load says why and Try again loads the list", async () => {
+  loadRecipeCatalog.mockRejectedValueOnce(new Error("Recipe library returned 503"));
+  render(<RecipesPage />);
+  expect(await screen.findByRole("alert")).toHaveTextContent("Recipe library returned 503");
+  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+  expect(await screen.findByRole("link", { name: "Qwen Fast" })).toBeVisible();
+  expect(screen.queryByRole("alert")).toBeNull();
 });

@@ -1,5 +1,5 @@
 import { formatDate } from "./dates";
-import { gibLabel } from "./catalog-filters";
+import { gibLabel } from "./lib/format";
 import type { ReceiptFacts } from "./catalog-stats";
 
 // The one lead line of a pass. Without a Spark count it says only that the recipe passed; the

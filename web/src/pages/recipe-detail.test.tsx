@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 
 import type { RecipeDetail } from "../api/client";
 import { RecipeDetailPage } from "./recipe-detail";
-import { catalogFacts, vocabularyFixture } from "../vocabulary.fixture";
+import { catalogFacts, vocabularyFixture } from "../api/catalog-factory.fixture";
 
 const { getRecipe, getVocabulary, loadRecipeCatalog } = vi.hoisted(() => ({
   getRecipe: vi.fn(),

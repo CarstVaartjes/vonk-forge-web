@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { deriveCatalogStats, parseCatalogSummary, type StatsRecipe } from "./catalog-stats";
-import { catalogFacts, vocabularyFixture } from "./vocabulary.fixture";
+import { catalogFacts, vocabularyFixture } from "./api/catalog-factory.fixture";
 
 const UPDATED = "2026-11-13T00:05:47Z";
 

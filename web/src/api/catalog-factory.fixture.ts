@@ -4,7 +4,9 @@
 // copy is `vocabulary`, the published words, which the single-source guard compares the site against.
 import { createHash } from "node:crypto";
 
+import { isVerifiedStatus, typesOf } from "../vocabulary";
 import type { CatalogIndex, CatalogModelEntry, CatalogRecipeEntry } from "./catalog-types";
+import type { RecipeSummary } from "./client";
 
 // Arrays and scalars replace; objects merge. `null` is a value (an absent optional document).
 export type Overrides<T> = T extends readonly unknown[]
@@ -575,5 +577,21 @@ export function makeCatalog(
     families: families ?? [],
     catalog_entities: catalogModels,
     recipes: recipes ?? [makeRecipe({}, { model: catalogModels[0]! })],
+  };
+}
+
+// The real vocabulary of a release, and the two recipe facts the adapter derives from it, for tests
+// that build recipe summaries by hand. Nothing changed since the last test unless a test says so.
+export const vocabularyFixture = catalogEnvelope.vocabulary;
+
+export function catalogFacts(
+  facts: Omit<RecipeSummary["catalog"], "types" | "verified" | "updated_since_test"> &
+    Partial<Pick<RecipeSummary["catalog"], "updated_since_test">>,
+): RecipeSummary["catalog"] {
+  return {
+    updated_since_test: [],
+    ...facts,
+    types: typesOf(vocabularyFixture, facts.capabilities),
+    verified: isVerifiedStatus(vocabularyFixture, facts.qualification),
   };
 }

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { capabilityLabel, isVerifiedStatus, statusMeaning, typeLabel, typesOf } from "./vocabulary";
-import { vocabularyFixture as vocabulary } from "./vocabulary.fixture";
+import { vocabularyFixture as vocabulary } from "./api/catalog-factory.fixture";
 
 describe("the release vocabulary", () => {
   test("a model can be several types in vocabulary order, and an unknown capability is none", () => {

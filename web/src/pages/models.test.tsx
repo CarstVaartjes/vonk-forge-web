@@ -3,8 +3,9 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import type { ModelPage, ModelSummary } from "../api/client";
 import { typesOf } from "../vocabulary";
-import { catalogFacts, vocabularyFixture } from "../vocabulary.fixture";
-import { ModelDetailPage, ModelsPage } from "./models";
+import { catalogFacts, vocabularyFixture } from "../api/catalog-factory.fixture";
+import { ModelDetailPage } from "./model-detail";
+import { ModelsPage } from "./models";
 
 const { getModel, getVocabulary, listModels, loadRecipeCatalog } = vi.hoisted(() => ({
   getModel: vi.fn(),
@@ -218,8 +219,10 @@ describe("public model browse", () => {
     listModels.mockRejectedValueOnce(new Error("offline"));
     render(<ModelsPage />);
     await waitFor(() => expect(screen.getByRole("alert")).toBeVisible());
-    expect(screen.getByRole("button", { name: "Retry" })).toBeVisible();
     expect(screen.queryByText("Loading models…")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(await screen.findByText("13 of 13 models")).toBeVisible();
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   test("keeps the full source revision available on the model version detail", async () => {
@@ -481,5 +484,17 @@ describe("model page leads with its recipes", () => {
       "href",
       "/recipes?model=publisher%2Fmodel-1&sparks=1",
     );
+  });
+
+  test("a failed load offers Retry, which loads the Model again; a missing Model offers the list", async () => {
+    getModel.mockRejectedValueOnce(new Error("offline"));
+    render(<ModelDetailPage publisher="publisher" slug="model-1" />);
+    fireEvent.click(await screen.findByRole("button", { name: "Retry" }));
+    expect(await screen.findByRole("heading", { name: "Model 1" })).toBeVisible();
+    cleanup();
+    getModel.mockRejectedValueOnce(new Error("Model not found in the public library"));
+    render(<ModelDetailPage publisher="publisher" slug="model-1" />);
+    expect(await screen.findByRole("link", { name: "All models" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
   });
 });

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { deriveCatalogStats } from "../catalog-stats";
 import type { RecipeSummary } from "../api/client";
 import { HomePage } from "./home";
-import { catalogFacts, vocabularyFixture } from "../vocabulary.fixture";
+import { catalogFacts, vocabularyFixture } from "../api/catalog-factory.fixture";
 
 const { getCatalogSummary, listModels, loadRecipeCatalog } = vi.hoisted(() => ({
   getCatalogSummary: vi.fn(),

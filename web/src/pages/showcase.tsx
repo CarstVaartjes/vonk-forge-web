@@ -3,7 +3,7 @@ import { usePageMeta } from "../page-meta";
 import { PAGE_META } from "../route-meta";
 
 import { loadRecipeCatalog, peekRecipeCatalog, type RecipeSummary } from "../api/client";
-import { gibLabel } from "../catalog-filters";
+import { gibLabel } from "../lib/format";
 import {
   ROLE_CLASS,
   ROLE_LABELS,

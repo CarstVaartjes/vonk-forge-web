@@ -2,7 +2,7 @@
 import { describe, expect, test } from "vitest";
 
 import { makeCatalog, makeModel, makeRecipe } from "../src/api/catalog-factory.fixture.ts";
-import { modelsFromIndex, recipesFromIndex } from "../src/api/static-catalog.ts";
+import { modelsFromIndex, recipesFromIndex } from "../src/api/fetch-index.ts";
 import { routeFiles } from "./route-pages.mjs";
 
 const template = '<html><head><script src="/x.js"></script></head><body></body></html>';

@@ -8,7 +8,7 @@ import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { modelsFromIndex, parseLibraryIndex, recipesFromIndex } from "../src/api/static-catalog.ts";
+import { modelsFromIndex, parseLibraryIndex, recipesFromIndex } from "../src/api/fetch-index.ts";
 import {
   NOT_FOUND_META,
   PAGE_META,

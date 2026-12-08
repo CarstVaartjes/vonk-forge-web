@@ -9,7 +9,6 @@ import {
 } from "./catalog-factory.fixture";
 import type { CatalogIndex } from "./catalog-types";
 import {
-  displayTitle,
   getStaticLibraryRelease,
   getStaticModel,
   getStaticVocabulary,
@@ -17,7 +16,8 @@ import {
   listStaticModels,
   listStaticRecipeCatalog,
   resetStaticCatalogCacheForTests,
-} from "./static-catalog";
+} from "./fetch-index";
+import { displayTitle } from "./model-groups";
 
 const nvidia = "gemma-4-e2b-it-nvidia-vllm-single";
 const eight = "inkling-975b-a41b-nvfp4-sglang-eight";
