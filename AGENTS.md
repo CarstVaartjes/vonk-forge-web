@@ -17,7 +17,7 @@ Keep repository, CI, deployment, and physical Spark evidence separate.
 
 ## Working agreement
 
-- Styles live in `web/src/styles/` (module map in `DESIGN.md`, "Where styles live"). `index.css` imports the modules in cascade order; add a rule after the rules it overrides, in the module that holds them; never reorder the imports, and keep tokens in `tokens.css`.
+- Styles live in `web/src/styles/` (module map in `DESIGN.md`, "Where styles live"). `index.css` imports the modules in cascade order (tokens, base, layout, components, guides, catalog, home); put a rule in the module of the page that renders it, after the rules it overrides, with its `@media` variants in the same module; keep tokens in `tokens.css`.
 
 - TypeScript: `web/` type-checks and builds with typescript 7. The compiler API and
   `openapi-typescript` (which peers typescript 5) live in the nested `web/tools/ts-api`

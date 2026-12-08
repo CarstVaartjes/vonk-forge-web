@@ -218,3 +218,19 @@ button.text-link {
   gap: 0.9rem;
   margin-top: 2rem;
 }
+
+@media (max-width: 720px) {
+  .site-shell {
+    width: min(100% - 1.5rem, 1220px);
+  }
+  .site-header {
+    position: relative;
+    min-height: 4.25rem;
+  }
+  .site-header-end {
+    gap: 0.4rem;
+  }
+  .brand-name {
+    display: none;
+  }
+}
