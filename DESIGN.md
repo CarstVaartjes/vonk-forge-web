@@ -222,7 +222,7 @@ The stylesheet is `web/src/styles/`: `index.css` is the one entry (imported by `
 - `catalog.css`: the Recipes and Models pages, a recipe page and a Model page: page intro, toolbar, results table, readiness, Models index and Model page, public-contract explainer, Spark setup tiles and type tabs, status legend, recipe detail, run command, Spark unit rows, ways matrix.
 - `home.css`: home hero, rolling numbers, product shot and tour, agent session, security map, private ledger, card, picker and answer, catalog wall, evidence pairs, meanings, receipt, creators, and the home motion under `prefers-reduced-motion: no-preference`.
 
-A recipe page reuses home pieces (`.card`, `.receipt`, `.meter`, `.wall-key`). Its rules sit in `catalog.css`, which loads before `home.css`, so they restyle those pieces with a more specific selector (`.way .wall-key`), never an equal one.
+A recipe page reuses home pieces (`.card`, `.receipt`, `.meter`, `.wall-key`). Its rules sit in `catalog.css`, which loads before `home.css`, so they restyle those pieces with a selector more specific than any home rule that sets the same property (`.way .wall-key`).
 
 ## Layout
 
