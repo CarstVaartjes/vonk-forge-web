@@ -81,12 +81,6 @@
   .availability-map {
     grid-template-columns: minmax(0, 1fr) 3.5rem minmax(0, 1fr);
   }
-  .filters {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .filters label:first-child {
-    grid-column: 1 / -1;
-  }
   .scale-grid {
     grid-template-columns: 1fr;
   }
@@ -351,12 +345,6 @@
   .catalog-pagination span {
     grid-column: 1 / -1;
     grid-row: 1;
-  }
-  .filters {
-    grid-template-columns: 1fr;
-  }
-  .filters label:first-child {
-    grid-column: auto;
   }
   .guide-hero {
     min-height: 25rem;

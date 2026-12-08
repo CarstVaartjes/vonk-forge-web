@@ -239,8 +239,7 @@
   font-size: var(--t-small);
   line-height: 1.65;
 }
-.preflight-checks code,
-.preflight-boundary code {
+.preflight-checks code {
   color: var(--ink);
   overflow-wrap: anywhere;
 }
@@ -281,7 +280,6 @@
   letter-spacing: -0.065em;
 }
 
-.install-lane > header > code,
 .install-lane > header > span {
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--line-strong);
@@ -428,9 +426,6 @@
   margin: 0;
   color: var(--muted);
   line-height: 1.6;
-}
-.fleet-choice code {
-  color: var(--ink);
 }
 .fleet-note {
   max-width: 52rem;

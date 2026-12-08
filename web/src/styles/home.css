@@ -36,11 +36,6 @@
   box-shadow: 0 0 0 0.2rem rgb(118 185 0 / 11%);
 }
 
-.state-dot.source {
-  background: var(--gold);
-  box-shadow: 0 0 0 0.2rem rgb(217 181 111 / 11%);
-}
-
 .product-shot {
   min-width: 0;
   margin: 0;
@@ -138,10 +133,6 @@
 
 .tour-grid .agent-session-frame {
   aspect-ratio: auto;
-}
-
-.tour-grid .product-shot:last-child img {
-  object-position: top left;
 }
 
 .security-section {
@@ -366,9 +357,4 @@
 .home-definition code {
   color: var(--green-text);
   font-size: 0.9em;
-}
-
-.home-facts li .state-dot.source {
-  background: var(--gold);
-  box-shadow: 0 0 0 0.2rem rgb(217 181 111 / 12%);
 }
