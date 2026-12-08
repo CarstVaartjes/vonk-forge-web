@@ -168,7 +168,8 @@
     Helvetica Neue,
     sans-serif;
 }
-.catalog-search:focus-visible {
+.catalog-search:focus-visible,
+.catalog-more-field select:focus-visible {
   border-color: var(--green);
   outline: 2px solid rgb(118 185 0 / 35%);
   outline-offset: 1px;
@@ -197,7 +198,8 @@
 .catalog-more > summary:hover {
   background: var(--raised);
 }
-.catalog-more > summary:focus-visible {
+.catalog-more > summary:focus-visible,
+button.catalog-sort:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
@@ -244,11 +246,6 @@
     sans-serif;
   letter-spacing: 0;
   text-transform: none;
-}
-.catalog-more-field select:focus-visible {
-  border-color: var(--green);
-  outline: 2px solid rgb(118 185 0 / 35%);
-  outline-offset: 1px;
 }
 .catalog-more-field option:disabled {
   color: var(--faint);
@@ -302,10 +299,6 @@ button.catalog-sort:hover,
 th[aria-sort="ascending"] .catalog-sort,
 th[aria-sort="descending"] .catalog-sort {
   color: var(--ink);
-}
-button.catalog-sort:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
 }
 .catalog-sort span {
   min-width: 1ch;
@@ -591,7 +584,8 @@ button.catalog-sort:focus-visible {
   font-size: var(--t-body);
   line-height: 1.2;
 }
-.model-row code {
+.model-row code,
+.model-version code {
   color: var(--faint);
   font-size: var(--t-label);
   overflow-wrap: anywhere;
@@ -615,7 +609,8 @@ button.catalog-sort:focus-visible {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.model-row-facts small {
+.model-row-facts small,
+.model-fact-grid dt {
   color: var(--faint);
   font-size: var(--t-label);
   font-weight: 800;
@@ -667,11 +662,6 @@ button.catalog-sort:focus-visible {
   color: var(--ink);
   font-size: var(--t-h3);
   line-height: 1.1;
-}
-.model-version code {
-  color: var(--faint);
-  font-size: var(--t-label);
-  overflow-wrap: anywhere;
 }
 .public-contract-explainer {
   margin: 0.75rem 0 1rem;
@@ -823,7 +813,8 @@ button.catalog-sort:focus-visible {
   content: "";
   background: var(--line-strong);
 }
-.relationship-join::after {
+.relationship-join::after,
+.availability-connector::after {
   position: absolute;
   top: calc(50% - 0.2rem);
   right: -0.1rem;
@@ -976,17 +967,6 @@ button.catalog-sort:focus-visible {
   content: "";
   background: var(--line-strong);
 }
-.availability-connector::after {
-  position: absolute;
-  top: calc(50% - 0.2rem);
-  right: -0.1rem;
-  width: 0.4rem;
-  height: 0.4rem;
-  content: "";
-  border-top: 1px solid var(--green);
-  border-right: 1px solid var(--green);
-  transform: rotate(45deg);
-}
 .availability-connector span {
   z-index: 1;
   padding: 0.25rem;
@@ -1089,13 +1069,6 @@ button.catalog-sort:focus-visible {
 .model-fact-grid > div {
   padding-top: 0.65rem;
   border-top: 1px solid var(--line);
-}
-.model-fact-grid dt {
-  color: var(--faint);
-  font-size: var(--t-label);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 .model-fact-grid dd {
   margin: 0.3rem 0 0;
@@ -1252,21 +1225,24 @@ button.catalog-sort:focus-visible {
   .public-contract-explainer {
     padding: 1.25rem;
   }
-  .model-recipe-relationship {
+  .model-recipe-relationship,
+  .availability-map {
     grid-template-columns: 1fr;
     gap: 0.75rem;
   }
   .relationship-join {
     min-height: 3.5rem;
   }
-  .relationship-join::before {
+  .relationship-join::before,
+  .availability-connector::before {
     top: 0;
     bottom: 0;
     left: 50%;
     width: 1px;
     height: auto;
   }
-  .relationship-join::after {
+  .relationship-join::after,
+  .availability-connector::after {
     top: auto;
     right: auto;
     bottom: -0.1rem;
@@ -1280,34 +1256,13 @@ button.catalog-sort:focus-visible {
   .recipe-options::after {
     display: none;
   }
-  .controller-handoff > header {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-  }
-  .availability-map {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
-  .availability-connector {
-    min-height: 2.5rem;
-  }
-  .availability-connector::before {
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 1px;
-    height: auto;
-  }
-  .availability-connector::after {
-    top: auto;
-    right: auto;
-    bottom: -0.1rem;
-    left: calc(50% - 0.2rem);
-    transform: rotate(135deg);
-  }
+  .controller-handoff > header,
   .availability-run {
     grid-template-columns: 1fr;
     gap: 0.5rem;
+  }
+  .availability-connector {
+    min-height: 2.5rem;
   }
   .model-fact-grid {
     grid-template-columns: 1fr;

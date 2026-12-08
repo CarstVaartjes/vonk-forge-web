@@ -53,7 +53,8 @@
   font-size: var(--t-small);
 }
 
-.product-shot figcaption span {
+.product-shot figcaption span,
+.agent-session figcaption span {
   color: var(--faint);
   font-size: var(--t-label);
   line-height: 1.5;
@@ -422,12 +423,6 @@
   font-size: var(--t-small);
 }
 
-.agent-session figcaption span {
-  color: var(--faint);
-  font-size: var(--t-label);
-  line-height: 1.5;
-}
-
 @media (max-width: 720px) {
   /* Long commands wrap in the terminal panel instead of forcing horizontal scroll. */
   .agent-session-frame pre {
@@ -695,7 +690,8 @@
 .answer > * {
   min-width: 0;
 }
-.answer .big {
+.answer .big,
+.answer-choice .big {
   color: var(--model-ink);
   font: 700 var(--t-answer) / 1 var(--sans);
   letter-spacing: -0.04em;
@@ -707,7 +703,8 @@
   line-height: 1.45;
   font-weight: 600;
 }
-.answer .answer-breakdown {
+.answer .answer-breakdown,
+.answer-total {
   grid-column: 1 / -1;
   color: var(--muted);
   font-size: var(--t-small);
@@ -1365,12 +1362,6 @@
 }
 
 /* After a Spark pick above one: the answer is the two ways to use them, each a link to its catalog list. */
-.answer-total {
-  grid-column: 1 / -1;
-  color: var(--muted);
-  font-size: var(--t-small);
-  font-weight: 400;
-}
 .answer-choices {
   grid-column: 1 / -1;
   display: grid;
@@ -1394,10 +1385,4 @@
 }
 .answer-choice:hover span:last-child {
   text-decoration: underline;
-}
-.answer-choice .big {
-  color: var(--model-ink);
-  font: 700 var(--t-answer) / 1 var(--sans);
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
 }
