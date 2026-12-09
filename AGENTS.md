@@ -62,8 +62,8 @@ Keep repository, CI, deployment, and physical Spark evidence separate.
   literal (`web/src/vocabulary.single-source.json`).
 - The site's Spark-count filter means "needs that many Sparks or fewer" (4+ matches every
   recipe), in one function (`nodeCountMatches` in `web/src/catalog-filters.ts`) shared by the home
-  picker, the catalog and the models page. The Controller's filter still matches the exact count;
-  a Controller follow-up will match this meaning. The exact count is the catalog's `uses=N` parameter
+  picker, the catalog and the models page. The Controller's filter means the same.
+  The exact count is the catalog's `uses=N` parameter
   (recipes needing exactly N Sparks); the home picker links one count per way to use the picked
   Sparks (`/recipes?sparks=2&uses=1`, `uses=2`). The pick (Spark count and type) is remembered in
 - The catalog's Memory per Spark, Disk per Spark and Download filters mean "at most N GiB": `CAPACITY_BUCKETS_GIB` in
