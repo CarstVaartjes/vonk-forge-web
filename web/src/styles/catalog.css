@@ -2218,3 +2218,13 @@ th[aria-sort="descending"] .catalog-sort {
   display: block;
   color: var(--muted);
 }
+.option-choices {
+  display: grid;
+  gap: var(--s1);
+  margin: var(--s1) 0 0;
+  padding: 0 0 0 var(--s3);
+  list-style: none;
+}
+.option-default {
+  color: var(--muted);
+}
