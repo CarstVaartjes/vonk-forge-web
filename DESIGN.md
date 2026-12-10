@@ -333,7 +333,7 @@ The ten creators with the most recipes (whatever their status, so each count mat
 
 "What it needs" on the recipe page draws one model across its Sparks (`SparkUnit`): the model name over a bracket that joins one slab per Spark, each slab with the peak a hardware run measured and the memory the recipe declares, on one shared scale. Only what the catalog carries is drawn: a recipe with no measured peak shows the declared value and never the word "measured". The receipt on the right is shown only for a verified recipe with nothing changed since its pass (`provenAsPublished`: its digests are those of the recipe that passed); any other status shows its badge (green when the vocabulary counts it as verified), its vocabulary meaning and no receipt rows. Facts below the slabs: Sparks, disk per Spark, context, concurrent requests.
 
-"Options" on the recipe page lists the recipe's declared options (`options` in the catalog document): each option's label and help, then each choice's label, help and a "(default)" marker. A choice's runtime args and environment are never shown. The section is left out when the recipe declares none.
+"Options" on the recipe page lists the recipe's declared options (`options` in the catalog document): each option's label and help, then each choice's label, help and a "(default)" marker. A choice that declares its own memory also shows each role's peak (`gibLabel`), as the Controller Library does. A choice's runtime args and environment are never shown. A job recipe's artifact-job options sit under "Request options" in its own block. The section is left out when the recipe declares none.
 
 ### Ways Matrix
 

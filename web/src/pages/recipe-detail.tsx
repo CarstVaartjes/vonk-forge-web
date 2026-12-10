@@ -255,7 +255,7 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
               </ul>
               {job.options.length ? (
                 <>
-                  <h3>Options</h3>
+                  <h3>Request options</h3>
                   <ul className="job-slots">
                     {job.options.map((option) => (
                       <li key={option.key}>
@@ -272,7 +272,7 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
             </section>
           ) : null}
           {recipeOptions.length ? (
-            <section className="card detail-block recipe-options" aria-labelledby="options-title">
+            <section className="card detail-block" aria-labelledby="options-title">
               <h2 id="options-title" className="receipt-label">
                 Options
               </h2>
@@ -289,6 +289,11 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
                             <span className="option-default"> (default)</span>
                           ) : null}
                           <small>{choice.help}</small>
+                          {Object.entries(choice.memory ?? {}).map(([role, memory]) => (
+                            <small key={role}>
+                              {role}: {gibLabel(memory.peak_bytes)} peak
+                            </small>
+                          ))}
                         </li>
                       ))}
                     </ul>
