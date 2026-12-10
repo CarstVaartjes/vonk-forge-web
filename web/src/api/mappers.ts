@@ -1,6 +1,6 @@
 // The middle layer of the catalog adapter (fetch-index.ts, then this module, then model-groups.ts):
 // one index recipe entry as the pages show it.
-import type { JobSlot, RecipeDetail, RecipeSummary } from "./client";
+import type { JobSlot, RecipeDetail, RecipeOptionView, RecipeSummary } from "./client";
 
 // The release build (web/scripts/recipe-release.mjs) loads this module under Node, so
 // its runtime imports carry explicit .ts extensions.
@@ -16,8 +16,14 @@ import {
   type RecipeDefinition,
 } from "./model-groups.ts";
 
-function nodeResources(document: RecipeDefinition): { disk: number; memory: number } {
-  return document.topology.roles.reduce<{ disk: number; memory: number }>(
+type RoleResources = {
+  memory: RecipeDefinition["topology"]["roles"][number]["resources"]["memory"];
+  disk: Record<string, number>;
+};
+
+// The largest disk and memory need over the given roles: the single reader of the memory contract.
+function nodeResources(roles: { resources: RoleResources }[]): { disk: number; memory: number } {
+  return roles.reduce<{ disk: number; memory: number }>(
     (maximum, role) => {
       const { disk, memory } = role.resources;
       const diskBytes = Object.values(disk).reduce((total, value) => total + value, 0);
@@ -31,6 +37,25 @@ function nodeResources(document: RecipeDefinition): { disk: number; memory: numb
     },
     { disk: 0, memory: 0 },
   );
+}
+
+// Each option with, per choice, the peak of the roles whose memory that choice replaces.
+function optionViews(document: RecipeDefinition): RecipeOptionView[] {
+  return (document.options ?? []).map((option) => ({
+    name: option.name,
+    label: option.label,
+    help: option.help,
+    choices: option.choices.map((choice) => ({
+      value: choice.value,
+      label: choice.label,
+      help: choice.help,
+      default: choice.default === true,
+      memory_peaks: Object.entries(choice.memory ?? {}).map(([role, memory]) => ({
+        role,
+        bytes: nodeResources([{ resources: { disk: {}, memory } }]).memory,
+      })),
+    })),
+  }));
 }
 
 function runtimeAdapter(document: RecipeDefinition): string {
@@ -187,7 +212,7 @@ export function mapRecipe(item: CatalogRecipeEntry, index: LibraryIndex): Recipe
   const { publisher, slug } = document.identity;
   const { build } = document.execution;
   const nodeCount = Math.max(1, document.topology.node_count);
-  const resources = nodeResources(document);
+  const resources = nodeResources(document.topology.roles);
   const artifacts = document.models.flatMap((selection) => {
     const entity = selectedEntity(document, index, selection);
     const selectedFiles = new Set(selection.files.map((file) => file.file_id));
@@ -283,6 +308,7 @@ export function mapRecipe(item: CatalogRecipeEntry, index: LibraryIndex): Recipe
     ),
     credits: document.provenance.attribution,
     job: jobContractOf(document, display),
+    options: optionViews(document),
     settings: {
       context_tokens: "context_tokens" in settings ? settings.context_tokens.value : undefined,
       concurrency: "concurrency" in settings ? settings.concurrency?.value : undefined,
