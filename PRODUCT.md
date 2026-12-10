@@ -40,7 +40,7 @@ A macOS or Linux workstation retrieves the signed installer. That same laptop—
 
 ## Evidence on Hand
 
-- Repository README and architecture, install, control, recipe, publishing, and privacy pages.
+- Repository README and architecture, install, control, recipe, publishing, privacy, and about pages.
 - Public source and MIT license on GitHub.
 - Exact controller and Spark installer commands documented in this repository.
 - No approved customer logos, testimonials, usage metrics, benchmark comparisons, or broad hardware compatibility claims.

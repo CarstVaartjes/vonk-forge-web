@@ -73,6 +73,7 @@ type PageProps = RouteMatch["params"];
 // chunk; every other page is its own chunk, loaded before navigation shows it (see `preparePage`).
 const PAGE_LOADERS: Record<Route, () => Promise<{ default: ComponentType<PageProps> }>> = {
   "/": async () => ({ default: HomePage }),
+  "/about": () => import("./pages/about").then((m) => ({ default: m.AboutPage })),
   "/architecture": () =>
     import("./pages/architecture").then((m) => ({ default: m.ArchitecturePage })),
   "/control": () => import("./pages/control").then((m) => ({ default: m.ControlPage })),
@@ -280,6 +281,7 @@ export function App() {
             <a href="/control">Controller</a>
             <a href="/example-setup">Example setup</a>
             <a href="/publish">Publish</a>
+            <a href="/about">About</a>
             <a href="/privacy">Privacy</a>
             <a href={repository}>GitHub</a>
           </nav>

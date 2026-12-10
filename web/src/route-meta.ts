@@ -23,6 +23,10 @@ export const PAGE_META: Record<FixedRoute, PageMeta> = {
     description:
       "Vonk Forge shows which models fit your NVIDIA DGX Sparks, keeps up with new models and recipes for you, and runs the mix you need in a few clicks or one agent-friendly vonkctl command.",
   },
+  "/about": named(
+    "About",
+    "Who builds Vonk Forge and why: a personal, open project with privacy and security first.",
+  ),
   "/architecture": named(
     "How it works",
     "How the public catalog, your local Controller and your Spark fleet fit together, and what never leaves your network.",

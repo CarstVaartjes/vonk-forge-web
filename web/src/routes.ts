@@ -3,6 +3,7 @@
 // is added here and is covered from the first commit.
 export const ROUTES = [
   "/",
+  "/about",
   "/architecture",
   "/control",
   "/example-setup",

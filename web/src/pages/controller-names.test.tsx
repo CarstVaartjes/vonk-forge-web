@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
 
+import { AboutPage } from "./about";
 import { ArchitecturePage } from "./architecture";
 import { ControlPage } from "./control";
 import { HomePage } from "./home";
@@ -13,6 +14,7 @@ import { ShowcasePage } from "./showcase";
 // vonk-forge control/web/src/app.tsx. Site copy must not point readers at any other page.
 const controllerPages = new Set(["Overview", "Workloads", "Library", "Activity", "API keys"]);
 const staticPages = {
+  AboutPage,
   ArchitecturePage,
   ControlPage,
   HomePage,

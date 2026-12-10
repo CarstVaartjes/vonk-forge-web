@@ -464,6 +464,11 @@ export function HomePage() {
             Browse models and recipes
           </a>
         </div>
+        <p className="home-about">
+          <a className="text-link" href="/about">
+            Who builds Vonk Forge
+          </a>
+        </p>
       </section>
     </main>
   );
