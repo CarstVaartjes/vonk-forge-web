@@ -289,9 +289,9 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
                             <span className="option-default"> (default)</span>
                           ) : null}
                           <small>{choice.help}</small>
-                          {Object.entries(choice.memory ?? {}).map(([role, memory]) => (
+                          {choice.memory_peaks.map(({ role, bytes }) => (
                             <small key={role}>
-                              {role}: {gibLabel(memory.peak_bytes)} peak
+                              {role}: {gibLabel(bytes)} peak
                             </small>
                           ))}
                         </li>
