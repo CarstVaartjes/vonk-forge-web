@@ -1,9 +1,10 @@
 import { usePageMeta } from "../page-meta";
+import { repository } from "../repository";
 import { PAGE_META } from "../route-meta";
 
 // Where to find the maker. One more profile is one more line here.
 const PROFILES = [
-  { name: "GitHub", href: "https://github.com/CarstVaartjes" },
+  { name: "GitHub profile", href: "https://github.com/CarstVaartjes" },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/carstvaartjes" },
   { name: "X", href: "https://x.com/cvaartjes" },
 ];
@@ -28,7 +29,11 @@ export function AboutPage() {
         <p>
           Many people who publish model recipes for the DGX Spark are anonymous, and that is their
           choice. I believe more strongly in being open about who is behind something you run on
-          your own machines. So: this is me. Questions and ideas are welcome as GitHub issues.
+          your own machines. So: this is me. Questions and ideas are welcome as{" "}
+          <a className="text-link" href={`${repository}/issues`}>
+            GitHub issues
+          </a>
+          .
         </p>
         <ul className="about-links" aria-label="Find me online">
           {PROFILES.map((profile) => (
@@ -56,8 +61,8 @@ export function AboutPage() {
       <section className="about-section" aria-labelledby="credit-title">
         <h2 id="credit-title">Credit where it&apos;s due</h2>
         <p>
-          Vonk Forge stands on the work of the engine authors and recipe creators. We link to their
-          work, show their licences, and label their figures as theirs.
+          Vonk Forge stands on the work of the engine authors and recipe creators. We name them on
+          every recipe, link to the creators' work and show their licences.
         </p>
       </section>
     </main>

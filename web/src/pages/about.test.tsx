@@ -6,7 +6,7 @@ test("renders the about page with the maker's profile links", () => {
   render(<AboutPage />);
 
   expect(screen.getByRole("heading", { level: 1, name: "About" })).toBeVisible();
-  expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "GitHub profile" })).toHaveAttribute(
     "href",
     "https://github.com/CarstVaartjes",
   );
