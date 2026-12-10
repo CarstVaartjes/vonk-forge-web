@@ -218,7 +218,7 @@ The stylesheet is `web/src/styles/`: `index.css` is the one entry (imported by `
 - `base.css`: reset, typography, plain links, focus ring, skip link, textarea, and the site-wide reduced-motion rule.
 - `layout.css`: site shell, header, brand, navigation, release pill, theme switch and menu button, and the narrow-width shell and header.
 - `components.css`: the pieces every page shares: buttons, section headings, control-path and compact-path grids, catalog tabs, site footer, command block, status, tag, warning, status panel, visually hidden.
-- `guides.css`: the guide pages: architecture, trust boundary, contract pipeline, control guide and CLI contract, guide jump, install lanes, preflight and verification, privacy, publishing path and boundary, and the example-setup showcase.
+- `guides.css`: the guide pages: architecture, trust boundary, contract pipeline, control guide and CLI contract, guide jump, install lanes, preflight and verification, privacy, about, publishing path and boundary, and the example-setup showcase.
 - `catalog.css`: the Recipes and Models pages, a recipe page and a Model page: page intro, toolbar, results table, readiness, Models index and Model page, public-contract explainer, Spark setup tiles and type tabs, status legend, recipe detail, run command, Spark unit rows, ways matrix.
 - `home.css`: home hero, rolling numbers, product shot and tour, agent session, security map, private ledger, card, picker and answer, catalog wall, evidence pairs, meanings, receipt, creators, and the home motion under `prefers-reduced-motion: no-preference`.
 
