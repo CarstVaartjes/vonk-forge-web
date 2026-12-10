@@ -52,6 +52,21 @@ export interface JobContract {
   options: JobOption[];
 }
 
+// A recipe option as the page shows it: label, help and choices; a choice that declares its own memory
+// carries the peak per role (bytes). The choices' args and env are not carried.
+export interface RecipeOptionView {
+  name: string;
+  label: string;
+  help: string;
+  choices: Array<{
+    value: string;
+    label: string;
+    help: string;
+    default: boolean;
+    memory_peaks: Array<{ role: string; bytes: number }>;
+  }>;
+}
+
 export interface RecipeSummary {
   publisher: string;
   slug: string;
@@ -140,6 +155,8 @@ export interface RecipeDetail extends RecipeSummary {
   settings: { context_tokens?: number | undefined; concurrency?: number | undefined };
   // Present only for a job recipe (images, video, audio, 3D): what goes in, what comes out, and its options.
   job?: JobContract | undefined;
+  // The named settings the recipe lets a user pick, as the catalog published them (choices carry their args and env too).
+  options?: RecipeOptionView[] | undefined;
   license: License;
   latest_revision: {
     content_sha256: string;
