@@ -10,3 +10,4 @@ export type CatalogIndex = Schemas["CatalogIndex"];
 export type CatalogModelEntry = Schemas["CatalogModelEntry"];
 export type CatalogRecipeEntry = Schemas["CatalogRecipeEntry"];
 export type CatalogVocabulary = Schemas["CatalogVocabulary"];
+export type RecipeOption = Schemas["RecipeOption"];

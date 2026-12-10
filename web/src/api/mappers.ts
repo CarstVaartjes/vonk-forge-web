@@ -283,6 +283,7 @@ export function mapRecipe(item: CatalogRecipeEntry, index: LibraryIndex): Recipe
     ),
     credits: document.provenance.attribution,
     job: jobContractOf(document, display),
+    options: document.options,
     settings: {
       context_tokens: "context_tokens" in settings ? settings.context_tokens.value : undefined,
       concurrency: "concurrency" in settings ? settings.concurrency?.value : undefined,

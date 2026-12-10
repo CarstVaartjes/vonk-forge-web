@@ -323,3 +323,44 @@ test("the adapter license row links to the recipes NOTICE", async () => {
   expect(row).not.toBeNull();
   expect(within(row as HTMLElement).getByRole("link")).toHaveAttribute("href", notice);
 });
+
+test("a recipe's options show each choice with its help, default marker and own memory, and no env", async () => {
+  const base = recipe("vonk-forge", "https://github.com/acme/qwen-fast", "acme");
+  getRecipe.mockResolvedValue({
+    ...base,
+    options: [
+      {
+        name: "kv-cache",
+        label: "KV cache",
+        help: "Trade accuracy for context.",
+        choices: [
+          { value: "fp8", label: "FP8", help: "Half the memory.", default: true },
+          {
+            value: "tight",
+            label: "Tight",
+            help: "Runs beside another model.",
+            memory: { main: { peak_bytes: 40 * 1024 ** 3, reserve_bytes: 0 } },
+          },
+          {
+            value: "auto",
+            label: "Model default",
+            help: "Full precision.",
+            env: { SECRET_FLAG: "1" },
+          },
+        ],
+      },
+    ],
+  });
+  render(<RecipeDetailPage publisher="vonk-forge" slug="qwen-fast" />);
+  const options = within(await screen.findByRole("region", { name: "Options" }));
+  expect(options.getByText("KV cache")).toBeVisible();
+  expect(options.getByText("Trade accuracy for context.")).toBeVisible();
+  expect(options.getByText("Half the memory.")).toBeVisible();
+  const fp8 = within(options.getByText("FP8").closest("li") as HTMLElement);
+  expect(fp8.getByText("(default)")).toBeVisible();
+  const tight = within(options.getByText("Tight").closest("li") as HTMLElement);
+  expect(tight.queryByText("(default)")).not.toBeInTheDocument();
+  expect(tight.getByText("main: 40 GiB peak")).toBeVisible();
+  expect(options.getByText("Model default")).toBeVisible();
+  expect(options.queryByText(/SECRET_FLAG/)).not.toBeInTheDocument();
+});

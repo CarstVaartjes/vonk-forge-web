@@ -66,6 +66,8 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
       </main>
     );
   const { catalog, capacity, chat_api: chat, settings, license, job } = recipe;
+  // The options the recipe declares (a fixed set of named choices); the choices' args and env stay out of the page.
+  const recipeOptions = recipe.options ?? [];
   const sparks = catalog.node_count;
   const receipt = receiptFacts(recipe, catalog.source_owner);
   const sparksLabel = sparks === 1 ? "single Spark" : `${sparks} Sparks`;
@@ -253,7 +255,7 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
               </ul>
               {job.options.length ? (
                 <>
-                  <h3>Options</h3>
+                  <h3>Request options</h3>
                   <ul className="job-slots">
                     {job.options.map((option) => (
                       <li key={option.key}>
@@ -267,6 +269,37 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
                   </ul>
                 </>
               ) : null}
+            </section>
+          ) : null}
+          {recipeOptions.length ? (
+            <section className="card detail-block" aria-labelledby="options-title">
+              <h2 id="options-title" className="receipt-label">
+                Options
+              </h2>
+              <ul className="job-slots">
+                {recipeOptions.map((option) => (
+                  <li key={option.name}>
+                    <strong>{option.label}</strong>
+                    <small>{option.help}</small>
+                    <ul className="option-choices">
+                      {option.choices.map((choice) => (
+                        <li key={choice.value}>
+                          {choice.label}
+                          {choice.default ? (
+                            <span className="option-default"> (default)</span>
+                          ) : null}
+                          <small>{choice.help}</small>
+                          {Object.entries(choice.memory ?? {}).map(([role, memory]) => (
+                            <small key={role}>
+                              {role}: {gibLabel(memory.peak_bytes)} peak
+                            </small>
+                          ))}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
             </section>
           ) : null}
           <section className="card detail-block" aria-labelledby="about-title">
