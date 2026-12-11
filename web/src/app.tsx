@@ -161,6 +161,21 @@ function ThemeSwitch() {
   );
 }
 
+// The header lists the primary pages; the footer repeats them in the same order, then the rest.
+const PRIMARY_PAGES: readonly (readonly [string, string])[] = [
+  ["/recipes", "Recipes"],
+  ["/models", "Models"],
+  ["/control", "Controller"],
+  ["/architecture", "How it works"],
+];
+const FOOTER_PAGES: readonly (readonly [string, string])[] = [
+  ["/install", "Install"],
+  ["/example-setup", "Example setup"],
+  ["/publish", "Publish"],
+  ["/about", "About"],
+  ["/privacy", "Privacy"],
+];
+
 // A top-level entry is current on its own path and on the pages it groups.
 function NavigationLink({
   href,
@@ -232,10 +247,11 @@ export function App() {
             className={menuOpen ? "is-open" : undefined}
             id="primary-nav"
           >
-            <NavigationLink href="/recipes">Recipes</NavigationLink>
-            <NavigationLink href="/models">Models</NavigationLink>
-            <NavigationLink href="/control">Controller</NavigationLink>
-            <NavigationLink href="/architecture">How it works</NavigationLink>
+            {PRIMARY_PAGES.map(([href, label]) => (
+              <NavigationLink key={href} href={href}>
+                {label}
+              </NavigationLink>
+            ))}
           </nav>
           <div className="site-header-end">
             {release && (
@@ -274,15 +290,11 @@ export function App() {
             <LibraryVersion release={release} />
           </div>
           <nav aria-label="Footer navigation">
-            <a href="/recipes">Recipes</a>
-            <a href="/models">Models</a>
-            <a href="/install">Install</a>
-            <a href="/architecture">How it works</a>
-            <a href="/control">Controller</a>
-            <a href="/example-setup">Example setup</a>
-            <a href="/publish">Publish</a>
-            <a href="/about">About</a>
-            <a href="/privacy">Privacy</a>
+            {[...PRIMARY_PAGES, ...FOOTER_PAGES].map(([href, label]) => (
+              <a key={href} href={href}>
+                {label}
+              </a>
+            ))}
             <a href={repository}>GitHub</a>
           </nav>
         </footer>
