@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 
-import { catalogFacts } from "./api/catalog-factory.fixture";
+import { catalogFacts, creatorFact } from "./api/catalog-factory.fixture";
 import type { StatsRecipe } from "./catalog-stats";
 import { WaysMatrix } from "./ways-matrix";
 
@@ -32,7 +32,7 @@ function recipe(
       model_version_slug: slug,
       model_version_title: slug,
       model_family: family,
-      source_owner: owner,
+      creator: creatorFact(owner),
       source_repository: null,
       alignment: "standard",
       capabilities: [],
@@ -51,7 +51,7 @@ function recipe(
 const recipes = [
   recipe("mia-two", "MiaAI-Lab", 2, "Working"),
   recipe("mia-one", "MiaAI-Lab", 1, "Working"),
-  recipe("mia-four", "miaai-lab", 4, "Not yet verified"),
+  recipe("mia-four", "MiaAI-Lab", 4, "Not yet verified"),
   recipe("eugr-one", "eugr", 1, "Re-check: worked before", "GLM", true),
   recipe("anon", null, 1, "Not yet verified"),
   recipe("qwen-other-family", "eugr", 1, "Working", "Qwen"),

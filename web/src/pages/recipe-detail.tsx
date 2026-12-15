@@ -69,7 +69,7 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
   // The options the recipe declares (a fixed set of named choices); the choices' args and env stay out of the page.
   const recipeOptions = recipe.options ?? [];
   const sparks = catalog.node_count;
-  const receipt = receiptFacts(recipe, catalog.source_owner);
+  const receipt = receiptFacts(recipe, catalog.creator?.title ?? null);
   const sparksLabel = sparks === 1 ? "single Spark" : `${sparks} Sparks`;
   const meaning = vocabulary ? statusMeaning(vocabulary, catalog.qualification) : undefined;
   const updated = updatedSinceTest(catalog.updated_since_test);
@@ -98,14 +98,9 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
         <div>
           <h1>{recipe.title}</h1>
           <p className="byline">
-            {catalog.source_owner ? (
+            {catalog.creator ? (
               <span>
-                Recipe by{" "}
-                {catalog.source_repository ? (
-                  <a href={catalog.source_repository}>{catalog.source_owner}</a>
-                ) : (
-                  catalog.source_owner
-                )}
+                Recipe by <a href={catalog.creator.homepage}>{catalog.creator.title}</a>
               </span>
             ) : null}
             <span className={`tag${recipe.official ? " official" : ""}`}>

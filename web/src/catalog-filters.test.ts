@@ -13,7 +13,7 @@ import {
   sortRecipes,
   sparksFewerLabel,
 } from "./catalog-filters";
-import { catalogFacts } from "./api/catalog-factory.fixture";
+import { catalogFacts, creatorFact } from "./api/catalog-factory.fixture";
 
 function recipe(
   slug: string,
@@ -37,7 +37,7 @@ function recipe(
       model_version_slug: `${slug}-v1`,
       model_version_title: `${slug} v1`,
       model_family: overrides.model_family ?? slug,
-      source_owner: "owner",
+      creator: creatorFact("owner"),
       source_repository: "https://github.com/owner/repo",
       alignment: "standard",
       capabilities: ["chat"],
@@ -128,7 +128,7 @@ describe("public catalog Controller-parity filters", () => {
       modelFamily: "GLM 5.3 Flash",
       model: "models/both-v1",
       abliterated: "true",
-      sourceOwner: "owner",
+      creator: "owner",
       quantization: "NVFP4",
       updated: "30",
       sparks: "4+",

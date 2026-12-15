@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import type { ModelPage, ModelSummary } from "../api/client";
 import { typesOf } from "../vocabulary";
-import { catalogFacts, vocabularyFixture } from "../api/catalog-factory.fixture";
+import { catalogFacts, creatorFact, vocabularyFixture } from "../api/catalog-factory.fixture";
 import { ModelDetailPage } from "./model-detail";
 import { ModelsPage } from "./models";
 
@@ -395,7 +395,7 @@ describe("model page leads with its recipes", () => {
         model_version_slug: `${modelSlug}-v1`,
         model_version_title: modelSlug,
         model_family: "Qwen",
-        source_owner: "eugr",
+        creator: creatorFact("eugr"),
         source_repository: null,
         alignment: "standard",
         capabilities: [],

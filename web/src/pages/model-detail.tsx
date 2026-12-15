@@ -221,7 +221,7 @@ function ModelRecipes({ model, recipes }: { model: ModelSummary; recipes: Recipe
               <a href={`/recipes/${recipe.publisher}/${recipe.slug}`}>
                 <strong>{recipe.title}</strong>
               </a>
-              <span>{recipe.catalog.source_owner ?? "Creator not named"}</span>
+              <span>{recipe.catalog.creator?.title ?? "Creator not named"}</span>
               <span>{engineLabel(recipe.catalog.runtime_distribution)}</span>
               <span>
                 {recipe.catalog.node_count === 1

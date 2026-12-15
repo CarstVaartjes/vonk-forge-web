@@ -8,13 +8,12 @@ import {
   capacityBucketMatches,
   capacityBuckets,
   capacityLabel,
+  creatorsOf,
   engineLabel,
-  foldCreators,
   modelFamilyTitle,
   modelKey,
   recipeIsAbliterated,
   recipeMatches,
-  sameCreator,
   sourceLabel,
   updatedMatches,
   type CatalogFilters,
@@ -73,11 +72,11 @@ export function RecipeFilterDrawer({
     () => Array.from(new Set(available.map(modelFamilyTitle))).sort(),
     [available],
   );
-  const sourceOwners = useMemo(
+  const creators = useMemo(
     () =>
-      foldCreators(available.map((recipe) => recipe.catalog.source_owner))
-        .map((creator) => creator.name)
-        .sort((left, right) => left.localeCompare(right, undefined, { sensitivity: "base" })),
+      creatorsOf(available).sort((left, right) =>
+        left.title.localeCompare(right.title, undefined, { sensitivity: "base" }),
+      ),
     [available],
   );
   const repositories = useMemo(
@@ -179,14 +178,12 @@ export function RecipeFilterDrawer({
         />
         <FacetStrip
           label="Creator"
-          value={filters.sourceOwner}
+          value={filters.creator}
           onChange={(value) => update("creator", value)}
-          options={sourceOwners.map((value) => ({
-            value,
-            label: value,
-            count: count("sourceOwner", (recipe) =>
-              sameCreator(recipe.catalog.source_owner, value),
-            ),
+          options={creators.map(({ slug, title }) => ({
+            value: slug,
+            label: title,
+            count: count("creator", (recipe) => recipe.catalog.creator?.slug === slug),
           }))}
         />
         <FacetStrip

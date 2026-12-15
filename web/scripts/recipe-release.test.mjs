@@ -49,7 +49,7 @@ const fixtureModel = makeModel({
     capabilities: ["audio-understanding", "chat", "image-understanding", "text-generation"],
   },
 });
-const baseRecipe = makeRecipe({}, { model: fixtureModel });
+const baseRecipe = makeRecipe({ creator: "nvidia" }, { model: fixtureModel });
 const fixtureRecipe = (packageBytes, overrides = {}) => ({
   ...baseRecipe,
   package: {
@@ -89,6 +89,16 @@ function fixtureRelease({
     ...catalogEnvelope,
     updated_at: updatedAt,
     source_commit: commit,
+    creators: [
+      {
+        kind: "creator-display",
+        slug: "nvidia",
+        title: "NVIDIA",
+        homepage: "https://github.com/NVIDIA",
+        owners: ["github.com/nvidia"],
+        about: { summary: "NVIDIA publishes recipes.", sources: [] },
+      },
+    ],
     catalog_entities: [fixtureModel],
     recipes: [fixtureRecipe(packageBytes)],
     ...indexOverride,
@@ -194,7 +204,7 @@ describe("recipe release publication", () => {
       verified: 1,
       families: 1,
       creators: 1,
-      topCreators: [{ name: "NVIDIA", recipes: 1 }],
+      topCreators: [{ slug: "nvidia", name: "NVIDIA", recipes: 1 }],
       types: [
         { id: "language", label: "Language", verified: 1 },
         { id: "code", label: "Code", verified: 0 },

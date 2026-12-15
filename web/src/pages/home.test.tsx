@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { deriveCatalogStats } from "../catalog-stats";
 import type { RecipeSummary } from "../api/client";
 import { HomePage } from "./home";
-import { catalogFacts, vocabularyFixture } from "../api/catalog-factory.fixture";
+import { catalogFacts, creatorFact, vocabularyFixture } from "../api/catalog-factory.fixture";
 
 const { getCatalogSummary, listModels, loadRecipeCatalog } = vi.hoisted(() => ({
   getCatalogSummary: vi.fn(),
@@ -40,7 +40,7 @@ function recipe(
       model_version_slug: slug,
       model_version_title: slug,
       model_family: family,
-      source_owner: owner,
+      creator: creatorFact(owner),
       source_repository: null,
       alignment: "standard",
       capabilities,
@@ -64,7 +64,7 @@ const summary = () => ({
   ...deriveCatalogStats(
     [
       recipe("a", "NVIDIA", "Working", ["chat"], "Qwen", today),
-      recipe("b", "nvidia", "Working", ["code-generation"], "GLM"),
+      recipe("b", "NVIDIA", "Working", ["code-generation"], "GLM"),
       recipe("d", "NVIDIA", "Not yet verified", ["chat"], "Hidden"),
       recipe("c", "eugr", "Not yet verified", ["chat"], "Hidden"),
     ],
@@ -110,7 +110,7 @@ describe("home page", () => {
     const ledger = within(await screen.findByRole("region", { name: /creators\. One catalog\./ }));
     expect(ledger.getByRole("link", { name: "NVIDIA" })).toHaveAttribute(
       "href",
-      "/recipes?creator=NVIDIA",
+      "/recipes?creator=nvidia",
     );
     expect(ledger.getByRole("meter", { name: "NVIDIA: recipes" })).toHaveAttribute(
       "aria-valuenow",

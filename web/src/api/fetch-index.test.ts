@@ -126,10 +126,29 @@ const index: CatalogIndex = makeCatalog({
       ],
     },
   ],
+  creators: [
+    {
+      kind: "creator-display",
+      slug: "nvidia",
+      title: "NVIDIA",
+      homepage: "https://github.com/NVIDIA",
+      owners: ["github.com/nvidia"],
+      about: { summary: "NVIDIA publishes recipes.", sources: [] },
+    },
+    {
+      kind: "creator-display",
+      slug: "ggml-org",
+      title: "ggml-org",
+      homepage: "https://github.com/ggml-org",
+      owners: ["github.com/ggml-org"],
+      about: { summary: "ggml-org publishes recipes.", sources: [] },
+    },
+  ],
   recipes: [
     // A Working single-Spark vLLM chat recipe with a chat API, a context setting and credits.
     makeRecipe(
       {
+        creator: "nvidia",
         document: {
           identity: { slug: nvidia },
           release: { version: "1.0.6", released_at: "2026-11-03" },
@@ -161,6 +180,7 @@ const index: CatalogIndex = makeCatalog({
     // A second Working recipe of the same Model, on llama.cpp, with a measured memory peak.
     makeRecipe(
       {
+        creator: "ggml-org",
         document: {
           identity: { slug: "gemma-4-e2b-it-q8-0-ggml-org-llamacpp-single" },
           runtime: { engine: "llama-cpp", entrypoint: ["llama-server"] },
@@ -420,7 +440,7 @@ describe("static recipe library adapter", () => {
         model_title: "Gemma 4 E2B",
         model_version_slug: "gemma-4-e2b-it-4adf1574",
         model_family: "Gemma",
-        source_owner: "NVIDIA",
+        creator: { slug: "nvidia", title: "NVIDIA", homepage: "https://github.com/NVIDIA" },
         source_repository: "https://github.com/NVIDIA/dgx-spark-playbooks",
         alignment: "unspecified",
         // What the launch serves, as the release publishes it: the model also reasons and uses tools.
