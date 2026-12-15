@@ -83,6 +83,7 @@ function recipeEntry(options: {
   nodes: number;
   releasedAt: string;
   reference: string;
+  creator: string;
   served: CatalogModelEntry["display"]["capabilities"];
   tags?: string[];
 }) {
@@ -90,6 +91,7 @@ function recipeEntry(options: {
   const role = baseRecipe.document.topology.roles[0]!;
   return {
     ...baseRecipe,
+    creator: options.creator,
     api: makeChatApi(options.slug),
     content_sha256: options.digest,
     served_capabilities: options.served,
@@ -167,6 +169,17 @@ function recipeEntry(options: {
 export const e2eCatalogIndex = {
   ...makeCatalog(),
   source_commit: sourceCommit,
+  creators: [
+    ["qwen-team", "qwen", "https://huggingface.co/Qwen"],
+    ["acme", "Acme", "https://github.com/Acme"],
+  ].map(([slug, title, homepage]) => ({
+    kind: "creator-display" as const,
+    slug: slug!,
+    title: title!,
+    homepage: homepage!,
+    owners: [`github.com/${slug}`],
+    about: { summary: `${title} publishes recipes.`, sources: [] },
+  })),
   families: [
     ["qwen", "Qwen"],
     ["acme-coder", "Acme Coder"],
@@ -247,6 +260,7 @@ export const e2eCatalogIndex = {
       nodes: 2,
       releasedAt: "2026-08-07",
       reference: "https://huggingface.co/Qwen/Qwen-Fast",
+      creator: "qwen-team",
       served: ["chat"],
       tags: ["candidate", "executable", "chat", "nvfp4"],
     }),
@@ -261,6 +275,7 @@ export const e2eCatalogIndex = {
       nodes: 1,
       releasedAt: "2026-08-01",
       reference: "https://huggingface.co/qwen/Qwen-Code",
+      creator: "qwen-team",
       served: ["code-generation"],
     }),
     recipeEntry({
@@ -274,6 +289,7 @@ export const e2eCatalogIndex = {
       nodes: 1,
       releasedAt: today,
       reference: "https://github.com/Acme/Acme-Coder",
+      creator: "acme",
       served: ["code-generation", "text-generation"],
     }),
     recipeEntry({
@@ -287,6 +303,7 @@ export const e2eCatalogIndex = {
       nodes: 1,
       releasedAt: "2026-08-03",
       reference: "https://github.com/Acme/Acme-Shapes",
+      creator: "acme",
       served: ["3d-generation"],
     }),
     recipeEntry({
@@ -300,6 +317,7 @@ export const e2eCatalogIndex = {
       nodes: 1,
       releasedAt: "2026-08-02",
       reference: "https://github.com/Acme/Acme-Vision",
+      creator: "acme",
       served: ["image-understanding", "text-generation"],
     }),
   ],

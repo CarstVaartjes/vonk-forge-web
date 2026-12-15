@@ -229,6 +229,8 @@ test("a recipe opens from the picker's results, and a creator opens the catalog 
   await creator.click();
   await expect(page).toHaveURL(/\/recipes\?creator=/);
   await expect(page.getByText(`Creator: ${name}`)).toBeVisible();
+  // The filter holds the creator's slug, not its title: the creator's recipes are still listed.
+  await expect(page.locator("tbody tr").first()).toBeVisible();
 });
 
 test("the summary the build wrote is small enough to read on the home page", () => {

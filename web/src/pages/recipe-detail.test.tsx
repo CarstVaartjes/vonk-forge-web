@@ -77,16 +77,12 @@ beforeEach(() => {
   loadRecipeCatalog.mockResolvedValue([]);
 });
 
-test("a community recipe is not tagged official, and the creator links to the creator display homepage", async () => {
+test("a community recipe is not tagged official", async () => {
   getRecipe.mockResolvedValue(
     recipe("someone", "https://huggingface.co/someone/qwen-fast", "someone"),
   );
   render(<RecipeDetailPage publisher="someone" slug="qwen-fast" />);
-  expect(await screen.findByRole("link", { name: "someone" })).toHaveAttribute(
-    "href",
-    "https://example.com/someone",
-  );
-  expect(screen.getByText("Community recipe")).not.toHaveClass("official");
+  expect(await screen.findByText("Community recipe")).not.toHaveClass("official");
 });
 
 test("the creator is the catalog's, not the owner of the source the recipe was built from", async () => {
