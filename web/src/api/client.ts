@@ -107,7 +107,8 @@ export interface RecipeSummary {
     model_version_title: string;
     // The lineage title from the model document (Qwen, GLM, DeepSeek Flash).
     model_family: string;
-    source_owner: string | null;
+    // The catalog's creator (slug, display title and homepage from the index `creators`), not derived from the source.
+    creator: { slug: string; title: string; homepage: string } | null;
     source_repository: string | null;
     // As published (standard, abliterated, ...); a value a newer contract adds is shown as is.
     alignment: string;

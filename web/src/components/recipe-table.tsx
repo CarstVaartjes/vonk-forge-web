@@ -95,7 +95,7 @@ export function RecipeTable({
             const updated = updatedSinceTest(facts.updated_since_test);
             const counts = recipe.capacity?.profile_node_counts ?? [];
             const meta = [
-              facts.source_owner,
+              facts.creator?.title,
               facts.quantizations.join(" · "),
               recipe.version ? `v${recipe.version}` : null,
             ]

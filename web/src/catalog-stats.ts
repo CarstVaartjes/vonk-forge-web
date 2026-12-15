@@ -2,11 +2,13 @@
 // from the verified index (catalog-summary.json); the browser only validates
 // and reads it. Loaded under Node by the release build, so runtime imports use .ts.
 import type { RecipeDetail, RecipeSummary } from "./api/client";
-import { foldCreators, modelFamilyTitle } from "./catalog-filters.ts";
+import { creatorsOf, modelFamilyTitle } from "./catalog-filters.ts";
 import { isVerified, provenAsPublished } from "./qualification-status.ts";
 import type { Vocabulary } from "./vocabulary.ts";
 
 export interface CreatorCount {
+  // The catalog's creator slug (the catalog's `creator` filter value) and its display title.
+  slug: string;
   name: string;
   // Every recipe of this creator, whatever its status: the count the catalog's creator filter shows.
   recipes: number;
@@ -123,10 +125,7 @@ function windows(
   });
 }
 
-function newestReceipt(
-  verified: StatsRecipe[],
-  nameOf: (owner: string | null | undefined) => string | null,
-): ReceiptFacts | null {
+function newestReceipt(verified: StatsRecipe[]): ReceiptFacts | null {
   const candidates = verified
     .filter(
       (recipe) =>
@@ -141,7 +140,7 @@ function newestReceipt(
         left.title.localeCompare(right.title),
     );
   return candidates[0]
-    ? receiptFacts(candidates[0], nameOf(candidates[0].catalog.source_owner))
+    ? receiptFacts(candidates[0], candidates[0].catalog.creator?.title ?? null)
     : null;
 }
 
@@ -151,20 +150,7 @@ export function deriveCatalogStats(
   updatedAt: string,
 ): CatalogStats {
   const verified = recipes.filter(isVerified);
-  // One fold over every recipe names each creator once, so the ledger and the rows spell it the same.
-  const names = new Map(
-    foldCreators(recipes.map((recipe) => recipe.catalog.source_owner)).map(({ name }) => [
-      name.toLowerCase(),
-      name,
-    ]),
-  );
-  const nameOf = (owner: string | null | undefined) =>
-    names.get(owner?.trim().toLowerCase() ?? "") ?? null;
-  const creators = new Map<string, number>();
-  for (const recipe of recipes) {
-    const name = nameOf(recipe.catalog.source_owner);
-    if (name) creators.set(name, (creators.get(name) ?? 0) + 1);
-  }
+  const creators = creatorsOf(recipes);
   const families = new Set(
     verified.map((recipe) => modelFamilyTitle(recipe).trim().toLowerCase()).filter(Boolean),
   );
@@ -178,7 +164,7 @@ export function deriveCatalogStats(
       publisher: recipe.publisher,
       slug: recipe.slug,
       title: recipe.title,
-      creator: nameOf(recipe.catalog.source_owner),
+      creator: recipe.catalog.creator?.title ?? null,
       sparks: recipe.catalog.node_count,
       status: recipe.catalog.qualification,
       verified: recipe.catalog.verified,
@@ -222,12 +208,12 @@ export function deriveCatalogStats(
       day: start,
       count: testedTimes.filter((time) => time === from).length,
     })),
-    receipt: newestReceipt(verified, nameOf),
+    receipt: newestReceipt(verified),
     verified: verified.length,
     families: families.size,
-    creators: creators.size,
-    topCreators: [...creators]
-      .map(([name, count]) => ({ name, recipes: count }))
+    creators: creators.length,
+    topCreators: creators
+      .map(({ slug, title, count }) => ({ slug, name: title, recipes: count }))
       .sort(
         (left, right) =>
           right.recipes - left.recipes ||
@@ -336,7 +322,8 @@ export function parseCatalogSummary(value: unknown): CatalogSummary {
   if (
     !Array.isArray(value.topCreators) ||
     value.topCreators.some(
-      (item) => !isRecord(item) || !isText(item.name) || !isCount(item.recipes),
+      (item) =>
+        !isRecord(item) || !isText(item.slug) || !isText(item.name) || !isCount(item.recipes),
     )
   )
     return fail();

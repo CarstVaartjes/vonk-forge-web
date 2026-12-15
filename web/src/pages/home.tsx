@@ -323,8 +323,8 @@ function Creators({ summary }: { summary: CatalogSummary }) {
       </div>
       <ul className="creators">
         {summary.topCreators.map((creator) => (
-          <li key={creator.name}>
-            <a className="src" href={`/recipes?creator=${encodeURIComponent(creator.name)}`}>
+          <li key={creator.slug}>
+            <a className="src" href={`/recipes?creator=${encodeURIComponent(creator.slug)}`}>
               {creator.name}
             </a>
             {/* biome-ignore lint/a11y/useSemanticElements: a styled span; a native meter element cannot take this bar's styling */}

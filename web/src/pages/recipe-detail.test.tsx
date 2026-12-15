@@ -2,7 +2,14 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 
 import type { RecipeDetail } from "../api/client";
 import { RecipeDetailPage } from "./recipe-detail";
-import { catalogFacts, vocabularyFixture } from "../api/catalog-factory.fixture";
+import {
+  catalogFacts,
+  creatorFact,
+  creatorVector,
+  makeCreatorVectorCatalog,
+  vocabularyFixture,
+} from "../api/catalog-factory.fixture";
+import { mapRecipe } from "../api/mappers";
 
 const { getRecipe, getVocabulary, loadRecipeCatalog } = vi.hoisted(() => ({
   getRecipe: vi.fn(),
@@ -41,7 +48,7 @@ function recipe(publisher: string, sourceRepository: string, sourceOwner: string
       model_version_slug: "qwen",
       model_version_title: "Qwen",
       model_family: "Qwen",
-      source_owner: sourceOwner,
+      creator: creatorFact(sourceOwner),
       source_repository: sourceRepository,
       alignment: "standard",
       capabilities: [],
@@ -70,16 +77,23 @@ beforeEach(() => {
   loadRecipeCatalog.mockResolvedValue([]);
 });
 
-test("a community recipe is not tagged official, and the creator links to the host the source lives on", async () => {
+test("a community recipe is not tagged official", async () => {
   getRecipe.mockResolvedValue(
     recipe("someone", "https://huggingface.co/someone/qwen-fast", "someone"),
   );
   render(<RecipeDetailPage publisher="someone" slug="qwen-fast" />);
-  expect(await screen.findByRole("link", { name: "someone" })).toHaveAttribute(
+  expect(await screen.findByText("Community recipe")).not.toHaveClass("official");
+});
+
+test("the creator is the catalog's, not the owner of the source the recipe was built from", async () => {
+  const index = makeCreatorVectorCatalog();
+  getRecipe.mockResolvedValue(mapRecipe(index.recipes[0]!, index));
+  render(<RecipeDetailPage publisher="vonk-forge" slug="acme-chat-vllm-single" />);
+  expect(await screen.findByRole("link", { name: creatorVector.creator.title })).toHaveAttribute(
     "href",
-    "https://huggingface.co/someone/qwen-fast",
+    creatorVector.creator.homepage,
   );
-  expect(screen.getByText("Community recipe")).not.toHaveClass("official");
+  expect(screen.queryByText("MiaAI-Lab")).toBeNull();
 });
 
 test("the evidence line names the Spark count only when the library recorded one", async () => {

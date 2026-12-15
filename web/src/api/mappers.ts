@@ -11,6 +11,7 @@ import {
   lowerTags,
   modelMetadata,
   quantizationOf,
+  derived,
   selectedEntity,
   type LibraryIndex,
   type RecipeDefinition,
@@ -84,7 +85,7 @@ function executionReadiness(
   return "not-declared";
 }
 
-function canonicalSource(sourceReference: string): { owner: string; repository: string } | null {
+function canonicalSourceRepository(sourceReference: string): string | null {
   try {
     const source = new URL(sourceReference);
     if (
@@ -111,10 +112,9 @@ function canonicalSource(sourceReference: string): { owner: string; repository: 
     } else return null;
     if (canonical.length < ownerOffset + 2) return null;
     const repositoryName = canonical.at(-1);
-    const owner = canonical[ownerOffset];
-    if (!repositoryName || !owner) return null;
+    if (!repositoryName) return null;
     canonical[canonical.length - 1] = repositoryName.replace(/\.git$/, "");
-    return { owner, repository: `https://${host}/${canonical.join("/")}` };
+    return `https://${host}/${canonical.join("/")}`;
   } catch {
     return null;
   }
@@ -170,7 +170,9 @@ function publicMetadata(
   const { document, display } = item;
   const recipeTags = lowerTags(display.tags);
   const model = modelMetadata(document, index);
-  const source = canonicalSource(document.provenance.source_reference ?? "");
+  const sourceRepository = canonicalSourceRepository(document.provenance.source_reference ?? "");
+  // The creator is the catalog's own: the index names its slug per recipe and shows it in `creators`.
+  const creator = item.creator ? (derived(index).creators.get(item.creator) ?? null) : null;
   const modelEntity = selectedEntity(document, index);
   const quantization = quantizationOf(modelEntity?.document.format.quantization);
   // What the launch serves: the library publishes it per recipe (the model's capabilities where
@@ -186,8 +188,8 @@ function publicMetadata(
     model_version_slug: model.versionSlug,
     model_version_title: model.versionTitle,
     model_family: model.family,
-    source_owner: source?.owner ?? null,
-    source_repository: source?.repository ?? null,
+    creator,
+    source_repository: sourceRepository,
     alignment: display.alignment ?? "unspecified",
     capabilities,
     types: typesOf(index.vocabulary, capabilities),

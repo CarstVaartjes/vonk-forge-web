@@ -78,6 +78,7 @@ Keep repository, CI, deployment, and physical Spark evidence separate.
   untested and re-check recipes, each with its status where it is listed. The home page has no "nothing verified"
   empty state. "Verified on Spark" is an opt-in filter (`verified=1`); a sort may put verified recipes first
   (the home shortlists do), but nothing is hidden until the visitor chooses a filter.
+- The creator is the catalog's: a recipe's `creator` (a creator slug) and the index `creators` (display `title`, `homepage`) are the only source. The site shows the title, links it to the creator's homepage, and filters and counts by slug (`/recipes?creator=<slug>`, `creatorsOf` in `web/src/catalog-filters.ts`); it never derives a creator from `source_reference` or merges account names. The "Source" link keeps pointing at the source repository.
 - A recipe shows only the capabilities its launch serves: the release publishes them per recipe (`served_capabilities`, vocabulary names) and the site reads that key for recipe rows, recipe pages, search, the capability and Type filters and the home summary; it derives nothing. Model pages and the Models list keep the model's own capabilities.
 - A Model is the hierarchy's Model (Family → Line → Model → Variant), not a variant. The Models page counts
   and lists hierarchy Models only, with their variants inside. The variants of one `lineage` (family, line, model)

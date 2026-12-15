@@ -595,3 +595,42 @@ export function catalogFacts(
     verified: isVerifiedStatus(vocabularyFixture, facts.qualification),
   };
 }
+
+// A recipe summary's catalog creator as the adapter maps it, for tests that build summaries by hand.
+export function creatorFact(title: string | null): RecipeSummary["catalog"]["creator"] {
+  return title
+    ? { slug: title.toLowerCase(), title, homepage: `https://example.com/${title.toLowerCase()}` }
+    : null;
+}
+
+// The shared vector for "the catalog names the creator": the recipe's source lives under MiaAI-Lab, the
+// catalog's creator is drowzeys. Every reader of the index must show the catalog's creator, never one
+// derived from `source_reference`.
+export const creatorVector = {
+  sourceReference: "https://github.com/MiaAI-Lab/glm-kit",
+  creator: {
+    kind: "creator-display" as const,
+    slug: "drowzeys",
+    title: "drowzeys",
+    homepage: "https://github.com/drowzeys",
+    owners: ["github.com/drowzeys"],
+    about: { summary: "drowzeys publishes recipes.", sources: [] },
+  },
+};
+
+export function makeCreatorVectorCatalog(): CatalogIndex {
+  const model = makeModel();
+  return makeCatalog({
+    models: [model],
+    creators: [creatorVector.creator],
+    recipes: [
+      makeRecipe(
+        {
+          creator: creatorVector.creator.slug,
+          document: { provenance: { source_reference: creatorVector.sourceReference } },
+        },
+        { model },
+      ),
+    ],
+  });
+}

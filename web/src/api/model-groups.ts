@@ -50,6 +50,7 @@ function referenceKey(
 // (and by address), and its Models. A join through these maps is O(N+M), not a scan per recipe.
 interface Derived {
   entities: Map<string, CatalogModelEntry>;
+  creators: Map<string, { slug: string; title: string; homepage: string }>;
   recipes?: RecipeDetail[];
   recipesByAddress?: Map<string, RecipeDetail>;
   models?: ModelSummary[];
@@ -71,7 +72,10 @@ export function derived(index: LibraryIndex): Derived {
       );
       if (!entities.has(key)) entities.set(key, entity);
     }
-    found = { entities };
+    const creators = new Map(
+      (index.creators ?? []).map(({ slug, title, homepage }) => [slug, { slug, title, homepage }]),
+    );
+    found = { entities, creators };
     derivedByIndex.set(index, found);
   }
   return found;
@@ -240,7 +244,7 @@ function runsOf(own: RecipeSummary[]): ModelRuns {
       (left, right) => left - right,
     ),
     engines: unique(own.map((recipe) => recipe.catalog.runtime_distribution)),
-    creators: unique(own.map((recipe) => recipe.catalog.source_owner)),
+    creators: unique(own.map((recipe) => recipe.catalog.creator?.title ?? null)),
   };
 }
 

@@ -1,5 +1,5 @@
 import { cellState } from "./catalog-wall";
-import { engineLabel, foldCreators, modelFamilyTitle, sameCreator } from "./catalog-filters";
+import { creatorsOf, engineLabel, modelFamilyTitle } from "./catalog-filters";
 import { passedBefore, type StatsRecipe } from "./catalog-stats";
 
 const sparksLabel = (count: number) => (count === 1 ? "1 Spark" : `${count} Sparks`);
@@ -22,14 +22,14 @@ export function WaysMatrix({
     (recipe) => modelFamilyTitle(recipe).trim().toLowerCase() === wanted,
   );
   if (scope.length < 2) return null;
-  const creators = foldCreators(scope.map((recipe) => recipe.catalog.source_owner)).sort(
-    (left, right) => right.count - left.count || left.name.localeCompare(right.name),
+  const creators = creatorsOf(scope).sort(
+    (left, right) => right.count - left.count || left.title.localeCompare(right.title),
   );
-  const unnamed = scope.filter((recipe) => !recipe.catalog.source_owner?.trim());
+  const unnamed = scope.filter((recipe) => !recipe.catalog.creator);
   const rows = [
-    ...creators.map(({ name }) => ({
-      name,
-      recipes: scope.filter((recipe) => sameCreator(recipe.catalog.source_owner, name)),
+    ...creators.map(({ slug, title }) => ({
+      name: title,
+      recipes: scope.filter((recipe) => recipe.catalog.creator?.slug === slug),
     })),
     ...(unnamed.length ? [{ name: "Creator not named", recipes: unnamed }] : []),
   ];

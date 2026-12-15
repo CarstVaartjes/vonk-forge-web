@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import type { RecipeSummary } from "../api/client";
 import { readMySparks, saveMySparks } from "../my-sparks";
 import { RecipesPage } from "./recipes";
-import { catalogFacts, vocabularyFixture } from "../api/catalog-factory.fixture";
+import { catalogFacts, creatorFact, vocabularyFixture } from "../api/catalog-factory.fixture";
 
 const { loadRecipeCatalog, getVocabulary } = vi.hoisted(() => ({
   loadRecipeCatalog: vi.fn(),
@@ -45,7 +45,7 @@ const recipe: RecipeSummary = {
     model_version_slug: "qwen",
     model_version_title: "qwen",
     model_family: "Qwen",
-    source_owner: null,
+    creator: null,
     source_repository: null,
     alignment: "unspecified",
     capabilities: ["chat"],
@@ -322,7 +322,7 @@ describe("type-first filtering", () => {
         model_family: slug,
         model_version_slug: slug,
         model_version_title: slug,
-        source_owner: owner,
+        creator: creatorFact(owner),
         node_count: nodes,
         capabilities,
       }),

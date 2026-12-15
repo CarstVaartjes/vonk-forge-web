@@ -65,7 +65,7 @@ export type FilterFacet =
   | "modelFamily"
   | "model"
   | "abliterated"
-  | "sourceOwner"
+  | "creator"
   | "repository"
   | "sparks"
   | "runtime"
@@ -88,7 +88,8 @@ export interface CatalogFilters {
   modelFamily: string;
   model: string;
   abliterated: BooleanFilter;
-  sourceOwner: string;
+  // A creator slug from the catalog.
+  creator: string;
   repository: string;
   sparks: SparkFilter;
   // Exactly this many Sparks per recipe (`uses=2`); 0 is any. The home picker's two choices link it.
@@ -113,7 +114,7 @@ export const EMPTY_FILTERS: CatalogFilters = {
   modelFamily: "",
   model: "",
   abliterated: "",
-  sourceOwner: "",
+  creator: "",
   repository: "",
   sparks: "",
   uses: 0,
@@ -152,7 +153,7 @@ export function filtersFromParameters(parameters: URLSearchParams): CatalogFilte
     modelFamily: parameters.get("model_family") ?? "",
     model: parameters.get("model") ?? "",
     abliterated: abliterated === "true" || abliterated === "false" ? abliterated : "",
-    sourceOwner: parameters.get("creator") ?? "",
+    creator: parameters.get("creator") ?? "",
     repository: parameters.get("repository") ?? "",
     sparks: VALID_SPARKS.has(sparks) ? (sparks as SparkFilter) : "",
     uses: /^[1-9]\d?$/.test(parameters.get("uses") ?? "") ? Number(parameters.get("uses")) : 0,
@@ -188,33 +189,18 @@ export function modelFamilyTitle(recipe: RecipeSummary): string {
   return (variant ? title.slice(0, variant.index) : title).trim();
 }
 
-// GitHub owners differ only by case between recipes ("NVIDIA", "nvidia"); one creator.
-export function sameCreator(
-  left: string | null | undefined,
-  right: string | null | undefined,
-): boolean {
-  return Boolean(left && right) && String(left).toLowerCase() === String(right).toLowerCase();
-}
-
-// One entry per creator regardless of letter case, named by its most common
-// spelling (ties: alphabetical), with how many of the given owners it covers.
-export function foldCreators(
-  owners: ReadonlyArray<string | null | undefined>,
-): Array<{ name: string; count: number }> {
-  const groups = new Map<string, Map<string, number>>();
-  for (const value of owners) {
-    const owner = value?.trim();
-    if (!owner) continue;
-    const spellings = groups.get(owner.toLowerCase()) ?? new Map<string, number>();
-    spellings.set(owner, (spellings.get(owner) ?? 0) + 1);
-    groups.set(owner.toLowerCase(), spellings);
+// The catalog's creators among some recipes: one per creator slug, titled by the index's creator display,
+// with how many of the recipes are theirs.
+export function creatorsOf(
+  recipes: ReadonlyArray<{ catalog: { creator: { slug: string; title: string } | null } }>,
+): Array<{ slug: string; title: string; count: number }> {
+  const found = new Map<string, { slug: string; title: string; count: number }>();
+  for (const { catalog } of recipes) {
+    if (!catalog.creator) continue;
+    const { slug, title } = catalog.creator;
+    found.set(slug, { slug, title, count: (found.get(slug)?.count ?? 0) + 1 });
   }
-  return Array.from(groups.values()).map((spellings) => ({
-    name: [...spellings.entries()].sort(
-      (left, right) => right[1] - left[1] || left[0].localeCompare(right[0]),
-    )[0]![0],
-    count: [...spellings.values()].reduce((total, count) => total + count, 0),
-  }));
+  return [...found.values()];
 }
 
 // A release date from the index as epoch milliseconds (NaN when unreadable).
@@ -299,7 +285,7 @@ export function recipeMatches(
       facts.model_slug,
       facts.model_version_title,
       facts.model_version_slug,
-      facts.source_owner ?? "",
+      facts.creator?.title ?? "",
       facts.source_repository ?? "",
       facts.runtime_distribution,
       ...facts.quantizations,
@@ -317,9 +303,7 @@ export function recipeMatches(
     (omitted === "abliterated" ||
       !filters.abliterated ||
       recipeIsAbliterated(recipe) === (filters.abliterated === "true")) &&
-    (omitted === "sourceOwner" ||
-      !filters.sourceOwner ||
-      sameCreator(facts.source_owner, filters.sourceOwner)) &&
+    (omitted === "creator" || !filters.creator || facts.creator?.slug === filters.creator) &&
     (omitted === "repository" ||
       !filters.repository ||
       facts.source_repository === filters.repository) &&

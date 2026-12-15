@@ -17,6 +17,7 @@ import {
   READINESS_OPTIONS,
   SPARK_OPTIONS,
   capacityLabel,
+  creatorsOf,
   filtersFromParameters,
   humanize,
   nodeCountMatches,
@@ -250,7 +251,10 @@ export function RecipesPage() {
       `Uses exactly ${filters.uses} ${filters.uses === 1 ? "Spark" : "Sparks"}`,
       "uses",
     );
-  if (filters.sourceOwner) addApplied("sourceOwner", `Creator: ${filters.sourceOwner}`, "creator");
+  if (filters.creator) {
+    const creator = creatorsOf(catalog ?? []).find(({ slug }) => slug === filters.creator);
+    addApplied("creator", `Creator: ${creator?.title ?? filters.creator}`, "creator");
+  }
   if (filters.updated) addApplied("updated", `Updated: last ${filters.updated} days`, "updated");
   if (filters.readiness)
     addApplied(

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { deriveCatalogStats, parseCatalogSummary, type StatsRecipe } from "./catalog-stats";
-import { catalogFacts, vocabularyFixture } from "./api/catalog-factory.fixture";
+import { catalogFacts, creatorFact, vocabularyFixture } from "./api/catalog-factory.fixture";
 
 const UPDATED = "2026-11-13T00:05:47Z";
 
@@ -47,7 +47,7 @@ function recipe(
       model_version_slug: slug,
       model_version_title: slug,
       model_family: options.family ?? slug,
-      source_owner: options.owner === undefined ? "owner" : options.owner,
+      creator: creatorFact(options.owner === undefined ? "owner" : options.owner),
       source_repository: null,
       alignment: "standard",
       capabilities: options.capabilities ?? ["chat"],
@@ -69,7 +69,7 @@ describe("home page numbers", () => {
     const stats = deriveCatalogStats(
       [
         recipe("a", { family: "Qwen", owner: "NVIDIA" }),
-        recipe("b", { family: "qwen ", owner: "nvidia" }),
+        recipe("b", { family: "qwen ", owner: "NVIDIA" }),
         recipe("c", { family: "GLM", owner: "eugr" }),
         recipe("unverified-family", {
           family: "Hidden",
@@ -86,37 +86,22 @@ describe("home page numbers", () => {
     expect(stats.creators).toBe(4);
   });
 
-  test("folds creators that differ only by case and names them by their commonest spelling", () => {
+  test("the ledger counts every recipe of a creator and the rows carry the same title", () => {
     const stats = deriveCatalogStats(
       [
         recipe("a", { owner: "NVIDIA" }),
-        recipe("b", { owner: "nvidia" }),
-        recipe("c", { owner: "NVIDIA" }),
-        recipe("d", { owner: "eugr" }),
-        recipe("e", { owner: "eugr", status: "Not yet verified" }),
-        recipe("f", { owner: null }),
+        recipe("b", { owner: "NVIDIA", status: "Not yet verified" }),
+        recipe("c", { owner: "eugr" }),
+        recipe("d", { owner: null }),
       ],
       vocabularyFixture,
       UPDATED,
     );
     expect(stats.topCreators).toEqual([
-      { name: "NVIDIA", recipes: 3 },
-      { name: "eugr", recipes: 2 },
+      { slug: "nvidia", name: "NVIDIA", recipes: 2 },
+      { slug: "eugr", name: "eugr", recipes: 1 },
     ]);
-  });
-
-  test("the ledger and the rows spell a creator the same, even when its commonest spelling is on unverified recipes", () => {
-    const stats = deriveCatalogStats(
-      [
-        recipe("a", { owner: "nvidia" }),
-        recipe("b", { owner: "NVIDIA", status: "Not yet verified" }),
-        recipe("c", { owner: "NVIDIA", status: "Not yet verified" }),
-      ],
-      vocabularyFixture,
-      UPDATED,
-    );
-    expect(stats.topCreators).toEqual([{ name: "NVIDIA", recipes: 3 }]);
-    expect(stats.recipes.map((row) => row.creator)).toEqual(["NVIDIA", "NVIDIA", "NVIDIA"]);
+    expect(stats.recipes.map((row) => row.creator)).toEqual(["NVIDIA", "NVIDIA", "eugr", null]);
   });
 
   test("ranks creators by all their recipes, verified or not", () => {
@@ -130,8 +115,8 @@ describe("home page numbers", () => {
       UPDATED,
     );
     expect(stats.topCreators).toEqual([
-      { name: "many", recipes: 2 },
-      { name: "few", recipes: 1 },
+      { slug: "many", name: "many", recipes: 2 },
+      { slug: "few", name: "few", recipes: 1 },
     ]);
   });
 
@@ -174,7 +159,7 @@ describe("per-recipe rows and series", () => {
         measured: 5,
       }),
       recipe("b", {
-        owner: "nvidia",
+        owner: "NVIDIA",
         status: "Re-check: worked before",
         tested: "2026-11-12T11:00:00Z",
         updated: "2026-11-06",
@@ -185,7 +170,7 @@ describe("per-recipe rows and series", () => {
     UPDATED,
   );
 
-  test("one row per recipe: verified from the vocabulary flag, passed-before from the evidence, creators folded (tie: alphabetical)", () => {
+  test("one row per recipe: verified from the vocabulary flag, passed-before from the evidence, creators titled", () => {
     expect(stats.total).toBe(3);
     expect(
       stats.recipes.map((row) => [
@@ -197,8 +182,8 @@ describe("per-recipe rows and series", () => {
         row.measuredBytes,
       ]),
     ).toEqual([
-      ["a", "nvidia", 2, true, false, 5],
-      ["b", "nvidia", 1, false, true, null],
+      ["a", "NVIDIA", 2, true, false, 5],
+      ["b", "NVIDIA", 1, false, true, null],
       ["c", null, 2, false, false, null],
     ]);
   });
