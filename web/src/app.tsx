@@ -108,7 +108,7 @@ function CurrentPage() {
 }
 
 // The release this site serves (its tag is the contract version), read once from the small
-// manifest. Until it is read, or if it cannot be, the pill and the footer line are not drawn.
+// manifest. Until it is read, or if it cannot be, the footer line is not drawn.
 function useLibraryRelease(): LibraryRelease | null {
   const [release, setRelease] = useState<LibraryRelease | null>(null);
   useEffect(() => {
@@ -161,19 +161,15 @@ function ThemeSwitch() {
   );
 }
 
-// The header lists the primary pages; the footer repeats them in the same order, then the rest.
-const PRIMARY_PAGES: readonly (readonly [string, string])[] = [
+// One page list for the header and the footer, in the same order; the footer adds only Privacy and GitHub.
+const NAV_PAGES: readonly (readonly [string, string])[] = [
   ["/recipes", "Recipes"],
   ["/models", "Models"],
   ["/control", "Controller"],
   ["/architecture", "How it works"],
-];
-const FOOTER_PAGES: readonly (readonly [string, string])[] = [
-  ["/install", "Install"],
   ["/example-setup", "Example setup"],
   ["/publish", "Publish"],
   ["/about", "About"],
-  ["/privacy", "Privacy"],
 ];
 
 // A top-level entry is current on its own path and on the pages it groups.
@@ -247,18 +243,13 @@ export function App() {
             className={menuOpen ? "is-open" : undefined}
             id="primary-nav"
           >
-            {PRIMARY_PAGES.map(([href, label]) => (
+            {NAV_PAGES.map(([href, label]) => (
               <NavigationLink key={href} href={href}>
                 {label}
               </NavigationLink>
             ))}
           </nav>
           <div className="site-header-end">
-            {release && (
-              <a className="release-pill" href={releaseUrl(release)}>
-                Catalog <b>{release.version}</b> · updated {formatDate(release.updated_at)}
-              </a>
-            )}
             <ThemeSwitch />
             <NavigationLink primary href="/install">
               Install
@@ -290,11 +281,13 @@ export function App() {
             <LibraryVersion release={release} />
           </div>
           <nav aria-label="Footer navigation">
-            {[...PRIMARY_PAGES, ...FOOTER_PAGES].map(([href, label]) => (
-              <a key={href} href={href}>
-                {label}
-              </a>
-            ))}
+            {[...NAV_PAGES, ["/install", "Install"], ["/privacy", "Privacy"]].map(
+              ([href, label]) => (
+                <a key={href} href={href}>
+                  {label}
+                </a>
+              ),
+            )}
             <a href={repository}>GitHub</a>
           </nav>
         </footer>

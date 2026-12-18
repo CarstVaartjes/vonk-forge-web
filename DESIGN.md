@@ -216,7 +216,7 @@ The stylesheet is `web/src/styles/`: `index.css` is the one entry (imported by `
 
 - `tokens.css`: both themes' tokens as `light-dark()` pairs under `color-scheme: dark` (dark is the default; `[data-theme=light]` sets `color-scheme: light`, plus the shadow and glow shapes that are not colours); `styles.test.ts` reads this module for the contrast checks.
 - `base.css`: reset, typography, plain links, focus ring, skip link, textarea, and the site-wide reduced-motion rule.
-- `layout.css`: site shell, header, brand, navigation, release pill, theme switch and menu button, and the narrow-width shell and header.
+- `layout.css`: site shell, header, brand, navigation, theme switch and menu button, and the narrow-width shell and header.
 - `components.css`: the pieces every page shares: buttons, section headings, control-path and compact-path grids, catalog tabs, site footer, command block, status, tag, warning, status panel, visually hidden.
 - `guides.css`: the guide pages: architecture, trust boundary, contract pipeline, control guide and CLI contract, guide jump, install lanes, preflight and verification, privacy, about, publishing path and boundary, and the example-setup showcase.
 - `catalog.css`: the Recipes and Models pages, a recipe page and a Model page: page intro, toolbar, results table, readiness, Models index and Model page, public-contract explainer, Spark setup tiles and type tabs, status legend, recipe detail, run command, Spark unit rows, ways matrix.
@@ -281,7 +281,7 @@ Components feel firm, precise, and ready for real operation.
 
 ### Navigation
 
-Navigation is compact Onest text on the workbench ground: Recipes, Models, Controller, How it works. Default links use Ash Muted and become Forge Ivory on hover. On the right sit the release pill ("Catalog v5.3.0 · updated 24 Nov 2026", read from `release.json` and left out when it cannot be read), the theme switch and Install, the one persistent green-outlined exception. Below 1040px the links collapse behind a Menu button and the pill is hidden (the footer carries the tag, the first 12 characters of the index digest and the date).
+Navigation is compact Onest text on the workbench ground: Recipes, Models, Controller, How it works, Example setup, Publish, About. The footer repeats the same list in the same order and adds Install, Privacy and GitHub; `NAV_PAGES` in `web/src/app.tsx` is the one list. Default links use Ash Muted and become Forge Ivory on hover. On the right sit the theme switch and Install, the one persistent green-outlined exception. Links never wrap; below 1040px they collapse behind a Menu button. The catalog version, the first 12 characters of the index digest and the date live in the footer.
 
 **The Theme Switch Rule.** The theme follows `prefers-color-scheme` until the visitor picks; the pick is remembered in `localStorage` (`vonk-theme`). `public/theme-init.js` sets `data-theme` (which sets `color-scheme`) before first paint (an external script, CSP stays `script-src 'self'`), and `src/theme.ts` owns the same rule in the app.
 
