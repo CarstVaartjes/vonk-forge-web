@@ -275,6 +275,9 @@ export function mapRecipe(item: CatalogRecipeEntry, index: LibraryIndex): Recipe
       bundle_url: contextPath
         ? `https://github.com/${index.repository}/tree/${index.source_commit}/${contextPath}`
         : undefined,
+      // The release holds the complete package, including shared files (LICENSE, launchers)
+      // that are placed at build time and are absent from the adapter folder.
+      release_url: `https://github.com/${index.repository}/releases/tag/v${index.contract_version}`,
       // Third-party licences of the files adapters copy (recipes NOTICE at this commit).
       notice_url: `https://github.com/${index.repository}/blob/${index.source_commit}/NOTICE`,
     },
