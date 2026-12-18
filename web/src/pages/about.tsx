@@ -47,19 +47,19 @@ export function AboutPage() {
       </section>
 
       <section className="about-section" aria-labelledby="privacy-security-title">
-        <h2 id="privacy-security-title">Privacy and security first</h2>
+        <h2 id="privacy-security-title">Privacy and security</h2>
         <p>
           Models in your fleet run on your own Sparks; requests go to a cloud provider only if you
           add one yourself. Prompts and responses for your fleet models stay on your own hardware.
           Keys are stored only on your own NAS and are used only with the service they belong to.
           Vonk Forge sends no usage data, prompts or crash reports; it contacts the internet only to
-          download models, images and recipes, and to check for updates. Privacy and security are
-          not features added later: they are why the project exists.
+          download models, images and recipes, and to check for updates. Privacy and security were
+          there from the start, and they are why the project exists.
         </p>
       </section>
 
       <section className="about-section" aria-labelledby="credit-title">
-        <h2 id="credit-title">Credit where it&apos;s due</h2>
+        <h2 id="credit-title">Credits</h2>
         <p>
           Vonk Forge stands on the work of the engine authors and recipe creators. We name them on
           every recipe, link to the creators' work and show their licences.

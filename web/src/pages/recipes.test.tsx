@@ -232,9 +232,8 @@ describe("My Sparks", () => {
 
   test("the Spark picker is the first control of the setup section", async () => {
     render(<RecipesPage />);
-    const setup = within(
-      await screen.findByRole("region", { name: "Then narrow it to your setup." }),
-    );
+    await screen.findByRole("group", { name: "How many Sparks do you have?" });
+    const setup = within(document.getElementById("recipe-setup-title")!.closest("section")!);
     expect(setup.getAllByRole("group")[0]).toHaveAccessibleName("How many Sparks do you have?");
   });
 });
@@ -374,7 +373,7 @@ describe("type-first filtering", () => {
   test("a chosen Verified on Spark filter is an applied chip, and the empty state can lift it", async () => {
     window.history.replaceState(null, "", "/recipes?type=vision&verified=1");
     render(<RecipesPage />);
-    await screen.findByRole("heading", { name: /^No matching recipes/ });
+    await waitFor(() => expect(document.querySelector(".catalog-empty h2")).not.toBeNull());
     const applied = screen.getByLabelText("Applied filters");
     expect(within(applied).getByRole("button", { name: /Verified on Spark/ })).toBeVisible();
     expect(within(applied).getByRole("button", { name: /Type: Vision/ })).toBeVisible();

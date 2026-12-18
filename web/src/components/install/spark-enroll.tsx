@@ -64,7 +64,7 @@ vonkctl fleet enrollment status GRANT_UUID`}</CommandBlock>
             <h3>Repeat for each additional Spark</h3>
             <p>
               Create a separate one-use grant per node. Adding a Spark adds one identity and local
-              model cache—not another controller, database, or secret set.
+              model cache. It does not add another controller, database, or secret set.
             </p>
           </div>
         </li>

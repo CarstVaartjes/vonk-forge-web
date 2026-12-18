@@ -28,7 +28,7 @@ export function PublishingGuidePage() {
 
       <section className="publishing-path" aria-labelledby="publishing-path-title">
         <header>
-          <h2 id="publishing-path-title">From creator repo to catalog</h2>
+          <h2 id="publishing-path-title">From pull request to catalog</h2>
           <p>
             Model weights and private credentials stay out of recipe files. Automatic checks run
             with each pull request and sync approved changes to the catalog.
@@ -95,7 +95,7 @@ export function PublishingGuidePage() {
 
       <section className="publishing-boundary" aria-labelledby="publishing-boundary-title">
         <div>
-          <h2 id="publishing-boundary-title">Authoring stays in the repository</h2>
+          <h2 id="publishing-boundary-title">Where authoring happens</h2>
           <p>
             The public site is for browsing the catalog. Recipe files, build inputs, review, and
             publication stay in the recipe repository. The recipe library is MIT licensed; adapters

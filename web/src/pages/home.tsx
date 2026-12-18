@@ -148,7 +148,7 @@ function Hero({
   return (
     <section className={`home-hero${showWall ? " has-wall" : ""}`} aria-labelledby="home-title">
       <div className="home-hero-copy">
-        <h1 id="home-title">The model catalog and Controller for DGX Spark</h1>
+        <h1 id="home-title">The model catalog for DGX Spark</h1>
         <p className="home-definition">
           Vonk Forge is the open-source Controller for NVIDIA DGX Spark. It checks every model and
           recipe against the Sparks you actually have, keeps up with new models and recipe revisions
@@ -204,7 +204,7 @@ function Hero({
               before={
                 <>
                   <p className="wall-lead">
-                    Every recipe in the catalog. Lit means it passed on a Spark.
+                    Every recipe in the catalog is listed; the lit ones passed on a Spark.
                   </p>
                   <TypeChips summary={summary} pick={pick} onChange={(type) => setPick({ type })} />
                 </>
@@ -404,9 +404,9 @@ export function HomePage() {
         <div className="home-section-heading">
           <h2 id="security-title">Security</h2>
           <p>
-            Your models, prompts and keys stay on your network. The public site helps you discover
-            and verify recipes. It never becomes your admin surface, and it never receives authority
-            over your Sparks.
+            Your models, prompts and keys stay on your own machines. The public site helps you
+            discover and verify recipes. It never becomes your admin surface, and it never receives
+            authority over your Sparks.
           </p>
         </div>
         <div className="security-map">

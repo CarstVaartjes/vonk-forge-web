@@ -142,8 +142,8 @@ export function InstallPage() {
 
       <section className="secret-boundary" aria-labelledby="secrets-title">
         <div>
-          <h2 id="secrets-title">Secrets</h2>
-          <span className="guide-meta">Private controller, outbound agents</span>
+          <h2 id="secrets-title">Authority boundary</h2>
+          <span className="guide-meta">What stays private</span>
         </div>
         <ul>
           <li>

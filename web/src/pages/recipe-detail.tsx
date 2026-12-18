@@ -405,7 +405,7 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
             <summary>Provenance</summary>
             <div className="provenance-body">
               <section>
-                <h3>Trust, precisely stated</h3>
+                <h3>Trust</h3>
                 <ul className="trust-list">
                   <li>Recipe fields: publisher declared</li>
                   <li>

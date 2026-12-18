@@ -59,6 +59,14 @@
   margin-bottom: clamp(2.5rem, 6vw, 4rem);
 }
 
+.section-kicker p {
+  max-width: 46rem;
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: var(--t-body);
+  line-height: 1.75;
+}
+
 /* Compact mono metadata that follows a heading (step, path number, scope). */
 .guide-page .guide-meta {
   display: block;

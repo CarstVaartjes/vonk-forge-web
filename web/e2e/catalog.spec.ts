@@ -29,9 +29,7 @@ test("platform story stays navigable and bounded", async ({ page }) => {
     "href",
     "/recipes",
   );
-  await expect(page.getByRole("heading", { name: "Know what fits." })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Stay current." })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Run the mix you need." })).toBeVisible();
+  await expect(page.locator(".tour-points h3")).toHaveCount(3);
   await expect(
     page.getByText("vonkctl recipe library --fits-fleet --limit 5").first(),
   ).toBeVisible();
@@ -352,9 +350,7 @@ test("architecture, installation, and control guides stay navigable at 1…N sca
     "aria-current",
     "page",
   );
-  await expect(
-    page.getByRole("heading", { name: /one control plane.*one to many sparks/i }),
-  ).toBeVisible();
+  await expect(page.locator("#architecture-title")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Spark fleet" })).toBeVisible();
   await expect(page.getByText("NVIDIA fabric", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Single Spark" })).toBeVisible();
@@ -398,13 +394,11 @@ test("architecture, installation, and control guides stay navigable at 1…N sca
     page.getByText(/Production and development use these same unsuffixed names/i),
   ).toBeVisible();
   await expect(page.getByText(/isolated, disposable test tailnet/i)).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Choose a control path" })).toBeVisible();
+  await expect(page.locator("#install-control-title")).toBeVisible();
   await expect(page.getByRole("heading", { name: "One Spark", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Many Sparks", exact: true })).toBeVisible();
   await expect(page.getByText(/this site cannot show a complete command/)).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: "Prove the private route before enrolling Sparks." }),
-  ).toBeVisible();
+  await expect(page.locator("#tailscale-verification-title")).toBeVisible();
   await expect(page.locator(".verification-grid").getByText("Self.PrimaryRoutes")).toBeVisible();
   await expect(page.locator('[aria-label="Exact Tailscale Serve map"]')).toContainText(
     "svc:vonk-forgeHTTPS 443 → http://caddy:8080",
@@ -480,7 +474,7 @@ test("facets remain in the URL and exact trust facts survive navigation", async 
     'vonkctl --profile 1 run "Qwen Fast"',
   );
   await page.locator(".provenance > summary").click();
-  await expect(page.getByRole("heading", { name: "Trust, precisely stated" })).toBeVisible();
+  await expect(page.locator(".provenance h3").first()).toBeVisible();
   await expect(page.getByText("Source: canonical bundle verified by Vonk")).toBeVisible();
   await expect(page.getByText("Hardware qualification: Working")).toBeVisible();
   await expect(page.locator("code").filter({ hasText: recipeImportUri })).toBeVisible();

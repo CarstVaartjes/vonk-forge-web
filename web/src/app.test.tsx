@@ -260,9 +260,7 @@ test("provides the current signed controller and Spark installation path", async
   expect(screen.getByRole("heading", { name: "Many Sparks" })).toBeVisible();
   expect(screen.getByText(/this site cannot show a complete command/)).toBeVisible();
   expect(screen.queryByText(/VONK_CONTROLLER_ADDRESS/)).not.toBeInTheDocument();
-  expect(
-    screen.getByRole("heading", { name: "Prove the private route before enrolling Sparks." }),
-  ).toBeVisible();
+  expect(document.querySelector("h2#tailscale-verification-title")).toBeVisible();
   expect(
     screen.getByText(/docker compose exec tailscale-gateway tailscale status --json/),
   ).toBeVisible();

@@ -319,7 +319,7 @@ export function RecipesPage() {
           aria-labelledby="recipe-setup-title"
         >
           <h2 id="recipe-setup-title" className="visually-hidden">
-            Then narrow it to your setup.
+            Narrow to your setup
           </h2>
           <SparkPicker
             value={filters.sparks}

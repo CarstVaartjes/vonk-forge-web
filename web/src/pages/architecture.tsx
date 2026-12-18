@@ -172,13 +172,13 @@ export function ArchitecturePage() {
       <section className="architecture-section runtime-contract" aria-labelledby="contract-title">
         <div className="section-kicker">
           <div>
-            <h2 id="contract-title">Recipe format</h2>
+            <h2 id="contract-title">Runtime contract</h2>
           </div>
         </div>
         <p className="contract-intro">
           The controller describes the exact outcome. The runtime decides how to produce it. Between
-          them is a small, versioned interface—not a shell script, a Docker socket, or
-          wrapper-specific control code.
+          them is a small, versioned interface; no shell script, Docker socket or wrapper-specific
+          control code sits in between.
         </p>
 
         <ol className="contract-pipeline" aria-label="Control to runtime handoff">
@@ -305,28 +305,31 @@ export function ArchitecturePage() {
         </div>
         <div className="trust-boundary-grid">
           <article>
-            <h3>Catalog ≠ controller</h3>
-            <p>The public website cannot deploy, stop, or inspect your private workloads.</p>
-          </article>
-          <article>
-            <h3>Agent ≠ Docker socket</h3>
+            <h3>Catalog and Controller</h3>
             <p>
-              The signed host agent uses bounded root helpers; no container starts arbitrary sibling
-              containers.
+              The catalog is not your Controller. The public website cannot deploy, stop, or inspect
+              your private workloads.
             </p>
           </article>
           <article>
-            <h3>Images ≠ secrets</h3>
+            <h3>Agent and Docker</h3>
             <p>
-              Public development images contain code only. Runtime authority arrives from
-              controller-owned files into per-service projections.
+              The agent never hands out the Docker socket. The signed host agent uses bounded root
+              helpers, and no container starts arbitrary sibling containers.
             </p>
           </article>
           <article>
-            <h3>Serve ≠ Funnel</h3>
+            <h3>Images and secrets</h3>
             <p>
-              Tailscale Services provide private HTTPS. Funnel remains disabled, so the operator UI
-              is not public internet ingress.
+              Images never carry secrets. Public development images contain code only. Runtime
+              authority arrives from controller-owned files into per-service projections.
+            </p>
+          </article>
+          <article>
+            <h3>Serve and Funnel</h3>
+            <p>
+              Only Tailscale Serve is used. Tailscale Services provide private HTTPS. Funnel remains
+              disabled, so the operator UI is not public internet ingress.
             </p>
           </article>
         </div>
@@ -335,6 +338,7 @@ export function ArchitecturePage() {
       <section className="guide-cta">
         <div>
           <h2>Start with one Spark</h2>
+          <p>Add Sparks when a recipe needs them.</p>
         </div>
         <a className="button primary" href="/install">
           Open the install guide

@@ -74,9 +74,10 @@ export function VerifiedOnHardware({ summary }: { summary: CatalogSummary }) {
       <div className="home-section-heading">
         <h2 id="verified-title">Tested on hardware</h2>
         <p>
-          {number.format(summary.verified)} recipes from {number.format(verifiedCreators)}{" "}
-          {verifiedCreators === 1 ? "creator" : "creators"} pass on our DGX Sparks. A recipe counts
-          as verified only after it passed on a DGX Spark, for that exact recipe, runtime image and
+          {number.format(summary.verified)} {summary.verified === 1 ? "recipe" : "recipes"} from{" "}
+          {number.format(verifiedCreators)} {verifiedCreators === 1 ? "creator" : "creators"}{" "}
+          {summary.verified === 1 ? "passes" : "pass"} on our DGX Sparks. A recipe counts as
+          verified only after it passed on a DGX Spark, for that exact recipe, runtime image and
           model. Change any of them and it is checked again. Everything else is shown as what it is.
         </p>
       </div>
