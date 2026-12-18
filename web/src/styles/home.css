@@ -961,7 +961,14 @@
 .wall-cell[data-dim][data-state="before"] i::after {
   background: var(--cool);
 }
+/* The wall is taller than a screen, so the details stay pinned to the bottom of the view while
+   the wall is in view; otherwise they would sit a screen below the hovered mark. */
 .wall-card {
+  position: sticky;
+  bottom: var(--s3);
+  z-index: 1;
+  min-width: 0;
+  box-shadow: var(--shadow);
   display: flex;
   flex-wrap: wrap;
   align-content: start;
