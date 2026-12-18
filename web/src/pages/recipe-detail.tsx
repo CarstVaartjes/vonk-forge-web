@@ -441,6 +441,11 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
                       View adapter source
                     </a>
                   ) : null}
+                  {recipe.source?.release_url ? (
+                    <a className="button" href={recipe.source.release_url}>
+                      Complete package (release)
+                    </a>
+                  ) : null}
                 </div>
                 <code>{recipe.import?.uri}</code>
                 {recipe.package ? (

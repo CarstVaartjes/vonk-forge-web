@@ -524,6 +524,9 @@ describe("static recipe library adapter", () => {
     expect(recipe.source?.bundle_url).toBe(
       `https://github.com/CarstVaartjes/vonk-forge-recipes/tree/${index.source_commit}/adapters/${nvidia}`,
     );
+    expect(recipe.source?.release_url).toBe(
+      `https://github.com/CarstVaartjes/vonk-forge-recipes/releases/tag/v${index.contract_version}`,
+    );
     expect(recipe.source?.notice_url).toBe(
       `https://github.com/CarstVaartjes/vonk-forge-recipes/blob/${index.source_commit}/NOTICE`,
     );
