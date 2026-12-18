@@ -281,11 +281,13 @@ export function App() {
             <LibraryVersion release={release} />
           </div>
           <nav aria-label="Footer navigation">
-            {[...NAV_PAGES, ["/install", "Install"], ["/privacy", "Privacy"]].map(([href, label]) => (
-              <a key={href} href={href}>
-                {label}
-              </a>
-            ))}
+            {[...NAV_PAGES, ["/install", "Install"], ["/privacy", "Privacy"]].map(
+              ([href, label]) => (
+                <a key={href} href={href}>
+                  {label}
+                </a>
+              ),
+            )}
             <a href={repository}>GitHub</a>
           </nav>
         </footer>
