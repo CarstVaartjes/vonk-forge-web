@@ -131,7 +131,7 @@ export function ShowcasePage() {
       </ul>
       {error ? (
         <div className="status-panel error" role="alert">
-          <h2>Recipe details are temporarily out of reach.</h2>
+          <h2>Recipe details can&apos;t be loaded right now</h2>
           <p>{error}</p>
         </div>
       ) : null}

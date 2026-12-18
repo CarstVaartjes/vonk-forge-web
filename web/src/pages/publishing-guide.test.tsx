@@ -5,7 +5,7 @@ import { PublishingGuidePage } from "./publishing-guide";
 test("points recipe authors to the repository workflow", () => {
   render(<PublishingGuidePage />);
 
-  expect(screen.getByRole("heading", { name: "Publish a recipe others can trust." })).toBeVisible();
+  expect(document.querySelector("h1#publishing-title")).toBeVisible();
   expect(screen.getByText(/authored and reviewed in the version-controlled/i)).toBeVisible();
   expect(screen.getByRole("link", { name: "Open the recipe library" })).toHaveAttribute(
     "href",
@@ -18,5 +18,5 @@ test("points recipe authors to the repository workflow", () => {
   for (const name of ["Describe the model and run", "Check the recipe", "Open a pull request"]) {
     expect(screen.getByRole("heading", { name })).toBeVisible();
   }
-  expect(screen.getByRole("heading", { name: "Keep authoring in the repository." })).toBeVisible();
+  expect(document.querySelector("h2#publishing-boundary-title")).toBeVisible();
 });

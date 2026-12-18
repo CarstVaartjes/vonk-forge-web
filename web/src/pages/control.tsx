@@ -11,7 +11,7 @@ export function ControlPage() {
   return (
     <main className="guide-page control-page">
       <section className="guide-hero" aria-labelledby="control-title">
-        <h1 id="control-title">Click it, or script it.</h1>
+        <h1 id="control-title">Control</h1>
         <p>
           The Web Controller and the local <code>vonkctl</code> CLI operate the same Sparks,
           Library, and saved profiles through the same authenticated API. Use either path, or both,

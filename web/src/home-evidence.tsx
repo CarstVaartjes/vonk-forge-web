@@ -20,11 +20,11 @@ export function KeptCurrent({ summary }: { summary: CatalogSummary }) {
   return (
     <section className="home-section" aria-labelledby="kept-current-title">
       <div className="home-section-heading">
-        <h2 id="kept-current-title">New models and recipe revisions arrive every week.</h2>
+        <h2 id="kept-current-title">Kept current</h2>
         <p>
-          The catalog follows the creators&apos; releases and refreshes recipes in place. Your
-          Controller syncs it on its own and tells you when a running install has a newer revision.
-          You decide when to update.
+          New models and creator revisions arrive every week. The catalog follows the creators&apos;
+          releases and refreshes recipes in place. Your Controller syncs it on its own and tells you
+          when a running install has a newer revision. You decide when to update.
         </p>
       </div>
       <div className="home-pair">
@@ -64,14 +64,20 @@ export function VerifiedOnHardware({ summary }: { summary: CatalogSummary }) {
     .filter((status) => status.verified)
     .map((status) => status.status)
     .join(" / ");
+  const verifiedCreators = new Set(
+    summary.recipes.flatMap((recipe) =>
+      recipe.verified && recipe.creator ? [recipe.creator] : [],
+    ),
+  ).size;
   return (
     <section className="home-section" aria-labelledby="verified-title">
       <div className="home-section-heading">
-        <h2 id="verified-title">Not &quot;should work&quot;. Ran, on a real DGX Spark.</h2>
+        <h2 id="verified-title">Tested on hardware</h2>
         <p>
-          A recipe counts as verified only after it passed on a real DGX Spark, for that exact
-          recipe, runtime image and model. Change any of them and it is checked again. Everything
-          else is shown as what it is.
+          {number.format(summary.verified)} recipes from {number.format(verifiedCreators)}{" "}
+          {verifiedCreators === 1 ? "creator" : "creators"} pass on our DGX Sparks. A recipe counts
+          as verified only after it passed on a DGX Spark, for that exact recipe, runtime image and
+          model. Change any of them and it is checked again. Everything else is shown as what it is.
         </p>
       </div>
       <div className="home-pair">

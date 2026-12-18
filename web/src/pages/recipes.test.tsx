@@ -374,7 +374,7 @@ describe("type-first filtering", () => {
   test("a chosen Verified on Spark filter is an applied chip, and the empty state can lift it", async () => {
     window.history.replaceState(null, "", "/recipes?type=vision&verified=1");
     render(<RecipesPage />);
-    await screen.findByText("No matching recipes.");
+    await screen.findByRole("heading", { name: /^No matching recipes/ });
     const applied = screen.getByLabelText("Applied filters");
     expect(within(applied).getByRole("button", { name: /Verified on Spark/ })).toBeVisible();
     expect(within(applied).getByRole("button", { name: /Type: Vision/ })).toBeVisible();

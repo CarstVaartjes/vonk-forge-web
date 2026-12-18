@@ -6,7 +6,7 @@ export function PrivacyPage() {
   return (
     <main className="guide-page privacy-page">
       <section className="guide-hero" aria-labelledby="privacy-title">
-        <h1 id="privacy-title">Useful numbers. No visitor profiles.</h1>
+        <h1 id="privacy-title">Privacy</h1>
         <p>
           This public website uses Cloudflare Web Analytics to understand which pages are useful and
           how well they perform. The statistics are aggregate; they do not identify individual
@@ -16,7 +16,7 @@ export function PrivacyPage() {
 
       <section className="privacy-content" aria-labelledby="analytics-title">
         <div>
-          <h2 id="analytics-title">Traffic and performance, in aggregate.</h2>
+          <h2 id="analytics-title">What we measure</h2>
         </div>
         <div className="privacy-details">
           <article>
@@ -71,7 +71,7 @@ export function PrivacyPage() {
 
       <section className="privacy-content" aria-labelledby="device-title">
         <div>
-          <h2 id="device-title">Stored on your device.</h2>
+          <h2 id="device-title">What your browser stores</h2>
         </div>
         <div className="privacy-details">
           <article>

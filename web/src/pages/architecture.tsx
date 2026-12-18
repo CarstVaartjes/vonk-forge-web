@@ -17,10 +17,7 @@ export function ArchitecturePage() {
   return (
     <main className="guide-page architecture-page">
       <section className="guide-hero" aria-labelledby="architecture-title">
-        <h1 id="architecture-title">
-          <span>One control plane.</span>
-          <span>One to many Sparks.</span>
-        </h1>
+        <h1 id="architecture-title">Architecture</h1>
         <p>
           Find a model by what it can do, then choose a recipe for its engine, settings, and number
           of Sparks. Your local Controller tells you which recipes fit the Sparks you have, prepares
@@ -137,7 +134,10 @@ export function ArchitecturePage() {
       <section className="architecture-section" aria-labelledby="scale-title">
         <div className="section-kicker">
           <div>
-            <h2 id="scale-title">Scale changes placement, not trust.</h2>
+            <h2 id="scale-title">Multiple Sparks</h2>
+            <p>
+              Adding Sparks changes where workloads are placed; the trust boundaries stay the same.
+            </p>
           </div>
         </div>
         <div className="scale-grid">
@@ -172,7 +172,7 @@ export function ArchitecturePage() {
       <section className="architecture-section runtime-contract" aria-labelledby="contract-title">
         <div className="section-kicker">
           <div>
-            <h2 id="contract-title">One contract. Any reviewed runtime.</h2>
+            <h2 id="contract-title">Recipe format</h2>
           </div>
         </div>
         <p className="contract-intro">
@@ -299,7 +299,8 @@ export function ArchitecturePage() {
       <section className="architecture-section trust-boundaries" aria-labelledby="trust-title">
         <div className="section-kicker">
           <div>
-            <h2 id="trust-title">Authority stays narrow.</h2>
+            <h2 id="trust-title">Permissions</h2>
+            <p>Each component holds only the authority it needs.</p>
           </div>
         </div>
         <div className="trust-boundary-grid">
@@ -333,7 +334,7 @@ export function ArchitecturePage() {
 
       <section className="guide-cta">
         <div>
-          <h2>Start with one. Add Sparks when a recipe needs them.</h2>
+          <h2>Start with one Spark</h2>
         </div>
         <a className="button primary" href="/install">
           Open the install guide

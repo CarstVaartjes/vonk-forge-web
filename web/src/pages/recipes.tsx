@@ -290,7 +290,7 @@ export function RecipesPage() {
     <main className="catalog-page recipes-page">
       <CatalogTabs current="recipes" />
       <header className="page-intro catalog-intro">
-        <h1>Find the right recipe.</h1>
+        <h1>Recipes</h1>
         <p>
           Compare immutable recipe facts, then open a recipe for its install contract. Your
           Controller shows this same library filtered to what fits your Sparks; local installation
@@ -332,7 +332,7 @@ export function RecipesPage() {
 
       {error ? (
         <div className="status-panel error catalog-error" role="alert">
-          <h2>Recipes are temporarily out of reach.</h2>
+          <h2>Recipes can&apos;t be loaded right now</h2>
           <p>{error} Retry the public index, or inspect the version-controlled library directly.</p>
           <div className="hero-actions">
             <button className="button primary" type="button" onClick={() => query.retry()}>
@@ -411,7 +411,7 @@ export function RecipesPage() {
           />
           {filtered.length === 0 ? (
             <div className="status-panel catalog-empty">
-              <h2>No matching recipes.</h2>
+              <h2>No matching recipes</h2>
               <p>
                 {filters.verified
                   ? "Verified on Spark is on, so recipes that have not passed hardware checks on a DGX Spark are hidden. "

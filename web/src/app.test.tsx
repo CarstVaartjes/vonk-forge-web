@@ -80,9 +80,7 @@ test("the release pill and footer line are not drawn when the release cannot be 
 test("defines the product and puts installation first", () => {
   render(<App />);
 
-  expect(
-    screen.getByRole("heading", { level: 1, name: "Models that fit your Sparks, kept current." }),
-  ).toBeVisible();
+  expect(document.querySelector("h1#home-title")).toBeVisible();
   expect(
     screen.getByText(/Vonk Forge is the open-source Controller for NVIDIA DGX Spark/),
   ).toBeVisible();
@@ -103,9 +101,7 @@ test("defines the product and puts installation first", () => {
 test("tells one story: what it does, with the vonkctl session behind it", () => {
   render(<App />);
 
-  for (const title of ["Know what fits.", "Stay current.", "Run the mix you need."]) {
-    expect(screen.getByRole("heading", { name: title })).toBeVisible();
-  }
+  expect(document.querySelectorAll(".tour-points h3")).toHaveLength(3);
   const session = document.querySelector(".agent-session code")!;
   expect(session.textContent).toContain("vonkctl fleet\n");
   expect(session.textContent).toContain("vonkctl recipe library --fits-fleet --limit 5\n");
@@ -177,7 +173,7 @@ test("routes publishing to the repository guide without a browser authoring work
   render(<App />);
   await shown();
 
-  expect(screen.getByRole("heading", { name: "Publish a recipe others can trust." })).toBeVisible();
+  expect(document.querySelector("h1#publishing-title")).toBeVisible();
   expect(screen.getByRole("link", { name: "Read the recipe authoring guide" })).toHaveAttribute(
     "href",
     "https://github.com/CarstVaartjes/vonk-forge-recipes/blob/main/docs/recipe-authoring.md",
@@ -190,9 +186,7 @@ test("explains the operator-owned architecture for one to many Sparks", async ()
   render(<App />);
   await shown();
 
-  expect(
-    screen.getByRole("heading", { name: /one control plane.*one to many sparks/i }),
-  ).toBeVisible();
+  expect(document.querySelector("h1#architecture-title")).toBeVisible();
   for (const name of [
     "Public catalog",
     "Operator workstation",
@@ -218,9 +212,7 @@ test("explains the control to runtime contract without wrapper-specific control 
   render(<App />);
   await shown();
 
-  expect(
-    screen.getByRole("heading", { name: "One contract. Any reviewed runtime." }),
-  ).toBeVisible();
+  expect(document.querySelector("h2#contract-title")).toBeVisible();
   for (const name of ["Recipe", "Local controller", "Spark enforcement", "Runtime adapter"]) {
     expect(screen.getByRole("heading", { name })).toBeVisible();
   }
@@ -243,9 +235,7 @@ test("provides the current signed controller and Spark installation path", async
   ).toBeVisible();
   expect(screen.getByRole("heading", { name: "Run the Secure remote installer" })).toBeVisible();
   expect(screen.getByText(/this laptop for a lab/i)).toBeVisible();
-  const preflightHeading = screen.getByRole("heading", {
-    name: "Complete private HTTPS setup first.",
-  });
+  const preflightHeading = document.querySelector("h2#tailscale-preflight-title")!;
   const [labCommand, secureCommand] = screen.getAllByText(
     "curl -fsSL https://install.vonkforge.ai/nas | sh",
   ) as [HTMLElement, HTMLElement];
@@ -301,7 +291,7 @@ test("documents two equivalent control paths and complete CLI setup", async () =
   render(<App />);
   await shown();
 
-  expect(screen.getByRole("heading", { name: "Click it, or script it." })).toBeVisible();
+  expect(document.querySelector("h1#control-title")).toBeVisible();
   expect(screen.getAllByRole("heading", { name: "Web Controller" })).toHaveLength(2);
   expect(screen.getAllByRole("heading", { name: "Local CLI" })).toHaveLength(2);
   expect(
@@ -363,9 +353,7 @@ test("discloses aggregate cookie-free visitor analytics", async () => {
   render(<App />);
   await shown();
 
-  expect(
-    screen.getByRole("heading", { name: "Useful numbers. No visitor profiles." }),
-  ).toBeVisible();
+  expect(document.querySelector("h1#privacy-title")).toBeVisible();
   expect(screen.getByRole("heading", { name: "Available statistics" })).toBeVisible();
   expect(screen.getByRole("heading", { name: "No analytics cookies" })).toBeVisible();
   expect(
@@ -376,9 +364,7 @@ test("discloses aggregate cookie-free visitor analytics", async () => {
 test("maps the public catalog to operator-owned control and execution", () => {
   render(<App />);
 
-  expect(
-    screen.getByRole("heading", { name: /private by architecture, not by promise/i }),
-  ).toBeVisible();
+  expect(document.querySelector("h2#security-title")).toBeVisible();
   expect(screen.getByRole("heading", { name: "Catalog + verified releases" })).toBeVisible();
   expect(screen.getByRole("heading", { name: "Vonk Forge controller" })).toBeVisible();
   expect(screen.getByRole("heading", { name: "DGX Spark fleet" })).toBeVisible();

@@ -105,7 +105,7 @@ export function FitAnswerView({ summary, pick }: { summary: CatalogSummary; pick
         ? "4 or more Sparks"
         : `${pick.sparks} Sparks`;
   const recipes = `${typeLabel ? `${typeLabel} ` : ""}recipes`;
-  const verified = `${number.format(answer.verified)} verified on a real DGX Spark.`;
+  const verified = `${number.format(answer.verified)} verified on a DGX Spark.`;
   const sentence = option
     ? `${recipes} run on ${where}.`
     : `${recipes} in the catalog, ${verified}`;

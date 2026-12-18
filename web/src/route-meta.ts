@@ -19,7 +19,7 @@ export type FixedRoute = Exclude<Route, `${string}:${string}`>;
 
 export const PAGE_META: Record<FixedRoute, PageMeta> = {
   "/": {
-    title: "Vonk Forge — Models that fit your Sparks, kept current",
+    title: "Vonk Forge — The model catalog and Controller for DGX Spark",
     description:
       "Vonk Forge shows which models fit your NVIDIA DGX Sparks, keeps up with new models and recipes for you, and runs the mix you need in a few clicks or one agent-friendly vonkctl command.",
   },

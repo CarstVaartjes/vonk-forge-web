@@ -37,7 +37,7 @@ export function StatusLegend({
     >
       <h3 id={`${STATUS_LEGEND_ID}-title`}>How recipes are verified</h3>
       <p>
-        A status comes from the recipe library, which records real runs on DGX Spark hardware. It is
+        A status comes from the recipe library, which records runs on DGX Spark hardware. It is
         information to help you choose, never a gate: you decide what to run, and recipes that are
         not verified stay listed.
       </p>

@@ -15,9 +15,7 @@ test.beforeEach(({ page }) => routeRelease(page));
 test("platform story stays navigable and bounded", async ({ page }) => {
   await page.goto("/");
 
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Models that fit your Sparks, kept current." }),
-  ).toBeVisible();
+  await expect(page.locator("h1#home-title")).toBeVisible();
   await expect(page.locator(".answer")).toHaveText(ANSWER);
   await expect(
     page.getByText(/Vonk Forge is the open-source Controller for NVIDIA DGX Spark/),
@@ -253,7 +251,7 @@ test("home page shows no numbers when the summary is missing, and every recipe w
     route.fulfill({ status: 404, body: "nope" }),
   );
   await page.goto("/");
-  await expect(page.getByRole("alert")).toContainText("The recipe library could not be read.");
+  await expect(page.getByRole("alert").getByRole("heading")).toBeVisible();
   await expect(page.locator(".rolling-number")).toHaveCount(0);
   await expect(page.getByRole("group", { name: /The recipe catalog/ })).toHaveCount(0);
 
@@ -294,9 +292,7 @@ test("minimum supported viewport does not overflow", async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
 
-    await expect(
-      page.getByRole("heading", { level: 1, name: "Models that fit your Sparks, kept current." }),
-    ).toBeVisible();
+    await expect(page.locator("h1#home-title")).toBeVisible();
     await expect(page.locator(".answer")).toHaveText(ANSWER);
     const horizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
@@ -317,9 +313,7 @@ test("models page explains the public to local boundary on demand", async ({ pag
   await expect(summary).toBeVisible();
   await summary.focus();
   await expect(summary).toBeFocused();
-  await expect(
-    page.getByRole("heading", { name: "Pick a model. Choose how to run it." }),
-  ).toBeVisible();
+  await expect(page.locator("#public-contract-heading")).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "From the catalog to your Controller" }),
   ).toBeVisible();
@@ -366,9 +360,7 @@ test("architecture, installation, and control guides stay navigable at 1…N sca
   await expect(page.getByRole("heading", { name: "Single Spark" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Two Sparks" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Fleet", exact: true })).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: "One contract. Any reviewed runtime." }),
-  ).toBeVisible();
+  await expect(page.locator("#contract-title")).toBeVisible();
   await expect(page.getByText("VONK_RANK", { exact: true })).toBeVisible();
   await expect(page.getByText("/run/vonk/runtime.json", { exact: true })).toBeVisible();
 
@@ -383,9 +375,7 @@ test("architecture, installation, and control guides stay navigable at 1…N sca
   ).toBeVisible();
   await expect(page.getByText(/this laptop for a lab/i)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Secure remote with Tailscale" })).toBeVisible();
-  const preflightHeading = page.getByRole("heading", {
-    name: "Complete private HTTPS setup first.",
-  });
+  const preflightHeading = page.locator("#tailscale-preflight-title");
   const controllerCommand = page
     .getByText("curl -fsSL https://install.vonkforge.ai/nas | sh")
     .last();
@@ -429,7 +419,7 @@ test("architecture, installation, and control guides stay navigable at 1…N sca
   );
 
   await page.goto("/control");
-  await expect(page.getByRole("heading", { name: "Click it, or script it." })).toBeVisible();
+  await expect(page.locator("#control-title")).toBeVisible();
   await expect(
     page.getByText(/curl -fsSL https:\/\/install\.vonkforge\.ai\/vonkctl \| sh/),
   ).toBeVisible();
@@ -515,9 +505,7 @@ test("publisher navigation points to repository authoring without an upload work
   page,
 }) => {
   await page.goto("/publish");
-  await expect(
-    page.getByRole("heading", { name: "Publish a recipe others can trust." }),
-  ).toBeVisible();
+  await expect(page.locator("#publishing-title")).toBeVisible();
   await expect(page.getByRole("link", { name: "Read the recipe authoring guide" })).toHaveAttribute(
     "href",
     "https://github.com/CarstVaartjes/vonk-forge-recipes/blob/main/docs/recipe-authoring.md",

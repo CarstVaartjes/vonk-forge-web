@@ -164,7 +164,7 @@ export function ModelsPage() {
       <CatalogTabs current="models" />
       <header className="page-intro models-intro">
         <div>
-          <h1>Models, with their variants.</h1>
+          <h1>Models</h1>
         </div>
         <p>
           Start with a model, then inspect its variants and the recipes that bind them. Details come
@@ -348,7 +348,7 @@ export function ModelsPage() {
       <PublicCatalogExplainer />
       {error ? (
         <div className="status-panel error" role="alert">
-          <h2>Models are temporarily unavailable.</h2>
+          <h2>Models can&apos;t be loaded right now</h2>
           <p>
             The public model index could not be loaded. Try again when the catalog source is
             reachable.
@@ -365,7 +365,7 @@ export function ModelsPage() {
       ) : null}
       {models && filtered.length === 0 ? (
         <div className="status-panel">
-          <h2>No matching models.</h2>
+          <h2>No matching models</h2>
           <p>
             {filters.verified
               ? "Verified on Spark is on, so models without a recipe that passed hardware checks on a DGX Spark are hidden. "

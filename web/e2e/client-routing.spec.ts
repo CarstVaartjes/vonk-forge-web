@@ -52,16 +52,13 @@ test("recipes, a recipe and back: one document, one index request, no loading te
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(scrolled - 5);
 
   await page.getByRole("link", { name: "Models", exact: true }).first().click();
-  await expect(
-    page.getByRole("heading", { level: 1, name: /Models, with their variants/ }),
-  ).toBeVisible();
+  await expect(page).toHaveURL(/\/models$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.goBack();
   await page.goForward();
   await page.getByRole("link", { name: "Vonk Forge home" }).click();
-  await expect(
-    page.getByRole("heading", { level: 1, name: /Models that fit your Sparks/ }),
-  ).toBeFocused();
-  await expect(page).toHaveTitle(/Models that fit your Sparks/);
+  await expect(page.locator("h1#home-title")).toBeFocused();
+  await expect(page).toHaveURL(/\/$/);
 
   expect(await sameDocument(page), "no page reload").toBe(true);
   expect(await sawLoading(page), "no loading text drawn").toBe(false);
@@ -128,9 +125,7 @@ test("a page chunk that fails to load after a deploy is cured by a full load of 
   });
   await page.getByRole("link", { name: "Recipes", exact: true }).first().click();
   await expect(page).toHaveURL(/\/recipes$/);
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Find the right recipe." }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator("tbody tr").first()).toBeVisible();
   expect(await sameDocument(page), "a full load, not a blank page").toBe(false);
   expect(failed).toBeGreaterThan(0);

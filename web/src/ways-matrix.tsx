@@ -44,7 +44,7 @@ export function WaysMatrix({
         {rows.length === 1 ? "creator" : "creators"}
       </h2>
       <p className="ways-note">
-        Every creator&apos;s recipe for each number of Sparks. A filled mark is verified on real
+        Every creator&apos;s recipe for each number of Sparks. A filled mark is verified on
         hardware, an outlined dot passed before, a dashed mark has no hardware pass yet. Hover a
         recipe for its status word; screen readers hear it.
       </p>
