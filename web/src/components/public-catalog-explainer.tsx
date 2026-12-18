@@ -17,7 +17,7 @@ export function PublicCatalogExplainer() {
       <summary>How global availability becomes a local run</summary>
       <section className="public-contract-content" aria-labelledby="public-contract-heading">
         <header className="public-contract-heading">
-          <h2 id="public-contract-heading">Pick a model. Choose how to run it.</h2>
+          <h2 id="public-contract-heading">How the catalog works</h2>
           <p>
             Models are the AI files. Recipes describe the software and settings that run them on
             your Sparks.

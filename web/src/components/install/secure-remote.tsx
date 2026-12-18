@@ -29,7 +29,7 @@ export function SecureRemote() {
       >
         <header>
           <div>
-            <h2 id="tailscale-preflight-title">Complete private HTTPS setup first.</h2>
+            <h2 id="tailscale-preflight-title">Set up private HTTPS first</h2>
             <p>
               For Secure remote, do not run the controller installer until these four Tailscale
               checks are complete. The installer repeats the checklist before it asks for OAuth
@@ -167,9 +167,7 @@ export function SecureRemote() {
 
       <section className="tailscale-verification" aria-labelledby="tailscale-verification-title">
         <div className="verification-heading">
-          <h2 id="tailscale-verification-title">
-            Prove the private route before enrolling Sparks.
-          </h2>
+          <h2 id="tailscale-verification-title">Verify the private route</h2>
           <p>
             Check the gateway from the controller host, then make one independent request from an
             authorized Tailscale-connected computer. A same-host probe alone is not proof.

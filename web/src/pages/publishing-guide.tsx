@@ -10,7 +10,7 @@ export function PublishingGuidePage() {
   return (
     <main className="guide-page publishing-guide">
       <section className="guide-hero" aria-labelledby="publishing-title">
-        <h1 id="publishing-title">Publish a recipe others can trust.</h1>
+        <h1 id="publishing-title">Publish a recipe</h1>
         <p>
           Public recipes are authored and reviewed in the version-controlled Vonk Forge recipe
           library. Use its guide to add or update a recipe; the repository checks and catalog sync
@@ -28,7 +28,7 @@ export function PublishingGuidePage() {
 
       <section className="publishing-path" aria-labelledby="publishing-path-title">
         <header>
-          <h2 id="publishing-path-title">One clear path from source to catalog.</h2>
+          <h2 id="publishing-path-title">From pull request to catalog</h2>
           <p>
             Model weights and private credentials stay out of recipe files. Automatic checks run
             with each pull request and sync approved changes to the catalog.
@@ -66,7 +66,7 @@ export function PublishingGuidePage() {
 
       <section className="publishing-path publishing-fork" aria-labelledby="publishing-fork-title">
         <header>
-          <h2 id="publishing-fork-title">Contributing from a fork.</h2>
+          <h2 id="publishing-fork-title">Contributing from a fork</h2>
           <p>
             Most pull requests from a fork finish CI on their own. Two changes need a maintainer,
             who carries them for you.{" "}
@@ -95,7 +95,7 @@ export function PublishingGuidePage() {
 
       <section className="publishing-boundary" aria-labelledby="publishing-boundary-title">
         <div>
-          <h2 id="publishing-boundary-title">Keep authoring in the repository.</h2>
+          <h2 id="publishing-boundary-title">Where authoring happens</h2>
           <p>
             The public site is for browsing the catalog. Recipe files, build inputs, review, and
             publication stay in the recipe repository. The recipe library is MIT licensed; adapters

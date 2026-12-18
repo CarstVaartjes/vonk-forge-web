@@ -17,15 +17,15 @@ const number = new Intl.NumberFormat("en");
 
 const points = [
   {
-    title: "Know what fits.",
+    title: "Know what fits",
     body: "Every recipe declares the memory, disk and number of Sparks it needs. Your Controller checks that against your live fleet and says exactly why the rest does not fit.",
   },
   {
-    title: "Stay current.",
+    title: "Stay current",
     body: "The recipe library follows upstream releases and refreshes recipes in place. Your Controller syncs it on its own and marks a running install stale; you decide when to update.",
   },
   {
-    title: "Run the mix you need.",
+    title: "Run the mix you need",
     body: "A coding model on two Sparks, a vision model on the third. Save it as a profile, review the exact plan, load it, and load profiles when the job changes.",
   },
 ];
@@ -148,7 +148,7 @@ function Hero({
   return (
     <section className={`home-hero${showWall ? " has-wall" : ""}`} aria-labelledby="home-title">
       <div className="home-hero-copy">
-        <h1 id="home-title">Models that fit your Sparks, kept current.</h1>
+        <h1 id="home-title">The model catalog for DGX Spark</h1>
         <p className="home-definition">
           Vonk Forge is the open-source Controller for NVIDIA DGX Spark. It checks every model and
           recipe against the Sparks you actually have, keeps up with new models and recipe revisions
@@ -204,7 +204,7 @@ function Hero({
               before={
                 <>
                   <p className="wall-lead">
-                    Every recipe in the catalog. Lit means it passed on a real Spark.
+                    Every recipe in the catalog is listed; the lit ones passed on a Spark.
                   </p>
                   <TypeChips summary={summary} pick={pick} onChange={(type) => setPick({ type })} />
                 </>
@@ -228,7 +228,7 @@ function CatalogSections({ state, retry }: { state: CatalogState; retry: () => v
   if (state.status === "error") {
     return (
       <div className="status-panel error" role="alert">
-        <h2>The recipe library could not be read.</h2>
+        <h2>The recipe library couldn&apos;t be read</h2>
         <p>
           The live numbers are not shown rather than guessed. Try again, or open the recipes
           directly.
@@ -247,11 +247,12 @@ function RunTheMix() {
   return (
     <section className="home-section" aria-labelledby="mix-title">
       <div className="home-section-heading">
-        <h2 id="mix-title">Click it, or hand it to your agent.</h2>
+        <h2 id="mix-title">Website, CLI or agent</h2>
         <p>
-          The Controller shows what fits, what will change, what is running and what needs
-          attention. <code>vonkctl</code> gives scripts and agents the same facts and the same
-          actions, with nothing hidden behind a prompt.
+          Use the same Controller from the browser, a terminal or an agent. The Controller shows
+          what fits, what will change, what is running and what needs attention.{" "}
+          <code>vonkctl</code> gives scripts and agents the same facts and the same actions, with
+          nothing hidden behind a prompt.
         </p>
       </div>
       <div className="tour-grid">
@@ -311,14 +312,12 @@ function Creators({ summary }: { summary: CatalogSummary }) {
   return (
     <section className="home-section" aria-labelledby="creators-title">
       <div className="home-section-heading">
-        <h2 id="creators-title">
-          {number.format(summary.creators)} creators. One catalog. {number.format(summary.verified)}{" "}
-          recipes proven on real Sparks.
-        </h2>
+        <h2 id="creators-title">Creators</h2>
         <p>
-          The people who tune models for DGX Spark publish their recipes, across{" "}
+          {number.format(summary.creators)} creators who tune models for DGX Spark publish their
+          recipes, {number.format(summary.verified)} of them proven on our Sparks, across{" "}
           {number.format(summary.families)} model families so far. Vonk Forge packages each one,
-          tests it on real DGX Sparks, shows the result, and keeps their name and source on it.
+          tests it on DGX Sparks, shows the result, and keeps their name and source on it.
         </p>
       </div>
       <ul className="creators">
@@ -372,11 +371,12 @@ export function HomePage() {
 
       <section className="quickstart" aria-labelledby="quickstart-title">
         <div className="quickstart-heading">
-          <h2 id="quickstart-title">Start on the computer in front of you.</h2>
+          <h2 id="quickstart-title">Install</h2>
           <p>
-            One Controller on a laptop, a NAS or a local server (Docker Compose is enough), then
-            each Spark enrolls with one command. Your Controller caches verified model files and
-            images, and shows progress, recovery and the next action.
+            Start on the computer in front of you: one Controller on a laptop, a NAS or a local
+            server (Docker Compose is enough), then each Spark enrolls with one command. Your
+            Controller caches verified model files and images, and shows progress, recovery and the
+            next action.
           </p>
         </div>
         <div className="quickstart-commands">
@@ -402,10 +402,11 @@ export function HomePage() {
 
       <section className="security-section" aria-labelledby="security-title">
         <div className="home-section-heading">
-          <h2 id="security-title">Private by architecture, not by promise.</h2>
+          <h2 id="security-title">Security</h2>
           <p>
-            The public site helps you discover and verify recipes. It never becomes your admin
-            surface, and it never receives authority over your Sparks.
+            Your models, prompts and keys stay on your own machines. The public site helps you
+            discover and verify recipes. It never becomes your admin surface, and it never receives
+            authority over your Sparks.
           </p>
         </div>
         <div className="security-map">
@@ -453,7 +454,7 @@ export function HomePage() {
 
       <section className="home-closing" aria-labelledby="home-closing-title">
         <div>
-          <h2 id="home-closing-title">Make your Sparks useful.</h2>
+          <h2 id="home-closing-title">Install Vonk Forge</h2>
           <p>Install the local controller, add one Spark, and let it show you what fits.</p>
         </div>
         <div className="hero-actions">

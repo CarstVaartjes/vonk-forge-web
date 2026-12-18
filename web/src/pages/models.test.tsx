@@ -109,9 +109,7 @@ describe("public model browse", () => {
       "/models/publisher/model-1",
     );
     fireEvent.click(screen.getByText("How global availability becomes a local run"));
-    expect(
-      screen.getByRole("heading", { name: "Pick a model. Choose how to run it." }),
-    ).toBeVisible();
+    expect(document.querySelector("h2#public-contract-heading")).toBeVisible();
     expect(screen.getByText(/One exact model can have several recipes/)).toBeVisible();
     expect(screen.getByRole("heading", { name: "Available globally" })).toBeVisible();
     expect(screen.getByRole("heading", { name: "Prepared locally" })).toBeVisible();

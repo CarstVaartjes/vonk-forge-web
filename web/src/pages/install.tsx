@@ -35,7 +35,7 @@ export function InstallPage() {
       </section>
 
       <section className="install-prerequisites" aria-labelledby="prerequisites-title">
-        <h2 id="prerequisites-title">Three systems. Clean boundaries.</h2>
+        <h2 id="prerequisites-title">Requirements</h2>
         <div className="three-up">
           <article>
             <span>01</span>
@@ -125,8 +125,8 @@ export function InstallPage() {
 
       <section id="uninstall" className="fleet-install" aria-labelledby="uninstall-title">
         <div className="section-heading compact">
-          <h2 id="uninstall-title">What it installs, and how to remove it.</h2>
-          <span className="guide-meta">Uninstall</span>
+          <h2 id="uninstall-title">Uninstall</h2>
+          <span className="guide-meta">What it installs and how to remove it</span>
         </div>
         <p className="lane-intro">
           The controller is one Docker Compose project in a <code>vonk-forge/</code> directory (
@@ -142,8 +142,8 @@ export function InstallPage() {
 
       <section className="secret-boundary" aria-labelledby="secrets-title">
         <div>
-          <h2 id="secrets-title">Private controller. Outbound agents.</h2>
-          <span className="guide-meta">Authority boundary</span>
+          <h2 id="secrets-title">Authority boundary</h2>
+          <span className="guide-meta">What stays private</span>
         </div>
         <ul>
           <li>

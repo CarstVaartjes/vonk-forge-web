@@ -51,7 +51,7 @@ export function SparkUnit({
       </ul>
       {measuredBytes !== null ? (
         <p className="spark-unit-note">
-          Measured peak is the most one Spark used on real hardware. Declared is what the recipe
+          Measured peak is the most one Spark used when it was measured. Declared is what the recipe
           states.
         </p>
       ) : null}

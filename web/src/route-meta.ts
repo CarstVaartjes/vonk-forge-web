@@ -19,13 +19,13 @@ export type FixedRoute = Exclude<Route, `${string}:${string}`>;
 
 export const PAGE_META: Record<FixedRoute, PageMeta> = {
   "/": {
-    title: "Vonk Forge — Models that fit your Sparks, kept current",
+    title: "Vonk Forge — The model catalog for DGX Spark",
     description:
       "Vonk Forge shows which models fit your NVIDIA DGX Sparks, keeps up with new models and recipes for you, and runs the mix you need in a few clicks or one agent-friendly vonkctl command.",
   },
   "/about": named(
     "About",
-    "Who builds Vonk Forge and why: a personal, open project with privacy and security first.",
+    "Who builds Vonk Forge and why: a personal, open project built around privacy and security.",
   ),
   "/architecture": named(
     "How it works",
@@ -50,7 +50,7 @@ export const PAGE_META: Record<FixedRoute, PageMeta> = {
   "/privacy": named("Privacy", "What the Vonk Forge site measures and what it never collects."),
   "/publish": named(
     "Publish a recipe",
-    "How to publish a Vonk Forge recipe others can trust, through the recipe repository.",
+    "How to publish a Vonk Forge recipe through the recipe repository.",
   ),
   "/recipes": named(
     "Recipes",

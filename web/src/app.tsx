@@ -284,8 +284,8 @@ export function App() {
         <footer className="site-footer">
           <div>
             <p>
-              <strong>Vonk Forge</strong> · Models that fit your Sparks, kept current. Open-source
-              local control for NVIDIA DGX Spark.
+              <strong>Vonk Forge</strong> · The open-source model catalog and Controller for NVIDIA
+              DGX Spark.
             </p>
             <LibraryVersion release={release} />
           </div>

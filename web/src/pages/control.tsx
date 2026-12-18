@@ -11,7 +11,7 @@ export function ControlPage() {
   return (
     <main className="guide-page control-page">
       <section className="guide-hero" aria-labelledby="control-title">
-        <h1 id="control-title">Click it, or script it.</h1>
+        <h1 id="control-title">Control</h1>
         <p>
           The Web Controller and the local <code>vonkctl</code> CLI operate the same Sparks,
           Library, and saved profiles through the same authenticated API. Use either path, or both,
@@ -31,7 +31,7 @@ export function ControlPage() {
       <section className="control-overview" aria-labelledby="choose-control-title">
         <div className="section-heading">
           <div>
-            <h2 id="choose-control-title">Use the path that fits the job.</h2>
+            <h2 id="choose-control-title">Choose a path</h2>
           </div>
           <p>
             Both paths manage the same operator-owned local control plane. Browser and CLI actions
@@ -87,7 +87,7 @@ export function ControlPage() {
         <p className="lane-intro">
           Open the private HTTPS address configured for your local controller and sign in with its
           administrator account. The public <code>vonkforge.ai</code>
-          website is documentation and catalog—not your controller.
+          website is documentation and catalog, and is never your controller.
         </p>
         <div className="usage-grid">
           <article>
@@ -372,7 +372,7 @@ print(response.choices[0].message.content)`}</CommandBlock>
 
       <section className="guide-cta" aria-labelledby="control-next-title">
         <div>
-          <h2 id="control-next-title">Install the Forge, then choose either path.</h2>
+          <h2 id="control-next-title">Next step</h2>
         </div>
         <a className="button primary" href="/install">
           Open the install guide

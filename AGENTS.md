@@ -180,7 +180,7 @@ merging on its own.
 only this origin and the Cloudflare analytics endpoint; keep the catalog
 same-origin rather than adding a host there, and a new analytics or third-party script needs a privacy review
 and an update to `/privacy`. So does a new
-`localStorage` or `sessionStorage` key: `/privacy` lists each one under "Stored on your device".
+`localStorage` or `sessionStorage` key: `/privacy` lists each one under "What your browser stores".
 
 ## Entry points
 

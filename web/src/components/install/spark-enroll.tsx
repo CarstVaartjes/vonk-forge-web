@@ -5,13 +5,13 @@ export function SparkEnroll() {
   return (
     <section id="fleet" className="fleet-install" aria-labelledby="fleet-title">
       <div className="section-heading compact">
-        <h2 id="fleet-title">Enroll one Spark or many.</h2>
+        <h2 id="fleet-title">Add Sparks</h2>
         <span className="guide-meta">Step 4 · Spark fleet</span>
       </div>
       <p className="lane-intro">
-        Create a one-use enrollment grant with <strong>Enroll Spark</strong> on the
-        Controller&apos;s Overview, or create one from the CLI. Then copy the install command that
-        the grant screen shows and run it on the node you are enrolling. It carries your
+        Add one Spark or many. Create a one-use enrollment grant with <strong>Enroll Spark</strong>{" "}
+        on the Controller&apos;s Overview, or create one from the CLI. Then copy the install command
+        that the grant screen shows and run it on the node you are enrolling. It carries your
         Controller's address, enrollment URL and CA fingerprint, so this site cannot show a complete
         command.
       </p>
@@ -64,7 +64,7 @@ vonkctl fleet enrollment status GRANT_UUID`}</CommandBlock>
             <h3>Repeat for each additional Spark</h3>
             <p>
               Create a separate one-use grant per node. Adding a Spark adds one identity and local
-              model cache—not another controller, database, or secret set.
+              model cache. It does not add another controller, database, or secret set.
             </p>
           </div>
         </li>

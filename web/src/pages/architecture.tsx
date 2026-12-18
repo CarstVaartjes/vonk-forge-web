@@ -17,10 +17,7 @@ export function ArchitecturePage() {
   return (
     <main className="guide-page architecture-page">
       <section className="guide-hero" aria-labelledby="architecture-title">
-        <h1 id="architecture-title">
-          <span>One control plane.</span>
-          <span>One to many Sparks.</span>
-        </h1>
+        <h1 id="architecture-title">Architecture</h1>
         <p>
           Find a model by what it can do, then choose a recipe for its engine, settings, and number
           of Sparks. Your local Controller tells you which recipes fit the Sparks you have, prepares
@@ -137,7 +134,10 @@ export function ArchitecturePage() {
       <section className="architecture-section" aria-labelledby="scale-title">
         <div className="section-kicker">
           <div>
-            <h2 id="scale-title">Scale changes placement, not trust.</h2>
+            <h2 id="scale-title">Multiple Sparks</h2>
+            <p>
+              Adding Sparks changes where workloads are placed; the trust boundaries stay the same.
+            </p>
           </div>
         </div>
         <div className="scale-grid">
@@ -172,13 +172,13 @@ export function ArchitecturePage() {
       <section className="architecture-section runtime-contract" aria-labelledby="contract-title">
         <div className="section-kicker">
           <div>
-            <h2 id="contract-title">One contract. Any reviewed runtime.</h2>
+            <h2 id="contract-title">Runtime contract</h2>
           </div>
         </div>
         <p className="contract-intro">
           The controller describes the exact outcome. The runtime decides how to produce it. Between
-          them is a small, versioned interface—not a shell script, a Docker socket, or
-          wrapper-specific control code.
+          them is a small, versioned interface; no shell script, Docker socket or wrapper-specific
+          control code sits in between.
         </p>
 
         <ol className="contract-pipeline" aria-label="Control to runtime handoff">
@@ -299,33 +299,37 @@ export function ArchitecturePage() {
       <section className="architecture-section trust-boundaries" aria-labelledby="trust-title">
         <div className="section-kicker">
           <div>
-            <h2 id="trust-title">Authority stays narrow.</h2>
+            <h2 id="trust-title">Permissions</h2>
+            <p>Each component holds only the authority it needs.</p>
           </div>
         </div>
         <div className="trust-boundary-grid">
           <article>
-            <h3>Catalog ≠ controller</h3>
-            <p>The public website cannot deploy, stop, or inspect your private workloads.</p>
-          </article>
-          <article>
-            <h3>Agent ≠ Docker socket</h3>
+            <h3>Catalog and Controller</h3>
             <p>
-              The signed host agent uses bounded root helpers; no container starts arbitrary sibling
-              containers.
+              The catalog is not your Controller. The public website cannot deploy, stop, or inspect
+              your private workloads.
             </p>
           </article>
           <article>
-            <h3>Images ≠ secrets</h3>
+            <h3>Agent and Docker</h3>
             <p>
-              Public development images contain code only. Runtime authority arrives from
-              controller-owned files into per-service projections.
+              The agent never hands out the Docker socket. The signed host agent uses bounded root
+              helpers, and no container starts arbitrary sibling containers.
             </p>
           </article>
           <article>
-            <h3>Serve ≠ Funnel</h3>
+            <h3>Images and secrets</h3>
             <p>
-              Tailscale Services provide private HTTPS. Funnel remains disabled, so the operator UI
-              is not public internet ingress.
+              Images never carry secrets. Public development images contain code only. Runtime
+              authority arrives from controller-owned files into per-service projections.
+            </p>
+          </article>
+          <article>
+            <h3>Serve and Funnel</h3>
+            <p>
+              Only Tailscale Serve is used. Tailscale Services provide private HTTPS. Funnel remains
+              disabled, so the operator UI is not public internet ingress.
             </p>
           </article>
         </div>
@@ -333,7 +337,8 @@ export function ArchitecturePage() {
 
       <section className="guide-cta">
         <div>
-          <h2>Start with one. Add Sparks when a recipe needs them.</h2>
+          <h2>Start with one Spark</h2>
+          <p>Add Sparks when a recipe needs them.</p>
         </div>
         <a className="button primary" href="/install">
           Open the install guide

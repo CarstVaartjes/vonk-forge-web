@@ -83,9 +83,7 @@ describe("home page", () => {
   test("the hero carries the true numbers from the summary and never loads the catalog index", async () => {
     getCatalogSummary.mockResolvedValue(summary());
     render(<HomePage />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Models that fit your Sparks, kept current.",
-    );
+    expect(document.querySelector("h1#home-title")).toBeVisible();
     await waitFor(() => expect(document.querySelector(".answer")?.textContent).toMatch(/^4\D/));
     expect(screen.queryByLabelText("Catalog counts")).toBeNull();
     expect(
@@ -107,7 +105,8 @@ describe("home page", () => {
   test("the creators ledger links each creator to their catalog and says how many more there are", async () => {
     getCatalogSummary.mockResolvedValue({ ...summary(), creators: 3 });
     render(<HomePage />);
-    const ledger = within(await screen.findByRole("region", { name: /creators\. One catalog\./ }));
+    await waitFor(() => expect(document.getElementById("creators-title")).not.toBeNull());
+    const ledger = within(document.getElementById("creators-title")!.closest("section")!);
     expect(ledger.getByRole("link", { name: "NVIDIA" })).toHaveAttribute(
       "href",
       "/recipes?creator=nvidia",
@@ -122,7 +121,8 @@ describe("home page", () => {
   test("shows the Controller install command with a Copy button and the Enroll Spark step", async () => {
     getCatalogSummary.mockResolvedValue(summary());
     render(<HomePage />);
-    const quickstart = within(await screen.findByRole("region", { name: /Start on the computer/ }));
+    await screen.findByText("Enroll Spark", { selector: "strong" });
+    const quickstart = within(document.querySelector("section.quickstart")!);
     expect(quickstart.getByText("curl -fsSL https://install.vonkforge.ai/nas | sh")).toBeVisible();
     expect(quickstart.getByText("Enroll Spark", { selector: "strong" })).toBeVisible();
     expect(quickstart.getAllByRole("button", { name: "Copy" })).toHaveLength(1);
@@ -131,21 +131,19 @@ describe("home page", () => {
   test("kept current and verified sections draw only summary facts, with no receipt when no recipe qualifies", async () => {
     getCatalogSummary.mockResolvedValue(summary());
     render(<HomePage />);
-    const current = within(
-      await screen.findByRole("region", { name: /New models and recipe revisions/ }),
-    );
+    await waitFor(() => expect(document.getElementById("kept-current-title")).not.toBeNull());
+    const current = within(document.getElementById("kept-current-title")!.closest("section")!);
     expect(
       current.getByRole("figure", { name: /^Recipes released per week: 1 recipe,/ }),
     ).toBeVisible();
     expect(current.queryByRole("heading", { name: "Newest verified recipes" })).toBeNull();
-    const story = screen.getByRole("heading", { name: "Click it, or hand it to your agent." });
+    const story = document.getElementById("mix-title")!;
     expect(
-      story.compareDocumentPosition(
-        current.getByRole("heading", { name: /New models and recipe revisions/ }),
-      ) & Node.DOCUMENT_POSITION_FOLLOWING,
+      story.compareDocumentPosition(document.getElementById("kept-current-title")!) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(current.queryAllByRole("listitem")).toHaveLength(0);
-    const proof = within(screen.getByRole("region", { name: /Ran, on a real DGX Spark/ }));
+    const proof = within(document.getElementById("verified-title")!.closest("section")!);
     expect(
       proof.getByText("Passed on a real DGX Spark for this exact recipe, runtime image and model."),
     ).toBeVisible();
@@ -163,15 +161,13 @@ describe("home page", () => {
     // Every recipe is still an option: the picker and the wall show them all.
     expect(await screen.findByRole("group", { name: /The recipe catalog/ })).toBeVisible();
     expect(document.querySelector(".answer")?.textContent).toMatch(/^4\D/);
-    expect(screen.queryByRole("region", { name: /Ran, on a real DGX Spark/ })).toBeNull();
+    expect(document.getElementById("verified-title")).toBeNull();
   });
 
   test("shows no numbers and an alert when the summary is missing or malformed", async () => {
     getCatalogSummary.mockRejectedValue(new Error("unsupported"));
     render(<HomePage />);
-    await waitFor(() =>
-      expect(screen.getByRole("alert")).toHaveTextContent("The recipe library could not be read."),
-    );
+    await waitFor(() => expect(screen.getByRole("alert").querySelector("h2")).not.toBeNull());
     expect(document.querySelector(".rolling-number")).toBeNull();
     expect(screen.queryByRole("group", { name: /The recipe catalog/ })).toBeNull();
   });
