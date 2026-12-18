@@ -59,7 +59,8 @@
   margin-bottom: clamp(2.5rem, 6vw, 4rem);
 }
 
-.section-kicker p {
+.section-kicker p,
+.guide-cta p {
   max-width: 46rem;
   margin: 1.25rem 0 0;
   color: var(--muted);

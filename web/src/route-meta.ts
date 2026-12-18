@@ -25,7 +25,7 @@ export const PAGE_META: Record<FixedRoute, PageMeta> = {
   },
   "/about": named(
     "About",
-    "Who builds Vonk Forge and why: a personal, open project with privacy and security first.",
+    "Who builds Vonk Forge and why: a personal, open project built around privacy and security.",
   ),
   "/architecture": named(
     "How it works",
