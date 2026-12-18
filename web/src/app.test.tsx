@@ -53,9 +53,6 @@ test("shows the recipe library version and when it was last updated", async () =
   );
   expect(within(footer).getByText(/Updated 28 Sep 2026/)).toBeVisible();
   expect(within(footer).getByText("bbbbbbbbbbbb")).toBeVisible();
-  expect(
-    within(siteHeader()).getByRole("link", { name: /Catalog v2\.0\.0 · updated 28 Sep 2026/ }),
-  ).toBeVisible();
 });
 
 test("the theme switch is a labelled button that flips and remembers the theme", async () => {
@@ -68,13 +65,12 @@ test("the theme switch is a labelled button that flips and remembers the theme",
   localStorage.clear();
 });
 
-test("the release pill and footer line are not drawn when the release cannot be read", async () => {
+test("the footer release line is not drawn when the release cannot be read", async () => {
   const unreadable = vi.fn(async () => ({ ok: false, status: 404 }));
   vi.stubGlobal("fetch", unreadable);
   render(<App />);
   await waitFor(() => expect(unreadable).toHaveBeenCalled());
   expect(screen.queryByText(/Recipe library/)).toBeNull();
-  expect(within(siteHeader()).queryByText(/updated/)).toBeNull();
 });
 
 test("defines the product and puts installation first", () => {
@@ -114,37 +110,32 @@ test("tells one story: what it does, with the vonkctl session behind it", () => 
   expect(document.querySelectorAll("main section").length).toBeLessThanOrEqual(7);
 });
 
-test("top menu is Recipes, Models, Controller, How it works beside Install; Publish and Example setup live in the footer", () => {
+test("header and footer list the same pages in the same order; the footer adds Install and Privacy", () => {
   render(<App />);
 
-  const primaryNavigation = within(screen.getByRole("navigation", { name: "Primary navigation" }));
-  expect(primaryNavigation.getAllByRole("link").map((link) => link.textContent)).toEqual([
-    "Recipes",
-    "Models",
-    "Controller",
-    "How it works",
+  const pages = [
+    ["Recipes", "/recipes"],
+    ["Models", "/models"],
+    ["Controller", "/control"],
+    ["How it works", "/architecture"],
+    ["Example setup", "/example-setup"],
+    ["Publish", "/publish"],
+    ["About", "/about"],
+  ];
+  const hrefs = (name: string) =>
+    within(screen.getByRole("navigation", { name }))
+      .getAllByRole("link")
+      .map((link) => [link.textContent, link.getAttribute("href")]);
+
+  expect(hrefs("Primary navigation")).toEqual(pages);
+  expect(hrefs("Footer navigation").slice(0, pages.length)).toEqual(pages);
+  expect(hrefs("Footer navigation").slice(pages.length, pages.length + 2)).toEqual([
+    ["Install", "/install"],
+    ["Privacy", "/privacy"],
   ]);
-  expect(primaryNavigation.getByRole("link", { name: "Recipes" })).toHaveAttribute(
-    "href",
-    "/recipes",
-  );
   expect(within(siteHeader()).getByRole("link", { name: "Install" })).toHaveAttribute(
     "href",
     "/install",
-  );
-  expect(primaryNavigation.getByRole("link", { name: "How it works" })).toHaveAttribute(
-    "href",
-    "/architecture",
-  );
-
-  const footer = within(screen.getByRole("navigation", { name: "Footer navigation" }));
-  for (const label of ["Recipes", "Models", "Controller", "How it works"]) {
-    expect(footer.getByRole("link", { name: label })).toBeInTheDocument();
-  }
-  expect(footer.getByRole("link", { name: "Publish" })).toHaveAttribute("href", "/publish");
-  expect(footer.getByRole("link", { name: "Example setup" })).toHaveAttribute(
-    "href",
-    "/example-setup",
   );
 });
 
@@ -165,7 +156,8 @@ test("marks the current top-level destination, grouping the pages under it", asy
   expect(await current("/models")).toEqual(["Models"]);
   expect(await current("/install")).toEqual(["Install"]);
   expect(await current("/control")).toEqual(["Controller"]);
-  expect(await current("/publish")).toEqual([]);
+  expect(await current("/publish")).toEqual(["Publish"]);
+  expect(await current("/privacy")).toEqual([]);
 });
 
 test("routes publishing to the repository guide without a browser authoring workspace", async () => {

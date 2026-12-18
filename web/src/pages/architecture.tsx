@@ -17,7 +17,7 @@ export function ArchitecturePage() {
   return (
     <main className="guide-page architecture-page">
       <section className="guide-hero" aria-labelledby="architecture-title">
-        <h1 id="architecture-title">Architecture</h1>
+        <h1 id="architecture-title">How it works</h1>
         <p>
           Find a model by what it can do, then choose a recipe for its engine, settings, and number
           of Sparks. Your local Controller tells you which recipes fit the Sparks you have, prepares
