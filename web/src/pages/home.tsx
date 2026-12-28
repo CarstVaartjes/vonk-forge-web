@@ -314,8 +314,10 @@ function Creators({ summary }: { summary: CatalogSummary }) {
       <div className="home-section-heading">
         <h2 id="creators-title">Creators</h2>
         <p>
-          {number.format(summary.creators)} creators who tune models for DGX Spark publish their
-          recipes, {number.format(summary.verified)} of them proven on our Sparks, across{" "}
+          {summary.creators === 1
+            ? "1 creator who tunes models for DGX Spark publishes their recipes"
+            : `${number.format(summary.creators)} creators who tune models for DGX Spark publish their recipes`}
+          , {number.format(summary.verified)} of them proven on our Sparks, across{" "}
           {number.format(summary.families)} model families so far. Vonk Forge packages each one,
           tests it on DGX Sparks, shows the result, and keeps their name and source on it.
         </p>
@@ -343,7 +345,8 @@ function Creators({ summary }: { summary: CatalogSummary }) {
       </ul>
       {summary.creators > summary.topCreators.length ? (
         <p className="chart-sub">
-          and {number.format(summary.creators - summary.topCreators.length)} more creators, each
+          and {number.format(summary.creators - summary.topCreators.length)} more{" "}
+          {summary.creators - summary.topCreators.length === 1 ? "creator" : "creators"}, each
           credited on every recipe with a link to their source.
         </p>
       ) : null}

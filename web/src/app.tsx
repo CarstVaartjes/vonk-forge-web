@@ -1,4 +1,4 @@
-import { repository } from "./repository";
+import { recipesRepository, repository } from "./repository";
 import {
   Component,
   Suspense,
@@ -122,7 +122,7 @@ function useLibraryRelease(): LibraryRelease | null {
 }
 
 function releaseUrl(release: LibraryRelease): string {
-  return `https://github.com/CarstVaartjes/vonk-forge-recipes/releases/tag/${release.version}`;
+  return `${recipesRepository}/releases/tag/${release.version}`;
 }
 
 function LibraryVersion({ release }: { release: LibraryRelease | null }) {

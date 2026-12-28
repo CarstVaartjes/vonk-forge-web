@@ -16,11 +16,10 @@ export function AboutPage() {
       <section className="guide-hero" aria-labelledby="about-title">
         <h1 id="about-title">About</h1>
         <p>
-          Vonk Forge is built and maintained by Carst Vaartjes, an entrepreneur behind a successful
-          company, with a machine learning background. This is a personal project, not a business:
-          there is no profit goal, no paid tier and no investors. I build it because I like doing
-          it, and because I think running strong AI models on your own hardware should be easy, open
-          and trustworthy.
+          I&apos;m Carst Vaartjes, an entrepreneur behind a successful company, with a machine
+          learning background. Vonk Forge is my personal project, not a business: there is no profit
+          goal, no paid tier and no investors. I build it because I like doing it, and because I
+          think running strong AI models on your own hardware should be easy, open and trustworthy.
         </p>
       </section>
 
@@ -61,7 +60,7 @@ export function AboutPage() {
       <section className="about-section" aria-labelledby="credit-title">
         <h2 id="credit-title">Credits</h2>
         <p>
-          Vonk Forge stands on the work of the engine authors and recipe creators. We name them on
+          Vonk Forge stands on the work of the engine authors and recipe creators. I name them on
           every recipe, link to the creators' work and show their licences.
         </p>
       </section>

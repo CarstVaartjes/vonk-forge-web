@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { usePageMeta } from "../page-meta";
+import { recipesRepository } from "../repository";
 import { PAGE_META } from "../route-meta";
 
 import {
@@ -338,7 +339,7 @@ export function RecipesPage() {
             <button className="button primary" type="button" onClick={() => query.retry()}>
               Try again
             </button>
-            <a className="button" href="https://github.com/CarstVaartjes/vonk-forge-recipes">
+            <a className="button" href={recipesRepository}>
               Open recipe library
             </a>
           </div>

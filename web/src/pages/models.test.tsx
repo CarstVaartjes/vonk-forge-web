@@ -223,7 +223,7 @@ describe("public model browse", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
-  test("keeps the full source revision available on the model version detail", async () => {
+  test("keeps the full source revision available on the variant detail", async () => {
     const sourceRevision = "a".repeat(40);
     const detail = model(1);
     detail.versions[0]!.source_revision = sourceRevision;
