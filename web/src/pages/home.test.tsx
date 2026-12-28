@@ -115,7 +115,7 @@ describe("home page", () => {
       "aria-valuenow",
       "3",
     );
-    expect(ledger.getByText(/^and 1 more creators/)).toBeVisible();
+    expect(ledger.getByText(/^and 1 more creator\b/)).toBeVisible();
   });
 
   test("shows the Controller install command with a Copy button and the Enroll Spark step", async () => {

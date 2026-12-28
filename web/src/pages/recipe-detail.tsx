@@ -20,11 +20,9 @@ import { EvidenceReceipt } from "../evidence-receipt";
 import { provenAsPublished, updatedSinceTest } from "../qualification-status";
 import { SparkUnit } from "../spark-unit";
 import { useNoindex, usePageMeta } from "../page-meta";
+import { recipeAuthoringGuide } from "../repository";
 import { recipeMeta } from "../route-meta";
 import { capabilityLabel, statusMeaning } from "../vocabulary";
-
-const recipeAuthoringGuide =
-  "https://github.com/CarstVaartjes/vonk-forge-recipes/blob/main/docs/recipe-authoring.md";
 
 export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug: string }) {
   const query = useCatalogQuery(

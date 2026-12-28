@@ -58,7 +58,7 @@ function CapabilityFacts({
   vocabulary: Vocabulary;
 }) {
   if (!version.capabilities.length) {
-    return <p className="model-unknown">No capabilities declared for this model version.</p>;
+    return <p className="model-unknown">No capabilities declared for this variant.</p>;
   }
   return (
     <ul className="model-capability-facts" aria-label="Declared capabilities">

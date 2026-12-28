@@ -656,7 +656,7 @@ describe("static recipe library adapter", () => {
     expect((await getStaticRecipe(indexUrl, "vonk-forge", nvidia)).job).toBeUndefined();
   });
 
-  test("the regional license notice reaches the recipe and the model version", async () => {
+  test("the regional license notice reaches the recipe and the variant", async () => {
     serve(withH3Options());
     const notice =
       "The MiniMax H3 Community License Agreement excludes the European Union, United Kingdom, Republic of Korea, and United States of America from its Applicable Territory.";
@@ -680,7 +680,7 @@ describe("static recipe library adapter", () => {
     ]);
   });
 
-  test("links model versions to recipes and preserves declared capabilities, license and file sizes", async () => {
+  test("links variants to recipes and preserves declared capabilities, license and file sizes", async () => {
     const page = await listStaticModels(indexUrl);
     expect(page.items.map((item) => `${item.publisher}/${item.slug}`)).toEqual([
       "gemma/gemma-e2b--gemma-4-e2b",

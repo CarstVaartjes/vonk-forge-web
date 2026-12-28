@@ -40,8 +40,8 @@ export function WaysMatrix({
     <section className="card detail-block ways" aria-labelledby="ways-title">
       <p className="receipt-label">Other ways to run this family</p>
       <h2 id="ways-title">
-        Every way to run {family}: {scope.length} recipes from {rows.length}{" "}
-        {rows.length === 1 ? "creator" : "creators"}
+        Every way to run {family}: {scope.length} {scope.length === 1 ? "recipe" : "recipes"} from{" "}
+        {rows.length} {rows.length === 1 ? "creator" : "creators"}
       </h2>
       <p className="ways-note">
         Every creator&apos;s recipe for each number of Sparks. A filled mark is verified on

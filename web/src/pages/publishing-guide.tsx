@@ -1,9 +1,8 @@
 import { usePageMeta } from "../page-meta";
+import { recipeAuthoringGuide, recipesRepository } from "../repository";
 import { PAGE_META } from "../route-meta";
 
-const recipeLibrary = "https://github.com/CarstVaartjes/vonk-forge-recipes";
-const authoringGuide = `${recipeLibrary}/blob/main/docs/recipe-authoring.md`;
-const forkGuide = `${authoringGuide}#pull-requests-from-a-fork`;
+const forkGuide = `${recipeAuthoringGuide}#pull-requests-from-a-fork`;
 
 export function PublishingGuidePage() {
   usePageMeta(PAGE_META["/publish"]);
@@ -17,10 +16,10 @@ export function PublishingGuidePage() {
           carry approved changes here.
         </p>
         <div className="hero-actions">
-          <a className="button primary" href={recipeLibrary}>
+          <a className="button primary" href={recipesRepository}>
             Open the recipe library
           </a>
-          <a className="button" href={authoringGuide}>
+          <a className="button" href={recipeAuthoringGuide}>
             Read the recipe authoring guide
           </a>
         </div>
@@ -47,7 +46,8 @@ export function PublishingGuidePage() {
             <div>
               <h3>Check the recipe</h3>
               <p>
-                Run the <a href={`${recipeLibrary}#local-checks`}>local checks from the README</a>{" "}
+                Run the{" "}
+                <a href={`${recipesRepository}#local-checks`}>local checks from the README</a>{" "}
                 before opening a pull request.
               </p>
             </div>
@@ -102,7 +102,7 @@ export function PublishingGuidePage() {
             keep their upstream licences.
           </p>
         </div>
-        <a className="text-link" href={`${recipeLibrary}/pulls`}>
+        <a className="text-link" href={`${recipesRepository}/pulls`}>
           Review recipe changes on GitHub
         </a>
       </section>

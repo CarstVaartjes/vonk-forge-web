@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import { recipeAuthoringGuide } from "../repository";
+
 // How a catalog Model and its recipes become a run on the visitor's own Sparks, folded away until
 // opened (or linked to by its anchor).
 export function PublicCatalogExplainer() {
@@ -144,9 +146,7 @@ export function PublicCatalogExplainer() {
             Profiles remember your model, recipe, and Spark assignments. The public site cannot see
             private Controller cache, download, or running state; view that state in your{" "}
             <a href="/control">private Controller</a>.{" "}
-            <a href="https://github.com/CarstVaartjes/vonk-forge-recipes/blob/main/docs/recipe-authoring.md">
-              Read the recipe authoring guide on GitHub
-            </a>
+            <a href={recipeAuthoringGuide}>Read the recipe authoring guide on GitHub</a>
           </p>
         </section>
       </section>
