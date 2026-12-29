@@ -2228,3 +2228,140 @@ th[aria-sort="descending"] .catalog-sort {
 .option-default {
   color: var(--muted);
 }
+
+/* Recipe page: Vonk Forge's quick probe, standard first and measured variants below. */
+.quick-probe-origin {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+.quick-probe-origin code {
+  font: var(--t-code) / 1.4 var(--mono);
+}
+.quick-probe-meaning {
+  margin: var(--s2) 0 0;
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+.quick-probe-results {
+  display: grid;
+  gap: var(--s4);
+  margin-top: var(--s5);
+}
+.quick-probe-result {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-in);
+  background: var(--recess);
+}
+.quick-probe-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2) var(--s3);
+}
+.quick-probe-result-head h3 {
+  margin: 0;
+  font-size: var(--t-body);
+  letter-spacing: -0.01em;
+}
+.quick-probe-note {
+  color: var(--gold-soft);
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+.quick-probe-date {
+  margin-left: auto;
+  color: var(--faint);
+  font: var(--t-label) / 1.4 var(--mono);
+}
+.quick-probe-cold {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+}
+.quick-probe-lanes {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+.quick-probe-lane {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--s3) var(--s4);
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--line);
+}
+.quick-probe-lane:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.quick-probe-lane:last-child {
+  padding-bottom: 0;
+}
+.quick-probe-lane dt {
+  display: grid;
+  align-content: start;
+  gap: var(--s1);
+  margin: 0;
+}
+.quick-probe-lane dt strong {
+  color: var(--ink);
+  font-size: var(--t-small);
+}
+.quick-probe-lane dt small {
+  color: var(--muted);
+  font-size: var(--t-label);
+  line-height: 1.5;
+}
+.quick-probe-lane dd {
+  min-width: 0;
+  margin: 0;
+}
+.quick-probe-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+}
+.quick-probe-metrics li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: baseline;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--panel);
+  color: var(--ink);
+}
+.quick-probe-metrics li span {
+  color: var(--faint);
+}
+.quick-probe-gap {
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-in);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+@media (max-width: 720px) {
+  .quick-probe-lane {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2);
+  }
+  .quick-probe-date {
+    margin-left: 0;
+  }
+}

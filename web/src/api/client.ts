@@ -137,6 +137,66 @@ export interface RecipeSummary {
   };
 }
 
+// One quick-probe lane measure, as the recipe page shows it: a fixed discriminant and the
+// measured fields that lane kind carries. Absent fields were not published and are left out.
+export type QuickProbeMeasureView =
+  | {
+      kind: "decode";
+      output_tokens: number;
+      reasoning_tokens?: number | undefined;
+      ttft_ms: number;
+      tokens_per_second?: number | undefined;
+      last_token_ms: number;
+      temperature?: number | undefined;
+    }
+  | {
+      kind: "prefill";
+      prompt_tokens?: number | undefined;
+      ttft_ms: number;
+      prefill_tokens_per_second?: number | undefined;
+      replay_ttft_ms?: number | undefined;
+      replay_speedup?: number | undefined;
+    }
+  | {
+      kind: "burst";
+      requests: number;
+      output_tokens: number;
+      aggregate_tokens_per_second?: number | undefined;
+      max_gap_ms: number;
+      last_token_ms: number;
+    }
+  | { kind: "check"; passed: boolean; latency_ms: number }
+  | { kind: "throughput"; items: number; items_per_second: number; latency_ms: number }
+  | { kind: "real-time"; audio_seconds: number; latency_ms: number; real_time_factor: number }
+  | { kind: "latency"; latency_ms: number; output_tokens?: number | undefined };
+
+export interface QuickProbeLaneView {
+  lane: string;
+  measure?: QuickProbeMeasureView | undefined;
+  // Why this lane has no measure; never the recipe's verdict. Kept as the contract word.
+  gap?: string | undefined;
+}
+
+export interface QuickProbeResultView {
+  suite: string;
+  measured_at: string;
+  cold_first_request_ms?: number | undefined;
+  lanes: QuickProbeLaneView[];
+}
+
+export interface QuickProbeVariantView {
+  // The non-default choices that label this variant, in option order.
+  choices: Array<{ name: string; value: string }>;
+  probe: QuickProbeResultView;
+}
+
+// The recipe's quick probe as Vonk Forge measured it: the standard all-defaults run first,
+// then any other measured option choice sets.
+export interface QuickProbeView {
+  standard?: QuickProbeResultView | undefined;
+  variants: QuickProbeVariantView[];
+}
+
 export interface RecipeDetail extends RecipeSummary {
   // The newest hardware pass the library recorded for this recipe: when, and on how many Sparks.
   evidence: {
@@ -154,6 +214,8 @@ export interface RecipeDetail extends RecipeSummary {
     image_input: boolean;
     audio_input: boolean;
   };
+  // Vonk Forge's own quick probe of this exact recipe content; absent when none was published.
+  quick_probe?: QuickProbeView | undefined;
   // The model names the recipe's API answers to, and the people and projects it credits.
   served_names: string[];
   credits: string[];

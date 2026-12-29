@@ -20,6 +20,7 @@ import { EvidenceReceipt } from "../evidence-receipt";
 import { provenAsPublished, updatedSinceTest } from "../qualification-status";
 import { SparkUnit } from "../spark-unit";
 import { useNoindex, usePageMeta } from "../page-meta";
+import { QuickProbe } from "../quick-probe";
 import { recipeAuthoringGuide } from "../repository";
 import { recipeMeta } from "../route-meta";
 import { capabilityLabel, statusMeaning } from "../vocabulary";
@@ -216,6 +217,9 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
               )}
             </dl>
           </section>
+          {recipe.quick_probe ? (
+            <QuickProbe probe={recipe.quick_probe} vocabulary={vocabulary ?? undefined} />
+          ) : null}
           {job ? (
             <section className="card detail-block job-contract" aria-labelledby="job-title">
               <h2 id="job-title" className="receipt-label">

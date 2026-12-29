@@ -1,6 +1,14 @@
 import { describe, expect, test } from "vitest";
 
-import { capabilityLabel, isVerifiedStatus, statusMeaning, typeLabel, typesOf } from "./vocabulary";
+import {
+  capabilityLabel,
+  isVerifiedStatus,
+  quickProbeLane,
+  quickProbeSuiteMeaning,
+  statusMeaning,
+  typeLabel,
+  typesOf,
+} from "./vocabulary";
 import { vocabularyFixture as vocabulary } from "./api/catalog-factory.fixture";
 
 describe("the release vocabulary", () => {
@@ -29,5 +37,20 @@ describe("the release vocabulary", () => {
     expect(isVerifiedStatus(vocabulary, "Working")).toBe(true);
     expect(isVerifiedStatus(vocabulary, "Re-check: worked before")).toBe(false);
     expect(isVerifiedStatus(vocabulary, "Status from a newer library")).toBe(false);
+  });
+
+  test("quick probe suite meanings and lane labels come from the vocabulary, with a raw fallback", () => {
+    expect(quickProbeSuiteMeaning(vocabulary, "quick-1")).toContain(
+      "creator figures are the creator's own",
+    );
+    expect(quickProbeSuiteMeaning(vocabulary, "quick-99")).toBeUndefined();
+    expect(quickProbeLane(vocabulary, "decode-code")).toMatchObject({
+      label: "Decode (code)",
+      description: expect.stringContaining("streamed code answer"),
+    });
+    expect(quickProbeLane(vocabulary, "added-in-a-newer-release")).toEqual({
+      label: "added-in-a-newer-release",
+    });
+    expect(quickProbeLane(undefined, "decode-code")).toEqual({ label: "decode-code" });
   });
 });

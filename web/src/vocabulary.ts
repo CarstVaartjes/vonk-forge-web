@@ -36,3 +36,16 @@ export function typeLabel(vocabulary: Vocabulary, id: string): string {
 export function statusMeaning(vocabulary: Vocabulary, status: string): string | undefined {
   return vocabulary.statuses.find((entry) => entry.status === status)?.meaning;
 }
+
+// The release's own words for the quick probe: suite meaning and each lane's label and description.
+export function quickProbeSuiteMeaning(vocabulary: Vocabulary, suite: string): string | undefined {
+  return vocabulary.quick_probe_suites?.find((entry) => entry.suite === suite)?.meaning;
+}
+
+export function quickProbeLane(
+  vocabulary: Vocabulary | undefined,
+  lane: string,
+): { label: string; description?: string | undefined } {
+  const entry = vocabulary?.quick_probe_lanes?.find((item) => item.lane === lane);
+  return entry ? { label: entry.label, description: entry.description } : { label: lane };
+}

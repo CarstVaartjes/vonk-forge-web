@@ -86,6 +86,7 @@ function recipeEntry(options: {
   creator: string;
   served: CatalogModelEntry["display"]["capabilities"];
   tags?: string[];
+  quickProbe?: CatalogRecipeEntry["quick_probe"];
 }) {
   const selection = baseRecipe.document.models[0]!;
   const role = baseRecipe.document.topology.roles[0]!;
@@ -95,6 +96,7 @@ function recipeEntry(options: {
     api: makeChatApi(options.slug),
     content_sha256: options.digest,
     served_capabilities: options.served,
+    ...(options.quickProbe ? { quick_probe: options.quickProbe } : {}),
     source_path: `recipes/${options.slug}.json`,
     package: {
       ...baseRecipe.package,
@@ -263,6 +265,53 @@ export const e2eCatalogIndex = {
       creator: "qwen-team",
       served: ["chat"],
       tags: ["candidate", "executable", "chat", "nvfp4"],
+      quickProbe: {
+        standard: {
+          content_sha256: recipeDigest,
+          suite: "quick-1",
+          option_choices: {},
+          measured_at: "2026-12-15T03:40:32.942454Z",
+          cold_first_request_ms: 1064.6,
+          lanes: [
+            {
+              lane: "decode-code",
+              measure: {
+                kind: "decode",
+                output_tokens: 512,
+                reasoning_tokens: 0,
+                ttft_ms: 342.1,
+                tokens_per_second: 85.36,
+                last_token_ms: 6328.6,
+                temperature: 0,
+              },
+            },
+            { lane: "prefill-8k", gap: "busy" },
+          ],
+        },
+        variants: [
+          {
+            non_default_choices: { speculation: "off" },
+            probe: {
+              content_sha256: recipeDigest,
+              suite: "quick-1",
+              option_choices: { speculation: "off" },
+              measured_at: "2026-12-15T04:10:00Z",
+              lanes: [
+                {
+                  lane: "decode-prose",
+                  measure: {
+                    kind: "decode",
+                    output_tokens: 512,
+                    ttft_ms: 300.2,
+                    tokens_per_second: 57.56,
+                    last_token_ms: 9178.6,
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
     }),
     recipeEntry({
       digest: "8".repeat(64),

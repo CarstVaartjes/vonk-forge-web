@@ -1,11 +1,25 @@
 // The middle layer of the catalog adapter (fetch-index.ts, then this module, then model-groups.ts):
 // one index recipe entry as the pages show it.
-import type { JobSlot, RecipeDetail, RecipeOptionView, RecipeSummary } from "./client";
+import type {
+  JobSlot,
+  QuickProbeLaneView,
+  QuickProbeMeasureView,
+  QuickProbeResultView,
+  QuickProbeView,
+  RecipeDetail,
+  RecipeOptionView,
+  RecipeSummary,
+} from "./client";
 
 // The release build (web/scripts/recipe-release.mjs) loads this module under Node, so
 // its runtime imports carry explicit .ts extensions.
 import { isVerifiedStatus, typesOf } from "../vocabulary.ts";
-import type { CatalogRecipeEntry } from "./catalog-types.ts";
+import type {
+  CatalogRecipeEntry,
+  QuickProbeLaneResult,
+  QuickProbeMeasure,
+  QuickProbeResult,
+} from "./catalog-types.ts";
 import {
   licenseOf,
   lowerTags,
@@ -209,6 +223,90 @@ function publicMetadata(
   };
 }
 
+function quickProbeMeasureView(measure: QuickProbeMeasure): QuickProbeMeasureView {
+  switch (measure.kind) {
+    case "decode":
+      return {
+        kind: "decode",
+        output_tokens: measure.output_tokens,
+        reasoning_tokens: measure.reasoning_tokens ?? undefined,
+        ttft_ms: measure.ttft_ms,
+        tokens_per_second: measure.tokens_per_second ?? undefined,
+        last_token_ms: measure.last_token_ms,
+        temperature: measure.temperature ?? undefined,
+      };
+    case "prefill":
+      return {
+        kind: "prefill",
+        prompt_tokens: measure.prompt_tokens ?? undefined,
+        ttft_ms: measure.ttft_ms,
+        prefill_tokens_per_second: measure.prefill_tokens_per_second ?? undefined,
+        replay_ttft_ms: measure.replay_ttft_ms ?? undefined,
+        replay_speedup: measure.replay_speedup ?? undefined,
+      };
+    case "burst":
+      return {
+        kind: "burst",
+        requests: measure.requests,
+        output_tokens: measure.output_tokens,
+        aggregate_tokens_per_second: measure.aggregate_tokens_per_second ?? undefined,
+        max_gap_ms: measure.max_gap_ms,
+        last_token_ms: measure.last_token_ms,
+      };
+    case "check":
+      return { kind: "check", passed: measure.passed, latency_ms: measure.latency_ms };
+    case "throughput":
+      return {
+        kind: "throughput",
+        items: measure.items,
+        items_per_second: measure.items_per_second,
+        latency_ms: measure.latency_ms,
+      };
+    case "real-time":
+      return {
+        kind: "real-time",
+        audio_seconds: measure.audio_seconds,
+        latency_ms: measure.latency_ms,
+        real_time_factor: measure.real_time_factor,
+      };
+    case "latency":
+      return {
+        kind: "latency",
+        latency_ms: measure.latency_ms,
+        output_tokens: measure.output_tokens ?? undefined,
+      };
+  }
+}
+
+function quickProbeLaneView(lane: QuickProbeLaneResult): QuickProbeLaneView {
+  return {
+    lane: lane.lane,
+    measure: lane.measure ? quickProbeMeasureView(lane.measure) : undefined,
+    gap: lane.gap ?? undefined,
+  };
+}
+
+function quickProbeResultView(result: QuickProbeResult): QuickProbeResultView {
+  return {
+    suite: result.suite,
+    measured_at: result.measured_at,
+    cold_first_request_ms: result.cold_first_request_ms ?? undefined,
+    lanes: result.lanes.map(quickProbeLaneView),
+  };
+}
+
+function quickProbeView(probe: NonNullable<CatalogRecipeEntry["quick_probe"]>): QuickProbeView {
+  return {
+    standard: probe.standard ? quickProbeResultView(probe.standard) : undefined,
+    variants: (probe.variants ?? []).map((variant) => ({
+      choices: Object.entries(variant.non_default_choices)
+        .map(([name, value]) => ({ name, value }))
+        .sort((left, right) => left.name.localeCompare(right.name)),
+      probe: quickProbeResultView(variant.probe),
+    })),
+  };
+}
+
 export function mapRecipe(item: CatalogRecipeEntry, index: LibraryIndex): RecipeDetail {
   const { document, display } = item;
   const { publisher, slug } = document.identity;
@@ -297,6 +395,7 @@ export function mapRecipe(item: CatalogRecipeEntry, index: LibraryIndex): Recipe
           image_digest: lastPass.identity.runtime_image?.image_digest,
         }
       : null,
+    ...(item.quick_probe ? { quick_probe: quickProbeView(item.quick_probe) } : {}),
     ...(chat
       ? {
           chat_api: {
