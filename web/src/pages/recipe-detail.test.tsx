@@ -379,3 +379,99 @@ test("a recipe's options show each choice with its help, default marker and own 
   expect(tight.getByText("main: 40 GiB peak")).toBeVisible();
   expect(options.getByText("Model default")).toBeVisible();
 });
+
+test("a recipe with a quick probe shows Vonk Forge's standard first, variants below and gap wording", async () => {
+  const base = recipe("vonk-forge", "https://github.com/acme/qwen-fast", "acme");
+  getRecipe.mockResolvedValue({
+    ...base,
+    quick_probe: {
+      standard: {
+        suite: "quick-1",
+        measured_at: "2026-12-15T03:40:32.942454Z",
+        cold_first_request_ms: 1064.6,
+        lanes: [
+          {
+            lane: "decode-code",
+            measure: {
+              kind: "decode",
+              output_tokens: 512,
+              reasoning_tokens: 512,
+              ttft_ms: 342.1,
+              tokens_per_second: 85.36,
+              last_token_ms: 6328.6,
+              temperature: 0,
+            },
+          },
+          { lane: "prefill-8k", gap: "busy" },
+        ],
+      },
+      variants: [
+        {
+          choices: [{ name: "speculation", value: "off" }],
+          probe: {
+            suite: "quick-1",
+            measured_at: "2026-12-15T04:10:00Z",
+            lanes: [
+              {
+                lane: "decode-prose",
+                measure: {
+                  kind: "decode",
+                  output_tokens: 512,
+                  ttft_ms: 300.2,
+                  tokens_per_second: 57.56,
+                  last_token_ms: 9178.6,
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+  });
+  render(<RecipeDetailPage publisher="vonk-forge" slug="qwen-fast" />);
+  const probe = within(await screen.findByRole("region", { name: "Quick probe" }));
+  expect(probe.getByText(/Measured by Vonk Forge/)).toBeVisible();
+  expect(probe.getByText("quick-1")).toBeVisible();
+  expect(probe.getByText(/creator figures are the creator's own/)).toBeVisible();
+  expect(probe.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual(
+    ["Standard", "Variant"],
+  );
+  const standard = within(probe.getByRole("article", { name: /Standard/ }));
+  expect(standard.getByText("all defaults")).toBeVisible();
+  expect(standard.getByText("Cold first request: 1.06 s")).toBeVisible();
+  expect(standard.getByText("Decode (code)")).toBeVisible();
+  expect(standard.getByText(/time to first token and tokens per second/)).toBeVisible();
+  expect(standard.getByText(/85.36 tok\/s/)).toBeVisible();
+  expect(standard.getByText(/342.1 ms/)).toBeVisible();
+  expect(standard.getByText("Output").closest("li")).toHaveTextContent("Output 512 tokens");
+  expect(standard.getByText("Reasoning").closest("li")).toHaveTextContent("Reasoning 512 tokens");
+  expect(standard.getByText(/6.33 s/)).toBeVisible();
+  expect(standard.getByText(/Temperature/)).toBeVisible();
+  expect(standard.getByText(/Prefill 8K/)).toBeVisible();
+  expect(
+    standard.getByText("Not measured: the route answered with a temporary HTTP error"),
+  ).toBeVisible();
+  const variant = within(probe.getByRole("article", { name: /Variant/ }));
+  expect(variant.getByText("speculation: off")).toBeVisible();
+  expect(variant.getByText("Decode (prose)")).toBeVisible();
+  expect(variant.getByText(/57.56 tok\/s/)).toBeVisible();
+  expect(
+    probe
+      .getByRole("article", { name: /Standard/ })
+      .compareDocumentPosition(probe.getByRole("article", { name: /Variant/ })) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+  // The creator stays named as the recipe's creator, separate from the measured probe.
+  expect(screen.getByRole("link", { name: "acme" })).toHaveAttribute(
+    "href",
+    base.catalog.creator?.homepage,
+  );
+});
+
+test("a recipe without a quick probe renders no quick probe block", async () => {
+  getRecipe.mockResolvedValue(recipe("vonk-forge", "https://github.com/acme/qwen-fast", "acme"));
+  render(<RecipeDetailPage publisher="vonk-forge" slug="qwen-fast" />);
+  await screen.findByRole("heading", { level: 1, name: "Qwen Fast" });
+  expect(screen.queryByRole("region", { name: "Quick probe" })).toBeNull();
+  expect(screen.queryByText(/Measured by Vonk Forge/)).toBeNull();
+});

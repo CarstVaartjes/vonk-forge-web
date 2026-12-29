@@ -582,6 +582,101 @@ describe("static recipe library adapter", () => {
     });
   });
 
+  test("detail maps the quick probe from the contract: standard, measured variants and gaps", async () => {
+    const copy = structuredClone(index);
+    copy.recipes[0]!.quick_probe = {
+      standard: {
+        content_sha256: copy.recipes[0]!.content_sha256,
+        suite: "quick-1",
+        option_choices: {},
+        measured_at: "2026-12-15T03:40:32.942454Z",
+        cold_first_request_ms: 1064.6,
+        lanes: [
+          {
+            lane: "decode-code",
+            measure: {
+              kind: "decode",
+              output_tokens: 512,
+              reasoning_tokens: 512,
+              ttft_ms: 342.1,
+              tokens_per_second: 85.36,
+              last_token_ms: 6328.6,
+              temperature: 0,
+            },
+          },
+          { lane: "prefill-8k", gap: "busy" },
+        ],
+      },
+      variants: [
+        {
+          non_default_choices: { vision: "off", speculation: "off" },
+          probe: {
+            content_sha256: copy.recipes[0]!.content_sha256,
+            suite: "quick-1",
+            option_choices: { vision: "off", speculation: "off" },
+            measured_at: "2026-12-15T04:10:00Z",
+            lanes: [
+              {
+                lane: "needle-32k",
+                measure: { kind: "check", passed: true, latency_ms: 13649.1 },
+              },
+            ],
+          },
+        },
+      ],
+    };
+    serve(copy);
+    const recipe = await getStaticRecipe(indexUrl, "vonk-forge", nvidia);
+    expect(recipe.quick_probe).toEqual({
+      standard: {
+        suite: "quick-1",
+        measured_at: "2026-12-15T03:40:32.942454Z",
+        cold_first_request_ms: 1064.6,
+        lanes: [
+          {
+            lane: "decode-code",
+            measure: {
+              kind: "decode",
+              output_tokens: 512,
+              reasoning_tokens: 512,
+              ttft_ms: 342.1,
+              tokens_per_second: 85.36,
+              last_token_ms: 6328.6,
+              temperature: 0,
+            },
+            gap: undefined,
+          },
+          {
+            lane: "prefill-8k",
+            measure: undefined,
+            gap: "busy",
+          },
+        ],
+      },
+      variants: [
+        {
+          choices: [
+            { name: "speculation", value: "off" },
+            { name: "vision", value: "off" },
+          ],
+          probe: {
+            suite: "quick-1",
+            measured_at: "2026-12-15T04:10:00Z",
+            cold_first_request_ms: undefined,
+            lanes: [
+              {
+                lane: "needle-32k",
+                measure: { kind: "check", passed: true, latency_ms: 13649.1 },
+                gap: undefined,
+              },
+            ],
+          },
+        },
+      ],
+    });
+    expect((await getStaticRecipe(indexUrl, "vonk-forge", eight)).quick_probe).toBeUndefined();
+  });
+
   // The fixture's 3D job recipe (SkinTokens) given the H3 recipe's real knobs and display labels, and its model the
   // H3 regional notice, in the shapes the published index uses.
   function withH3Options(): CatalogIndex {

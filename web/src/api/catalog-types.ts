@@ -11,3 +11,6 @@ export type CatalogModelEntry = Schemas["CatalogModelEntry"];
 export type CatalogRecipeEntry = Schemas["CatalogRecipeEntry"];
 export type CatalogVocabulary = Schemas["CatalogVocabulary"];
 export type RecipeOption = Schemas["RecipeOption"];
+export type QuickProbeResult = Schemas["QuickProbeResult"];
+export type QuickProbeLaneResult = Schemas["QuickProbeLaneResult"];
+export type QuickProbeMeasure = NonNullable<QuickProbeLaneResult["measure"]>;

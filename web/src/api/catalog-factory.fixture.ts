@@ -290,6 +290,77 @@ export const catalogEnvelope = {
         verified: false,
       },
     ],
+    quick_probe_suites: [
+      {
+        meaning:
+          "Vonk Forge's own quick probe on a real DGX Spark: a few requests per lane in about three minutes, right after the recipe passed. Not a full benchmark; creator figures are the creator's own. Numbers of different probe suites are never compared.",
+        suite: "quick-1",
+      },
+    ],
+    quick_probe_lanes: [
+      {
+        description:
+          "One streamed code answer of up to 512 tokens at temperature 0 after a warm-up: time to first token and tokens per second.",
+        label: "Decode (code)",
+        lane: "decode-code",
+      },
+      {
+        description:
+          "One streamed prose answer of up to 512 tokens at temperature 0 after a warm-up: time to first token and tokens per second.",
+        label: "Decode (prose)",
+        lane: "decode-prose",
+      },
+      {
+        description:
+          "An about 8,000-token prompt read cold, then the same prompt again at once: prompt tokens per second and the prefix-cache speedup.",
+        label: "Prefill 8K",
+        lane: "prefill-8k",
+      },
+      {
+        description:
+          "An about 32,000-token prompt read cold, then the same prompt again at once: prompt tokens per second and the prefix-cache speedup.",
+        label: "Prefill 32K",
+        lane: "prefill-32k",
+      },
+      {
+        description: "One fact hidden in the 32K prompt, asked back: found or not.",
+        label: "Needle 32K",
+        lane: "needle-32k",
+      },
+      {
+        description:
+          "Up to four mid-size requests (no more than the recipe serves at once) started one second apart: tokens per second together and the longest pause within one answer.",
+        label: "Burst (up to four)",
+        lane: "burst-c4",
+      },
+      {
+        description: "One request that should answer with a tool call: made or not.",
+        label: "Tool call",
+        lane: "tool-call",
+      },
+      {
+        description: "One question about a small image: the whole answer's time.",
+        label: "Image question",
+        lane: "vision",
+      },
+      {
+        description: "One batch of short texts embedded: texts per second.",
+        label: "Embeddings",
+        lane: "embedding",
+      },
+      {
+        description:
+          "One paragraph spoken: seconds of work per second of audio (below 1 is faster than real time).",
+        label: "Speech",
+        lane: "speech",
+      },
+      {
+        description:
+          "A fixed ten-second clip transcribed: seconds of work per second of audio (below 1 is faster than real time).",
+        label: "Transcription",
+        lane: "transcription",
+      },
+    ],
   },
 } satisfies Omit<CatalogIndex, "catalog_entities" | "recipes" | "families">;
 
