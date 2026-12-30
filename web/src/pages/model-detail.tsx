@@ -19,7 +19,9 @@ import {
   recipeMatches,
   sortRecipes,
 } from "../catalog-filters";
+import { MixToggle, MixTray } from "../components/mix-tray";
 import { useCatalogQuery } from "../hooks/use-catalog-query";
+import { mixController, mixRecipeOf, useMixSelection, type MixTrayController } from "../mix-tray";
 import { modelCapabilities, versionLabel } from "../model-filters";
 import { readMySparks } from "../my-sparks";
 import { capabilityLabel, type Vocabulary } from "../vocabulary";
@@ -188,7 +190,15 @@ function VersionRow({
 
 // The recipes that run exactly this Model (any of its variants), narrowed to the visitor's remembered
 // Spark pick. Untested recipes stay in the list; the status word says what is known.
-function ModelRecipes({ model, recipes }: { model: ModelSummary; recipes: RecipeDetail[] }) {
+function ModelRecipes({
+  model,
+  recipes,
+  mix,
+}: {
+  model: ModelSummary;
+  recipes: RecipeDetail[];
+  mix: MixTrayController;
+}) {
   const key = `${model.publisher}/${model.slug}`;
   const { sparks } = readMySparks(window.location.search);
   const own = recipes.filter((recipe) => recipeMatches(recipe, { ...EMPTY_FILTERS, model: key }));
@@ -229,6 +239,7 @@ function ModelRecipes({ model, recipes }: { model: ModelSummary; recipes: Recipe
                   : `${recipe.catalog.node_count} Sparks`}
               </span>
               <span>{recipe.catalog.qualification}</span>
+              <MixToggle recipe={mixRecipeOf(recipe)} controller={mix} />
             </li>
           ))}
         </ul>
@@ -264,6 +275,7 @@ export function ModelDetailPage({ publisher, slug }: { publisher: string; slug: 
       : "failed";
   // Every recipe, for the matrix of every way to run this model's family; if it cannot be read the matrix is not shown.
   const allRecipes = useCatalogQuery(loadRecipeCatalog, peekRecipeCatalog).data ?? [];
+  const [mixSelection, updateMixSelection] = useMixSelection();
   usePageMeta(modelMeta(model?.title));
   useNoindex(error !== null);
   if (error)
@@ -289,6 +301,12 @@ export function ModelDetailPage({ publisher, slug }: { publisher: string; slug: 
       </main>
     );
   const capabilities = modelCapabilities(model);
+  const mix = mixController({
+    recipes: allRecipes.map(mixRecipeOf),
+    selection: mixSelection,
+    onChange: updateMixSelection,
+    location: window.location,
+  });
   return (
     <main className="model-detail-page">
       <header className="page-intro">
@@ -304,7 +322,7 @@ export function ModelDetailPage({ publisher, slug }: { publisher: string; slug: 
             : ""}
         </p>
       </header>
-      <ModelRecipes model={model} recipes={allRecipes} />
+      <ModelRecipes model={model} recipes={allRecipes} mix={mix} />
       <div className="model-detail-actions">
         <a className="button" href="/models">
           All models
@@ -333,6 +351,7 @@ export function ModelDetailPage({ publisher, slug }: { publisher: string; slug: 
         </div>
       </section>
       {model.family ? <WaysMatrix recipes={allRecipes} family={model.family} /> : null}
+      <MixTray controller={mix} />
     </main>
   );
 }

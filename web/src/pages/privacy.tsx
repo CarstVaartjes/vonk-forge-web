@@ -91,6 +91,12 @@ export function PrivacyPage() {
           </article>
           <article>
             <h3>
+              <code>vonk-mix-tray</code>
+            </h3>
+            <p>The recipe slugs in your mix, in local storage, so the tray is there next time.</p>
+          </article>
+          <article>
+            <h3>
               <code>vonk-chunk-reload</code>
             </h3>
             <p>

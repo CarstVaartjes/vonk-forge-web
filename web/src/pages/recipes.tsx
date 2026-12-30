@@ -33,9 +33,18 @@ import {
   type SortDirection,
 } from "../catalog-filters";
 import { CatalogPagination } from "../components/catalog-pagination";
+import { MixTray } from "../components/mix-tray";
 import { RecipeFilterDrawer } from "../components/recipe-filter-drawer";
 import { RecipeTable } from "../components/recipe-table";
 import { useCatalogQuery } from "../hooks/use-catalog-query";
+import {
+  mixController,
+  mixRecipeOf,
+  parseMixSlugs,
+  readMixTray,
+  saveMixTray,
+  type MixSelection,
+} from "../mix-tray";
 
 const PAGE_SIZE = 24;
 
@@ -60,13 +69,31 @@ export function RecipesPage() {
   const [parameters, setParameters] = useState(() => {
     const start = new URLSearchParams(window.location.search);
     const mine = readMySparks(window.location.search);
+    let changed = false;
     if (!start.has("sparks") && !start.has("type")) {
-      if (mine.sparks) start.set("sparks", mine.sparks);
-      if (mine.type) start.set("type", mine.type);
-      // The URL carries what the list shows, so a share or bookmark reproduces it.
-      if (start.has("sparks") || start.has("type"))
-        window.history.replaceState(null, "", `${window.location.pathname}?${start}`);
+      if (mine.sparks) {
+        start.set("sparks", mine.sparks);
+        changed = true;
+      }
+      if (mine.type) {
+        start.set("type", mine.type);
+        changed = true;
+      }
     }
+    if (!start.has("mix")) {
+      const remembered = readMixTray(window.location.search).slugs;
+      if (remembered.length) {
+        start.set("mix", remembered.join(","));
+        changed = true;
+      }
+    }
+    // The URL carries what the list and the mix show, so a share or bookmark reproduces them.
+    if (changed)
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}?${start.toString().replaceAll("%2C", ",")}`,
+      );
     return start;
   });
   const query = useCatalogQuery(loadRecipes, peekLoaded);
@@ -94,7 +121,7 @@ export function RecipesPage() {
   const pageItems = filtered.slice(offset, offset + PAGE_SIZE);
 
   function replace(next: URLSearchParams) {
-    const suffix = next.toString();
+    const suffix = next.toString().replaceAll("%2C", ",");
     window.history.replaceState(
       null,
       "",
@@ -103,7 +130,18 @@ export function RecipesPage() {
     // A change to the Spark count or type is the visitor's pick: remember it for the home page.
     const after = filtersFromParameters(next);
     if (after.sparks !== filters.sparks || after.type !== filters.type) saveMySparks(after);
+    saveMixTray(parseMixSlugs(next.get("mix")));
     setParameters(next);
+  }
+
+  function updateMix(next: MixSelection) {
+    const updated = new URLSearchParams(parameters);
+    if (next.sparks) updated.set("sparks", next.sparks);
+    else updated.delete("sparks");
+    if (next.slugs.length) updated.set("mix", next.slugs.join(","));
+    else updated.delete("mix");
+    if (next.sparks !== filters.sparks) updated.delete("cursor");
+    replace(updated);
   }
 
   function update(name: string, value: string) {
@@ -285,7 +323,21 @@ export function RecipesPage() {
   const inMore = applied.filter(
     (item) => !["query", "type", "sparks", "uses"].includes(item.key),
   ).length;
-  const resetFilters = () => replace(new URLSearchParams());
+  const resetFilters = () => {
+    // The mix is not a catalog filter; resetting the list leaves the tray alone.
+    const next = new URLSearchParams();
+    const mix = parameters.get("mix");
+    if (mix) next.set("mix", mix);
+    replace(next);
+  };
+
+  const mixRecipes = useMemo(() => (catalog ?? []).map(mixRecipeOf), [catalog]);
+  const mix = mixController({
+    recipes: mixRecipes,
+    selection: { sparks: filters.sparks, slugs: parseMixSlugs(parameters.get("mix")) },
+    onChange: updateMix,
+    location: window.location,
+  });
 
   return (
     <main className="catalog-page recipes-page">
@@ -409,6 +461,7 @@ export function RecipesPage() {
             onSort={updateSort}
             vocabulary={vocabulary}
             capabilityName={capabilityName}
+            mix={mix}
           />
           {filtered.length === 0 ? (
             <div className="status-panel catalog-empty">
@@ -448,6 +501,7 @@ export function RecipesPage() {
           ) : null}
         </section>
       ) : null}
+      <MixTray controller={mix} />
     </main>
   );
 }
