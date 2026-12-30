@@ -432,8 +432,8 @@ describe("model page leads with its recipes", () => {
         .map((row) => row.textContent),
     ).toEqual(
       expect.arrayContaining([
-        "one-sparkeugrvLLM1 SparkWorking",
-        "two-sparkseugrvLLM2 SparksNot yet verified",
+        "one-sparkeugrvLLM1 SparkWorking+ Mix",
+        "two-sparkseugrvLLM2 SparksNot yet verified+ Mix",
       ]),
     );
     expect(within(section).getAllByRole("listitem")).toHaveLength(2);

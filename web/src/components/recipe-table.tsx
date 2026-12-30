@@ -7,7 +7,9 @@ import {
   type SortDirection,
 } from "../catalog-filters";
 import { gibLabel } from "../lib/format";
+import { mixRecipeOf, type MixTrayController } from "../mix-tray";
 import { updatedSinceTest } from "../qualification-status";
+import { MixToggle } from "./mix-tray";
 import { STATUS_LEGEND_ID } from "../status-legend";
 import { statusMeaning, type Vocabulary } from "../vocabulary";
 
@@ -62,6 +64,7 @@ export function RecipeTable({
   onSort,
   vocabulary,
   capabilityName,
+  mix,
 }: {
   recipes: RecipeSummary[];
   activeSort: RecipeSort;
@@ -69,6 +72,7 @@ export function RecipeTable({
   onSort: (sort: RecipeSort, direction: SortDirection) => void;
   vocabulary: Vocabulary | null;
   capabilityName: (name: string) => string;
+  mix: MixTrayController;
 }) {
   const columnProps = { activeSort, direction, onSort };
   return (
@@ -106,6 +110,7 @@ export function RecipeTable({
                 <td className="catalog-table-recipe">
                   <a href={`/recipes/${recipe.publisher}/${recipe.slug}`}>{recipe.title}</a>
                   {meta ? <span>{meta}</span> : null}
+                  <MixToggle recipe={mixRecipeOf(recipe)} controller={mix} />
                 </td>
                 <td className="catalog-table-number" data-label="Sparks">
                   {counts.length ? counts.join(" / ") : facts.node_count}

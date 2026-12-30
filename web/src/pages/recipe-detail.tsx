@@ -10,10 +10,12 @@ import {
   peekVocabulary,
 } from "../api/client";
 import { CommandBlock } from "../command-block";
+import { MixToggle, MixTray } from "../components/mix-tray";
 import { engineLabel, modelFamilyTitle, sourceLabel } from "../catalog-filters";
 import { useCatalogQuery } from "../hooks/use-catalog-query";
 import { gibLabel } from "../lib/format";
 import { jobRunCommand, optionRange, optionType, slotCount } from "../job-recipe";
+import { mixController, mixRecipeOf, shellQuote, useMixSelection } from "../mix-tray";
 import { WaysMatrix } from "../ways-matrix";
 import { receiptFacts } from "../catalog-stats";
 import { EvidenceReceipt } from "../evidence-receipt";
@@ -40,6 +42,8 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
   const [aboutCut, setAboutCut] = useState(false);
   // The release words for capabilities and statuses. Without them the page still shows the raw names.
   const vocabulary = useCatalogQuery(getVocabulary, peekVocabulary).data;
+  // The mix tray selection and its URL/localStorage persistence.
+  const [mixSelection, updateMixSelection] = useMixSelection();
   usePageMeta(recipeMeta(recipe?.title));
   useNoindex(error);
   if (error)
@@ -65,6 +69,17 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
       </main>
     );
   const { catalog, capacity, chat_api: chat, settings, license, job } = recipe;
+  const mixCatalog = allRecipes.some(
+    (item) => item.publisher === recipe.publisher && item.slug === recipe.slug,
+  )
+    ? allRecipes
+    : [recipe, ...allRecipes];
+  const mix = mixController({
+    recipes: mixCatalog.map(mixRecipeOf),
+    selection: mixSelection,
+    onChange: updateMixSelection,
+    location: window.location,
+  });
   // The options the recipe declares (a fixed set of named choices); the choices' args and env stay out of the page.
   const recipeOptions = recipe.options ?? [];
   const sparks = catalog.node_count;
@@ -108,6 +123,12 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
             {recipe.version ? <span className="tag">v{recipe.version}</span> : null}
             {recipe.published_at ? <span>released {formatDate(recipe.published_at)}</span> : null}
           </p>
+          <div className="detail-mix">
+            <MixToggle recipe={mixRecipeOf(recipe)} controller={mix} />
+            <span className="detail-mix-note">
+              Pack this recipe with others in the mix tray to see how they share your Sparks.
+            </span>
+          </div>
           <section className="run" aria-labelledby="run-title">
             <h2 id="run-title">Run it</h2>
             <CommandBlock
@@ -511,6 +532,7 @@ export function RecipeDetailPage({ publisher, slug }: { publisher: string; slug:
         family={modelFamilyTitle(recipe)}
         current={{ publisher, slug }}
       />
+      <MixTray controller={mix} />
     </main>
   );
 }
@@ -536,8 +558,3 @@ const check = (
     <path d="M3 8.5l3.2 3L13 4.5" />
   </svg>
 );
-
-// The title is the selector `vonkctl --profile N run` takes (runbook form); quote it so any title pastes as one argument.
-function shellQuote(title: string): string {
-  return /["$`\\!]/.test(title) ? `'${title.replaceAll("'", "'\\''")}'` : `"${title}"`;
-}

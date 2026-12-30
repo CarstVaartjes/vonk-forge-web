@@ -2365,3 +2365,292 @@ th[aria-sort="descending"] .catalog-sort {
     margin-left: 0;
   }
 }
+
+/* The mix tray: add/remove toggles on recipes, and a fixed tray that only exists once a mix has recipes. */
+.mix-toggle,
+.mix-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line-control);
+  border-radius: var(--r-ctl);
+  color: var(--ink);
+  background: transparent;
+  font-size: var(--t-label);
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mix-toggle:hover,
+.mix-remove:hover {
+  background: var(--raised);
+}
+.mix-toggle[aria-pressed="true"] {
+  border-color: var(--green-dim);
+  color: var(--green-text);
+  background: var(--green-wash);
+}
+.mix-toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.catalog-table-recipe .mix-toggle {
+  margin-top: 0.45rem;
+}
+.detail-mix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.75rem;
+}
+.detail-mix-note {
+  color: var(--muted);
+  font-size: var(--t-label);
+  line-height: 1.5;
+}
+.model-recipe-list .mix-toggle {
+  margin-left: auto;
+}
+
+.mix-tray {
+  position: fixed;
+  z-index: 40;
+  right: 0;
+  bottom: 1rem;
+  left: 0;
+  width: min(calc(100vw - 2rem), 68rem);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  color: var(--ink);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.mix-tray-panel {
+  display: grid;
+  gap: 1rem;
+  max-height: min(62vh, 34rem);
+  padding: 1rem 1.25rem;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--line);
+}
+.mix-tray-panel[hidden] {
+  display: none;
+}
+.mix-tray-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+.mix-tray-head h2 {
+  margin: 0;
+  font-size: var(--t-h3);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.mix-tray-head p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+.mix-sparks {
+  flex: none;
+  min-width: 0;
+  margin: 0;
+}
+.mix-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mix-slot {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-in);
+  background: var(--recess);
+}
+.mix-slot-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+.mix-slot-head h3 {
+  margin: 0;
+  font-size: var(--t-small);
+}
+.mix-slot-memory {
+  color: var(--muted);
+  font: var(--t-label) / 1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.mix-slot-items {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mix-slot-item {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+.mix-slot-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.mix-slot-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+.mix-slot-item a {
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 700;
+  text-decoration: none;
+}
+.mix-slot-item a:hover {
+  color: var(--green-text);
+  text-decoration: underline;
+}
+.mix-slot-item-meta {
+  color: var(--muted);
+  font-size: var(--t-label);
+  line-height: 1.4;
+}
+.mix-tray-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.mix-command {
+  display: grid;
+  gap: 0.35rem;
+}
+.mix-command-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-label);
+  line-height: 1.5;
+}
+.mix-command-note code {
+  font-size: 0.9em;
+}
+.mix-tray-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0.9rem;
+}
+.mix-tray-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+  min-width: 0;
+  margin: 0;
+}
+.mix-tray-summary strong {
+  font-size: var(--t-small);
+}
+.mix-verdict {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.6rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--muted);
+  font: 700 var(--t-label) / 1.4 var(--mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.mix-verdict[data-fit="yes"] {
+  border-color: var(--green-dim);
+  color: var(--green-text);
+  background: var(--green-wash);
+}
+.mix-verdict[data-fit="no"] {
+  border-color: var(--gold-dim);
+  color: var(--gold-soft);
+  background: var(--gold-wash);
+}
+.mix-tray-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+.mix-tray .button {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  font-size: var(--t-small);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mix-tray {
+    animation: mix-tray-in var(--base) var(--ease);
+  }
+  .mix-toggle,
+  .mix-remove,
+  .mix-tray .button {
+    transition:
+      background var(--fast) var(--ease),
+      border-color var(--fast) var(--ease),
+      color var(--fast) var(--ease);
+  }
+}
+@keyframes mix-tray-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (pointer: coarse), (max-width: 720px) {
+  .mix-toggle,
+  .mix-remove,
+  .mix-tray .button {
+    min-height: 2.75rem;
+  }
+  .mix-tray {
+    bottom: 0.5rem;
+    width: min(calc(100vw - 1rem), 68rem);
+  }
+  .mix-tray-panel {
+    max-height: 70vh;
+    padding: 0.9rem;
+  }
+  .mix-slots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mix-tray-bar {
+    padding: 0.5rem 0.65rem;
+  }
+}
